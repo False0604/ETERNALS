@@ -181,6 +181,8 @@ Where it fits: this can become the look of the game instead of the plain canvas 
 
 ## On hold (needs a teammate or the owner)
 
-- GitHub CLI is installed but not logged in. If the push to GitHub did not happen, run `gh auth login`, then from the `ETERNALS` folder run `gh repo create ETERNALS --public --source . --push`.
+- **GitHub push is on hold.** The local repo is committed (branch `main`), but the public GitHub repo was not created: GitHub CLI is not logged in, and the browser extension has no access to github.com. To finish, from the `ETERNALS` folder run:
+  1. `gh auth login` (choose GitHub.com, HTTPS, log in with browser)
+  2. `gh repo create ETERNALS --public --source . --push`
 - The city was only tested headless (screenshot render). Open it once with a real window to check the frame rate on each laptop.
 - Confirm with the organisers that bringing this template and the city scene is allowed.
