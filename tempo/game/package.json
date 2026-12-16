@@ -1,0 +1,12 @@
+{
+  "name": "tempo-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "vite": "^8.4.4"
+  }
+}

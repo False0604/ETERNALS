@@ -1,0 +1,128 @@
+"""FastAPI server. Owner: P2. Run from repo root:  python -m uvicorn server.app:app --reload --port 8000
+
+Endpoints match HANDOFF.md. The AI calls go through ai/ stubs, which return safe
+defaults until P3 and P4 replace them.
+"""
+import json
+import uuid
+
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+from ai.adaptive import FlowBandit, is_in_flow
+from ai.analytics import predict_cluster, session_features
+from ai.sim import run_eval
+from ai.tips import tips as make_tips
+from server.db import connect, row_to_wave
+from server.levels import LEVELS, START_LEVEL
+
+app = FastAPI(title="Tempo")
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+
+bandits: dict[str, FlowBandit] = {}      # one bandit per player, in memory
+session_player: dict[str, str] = {}
+death_streak: dict[str, int] = {}
+
+
+class SessionIn(BaseModel):
+    player_name: str
+
+
+class Death(BaseModel):
+    x: float
+    y: float
+    enemy_type: str
+
+
+class WaveIn(BaseModel):
+    session_id: str
+    wave_no: int
+    level: int
+    survived: bool
+    damage_taken_ratio: float
+    shots: int
+    hits: int
+    avg_reaction_ms: float
+    distance_px: float
+    wall_time_ratio: float
+    duration_s: float
+    deaths: list[Death] = []
+
+
+@app.post("/api/session")
+def new_session(body: SessionIn):
+    con = connect()
+    row = con.execute("SELECT player_id FROM players WHERE name = ?", (body.player_name,)).fetchone()
+    player_id = row["player_id"] if row else f"p_{uuid.uuid4().hex[:6]}"
+    if not row:
+        con.execute("INSERT INTO players VALUES (?, ?)", (player_id, body.player_name))
+    session_id = f"s_{uuid.uuid4().hex[:6]}"
+    con.execute("INSERT INTO sessions VALUES (?, ?)", (session_id, player_id))
+    con.commit()
+    session_player[session_id] = player_id
+    bandits.setdefault(player_id, FlowBandit(n_levels=len(LEVELS), start=START_LEVEL))
+    return {"session_id": session_id, "player_id": player_id, "level": START_LEVEL, "params": LEVELS[START_LEVEL]}
+
+
+@app.post("/api/wave")
+def post_wave(w: WaveIn):
+    player_id = session_player.get(w.session_id)
+    if player_id is None:
+        raise HTTPException(404, "unknown session_id")
+    bandit = bandits[player_id]
+    flow = is_in_flow(w.survived, w.damage_taken_ratio)
+    bandit.update(w.level, flow)
+    death_streak[player_id] = 0 if w.survived else death_streak.get(player_id, 0) + 1
+    nxt = bandit.next_level(w.level, death_streak[player_id])
+
+    con = connect()
+    con.execute(
+        "INSERT INTO waves (session_id, player_id, wave_no, level, in_flow, body) VALUES (?, ?, ?, ?, ?, ?)",
+        (w.session_id, player_id, w.wave_no, w.level, int(flow), w.model_dump_json()),
+    )
+    con.commit()
+    return {"next_level": nxt, "params": LEVELS[nxt], "in_flow": flow, "belief": bandit.belief()}
+
+
+def _waves(player_id: str) -> list[dict]:
+    rows = connect().execute("SELECT * FROM waves WHERE player_id = ? ORDER BY id", (player_id,)).fetchall()
+    return [row_to_wave(r) for r in rows]
+
+
+@app.get("/api/players")
+def players():
+    rows = connect().execute("SELECT player_id, name FROM players").fetchall()
+    return [dict(r) for r in rows]
+
+
+@app.get("/api/player/{player_id}/profile")
+def profile(player_id: str):
+    waves = _waves(player_id)
+    feats = session_features(waves)
+    deaths = [d for w in waves for d in w.get("deaths", [])]
+    flow_rate = sum(w["in_flow"] for w in waves) / len(waves) if waves else 0.0
+    return {
+        "player_id": player_id,
+        "flow_rate": round(flow_rate, 2),
+        "waves": [{k: w[k] for k in ("wave_no", "level", "in_flow", "damage_taken_ratio")} for w in waves],
+        "features": feats,
+        "cluster": predict_cluster(feats),
+        "deaths": deaths,
+    }
+
+
+@app.get("/api/player/{player_id}/tips")
+def player_tips(player_id: str):
+    p = profile(player_id)
+    return make_tips(p["features"], p["cluster"], p["deaths"])
+
+
+@app.get("/api/eval")
+def evaluation():
+    return run_eval()
+
+
+@app.get("/api/levels")
+def levels():
+    return LEVELS

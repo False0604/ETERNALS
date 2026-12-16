@@ -1,0 +1,186 @@
+# Tempo handoff
+
+Paste this file plus PLAN.md into your own LLM chat, then add your role's starter prompt from the bottom. The contract below is fixed. If you need to change it, tell the whole team first.
+
+## What each laptop needs (install tonight, scaffold tomorrow)
+
+Everyone:
+- Git and a GitHub account with access to the team repo
+- VS Code (or any editor) and Chrome
+- Node.js 20 or 22 LTS (check with `node -v`)
+- Python 3.11 or 3.12 (check with `python --version`)
+- Their own LLM subscription, for coding help
+- Charger, plus a phone hotspot in case the venue Wi-Fi fails
+
+| Person | Extra installs |
+|---|---|
+| P1 game | Nothing extra. Tomorrow: `npm create vite@latest game -- --template vanilla` |
+| P2 server + dashboard | `pip install fastapi "uvicorn[standard]"` (SQLite ships with Python). Tomorrow: `npm create vite@latest dashboard -- --template react`, then `npm i recharts`. Optional: DB Browser for SQLite |
+| P3 adaptive AI | `pip install numpy matplotlib pytest` |
+| P4 analytics AI | `pip install numpy pandas scikit-learn` plus the SDK for your API key: `anthropic`, `openai` or `google-genai`. Google Slides or PowerPoint for the deck |
+
+Only one LLM API key is needed for the app itself (P4's tips). Keep it in a `.env` file and add `.env` to `.gitignore` before the first commit. A leaked key pushed to GitHub can be abused within minutes.
+
+## Repo layout
+
+```
+tempo/
+  game/            P1  index.html, main.js (canvas game)
+  dashboard/       P2  React + Vite app
+  server/          P2  app.py (FastAPI), db.py (SQLite)
+  ai/              P3  adaptive.py, sim.py
+                   P4  analytics.py, synth.py, tips.py
+  mocks/           everyone, commit at 9:30
+```
+
+Server runs on `http://localhost:8000`. Enable CORS for all origins.
+
+## Difficulty levels (shared constant)
+
+| level | enemy_speed px/s | spawn_interval s | enemy_hp | shooter_ratio | pickup_rate |
+|---|---|---|---|---|---|
+| 1 | 60 | 1.6 | 1 | 0.0 | 0.30 |
+| 2 | 90 | 1.3 | 1 | 0.1 | 0.22 |
+| 3 | 120 | 1.0 | 2 | 0.2 | 0.15 |
+| 4 | 150 | 0.75 | 2 | 0.3 | 0.10 |
+| 5 | 180 | 0.5 | 3 | 0.4 | 0.05 |
+
+`shooter_ratio` is the share of enemies that fire back. `pickup_rate` is health pickups per wave-second.
+
+## API contract
+
+`POST /api/session`
+```json
+{"player_name": "Ravi"}
+```
+returns
+```json
+{"session_id": "s_1", "player_id": "p_1", "level": 3, "params": {"enemy_speed": 120, "spawn_interval": 1.0, "enemy_hp": 2, "shooter_ratio": 0.2, "pickup_rate": 0.15}}
+```
+
+`POST /api/wave` (game sends after every 30 s wave)
+```json
+{
+  "session_id": "s_1", "wave_no": 4, "level": 3,
+  "survived": true, "damage_taken_ratio": 0.45,
+  "shots": 80, "hits": 41, "avg_reaction_ms": 420,
+  "distance_px": 5200, "wall_time_ratio": 0.18, "duration_s": 30,
+  "deaths": [{"x": 312, "y": 140, "enemy_type": "shooter"}]
+}
+```
+returns
+```json
+{"next_level": 4, "params": {"enemy_speed": 150, "spawn_interval": 0.75, "enemy_hp": 2, "shooter_ratio": 0.3, "pickup_rate": 0.10},
+ "in_flow": true, "belief": [0.20, 0.35, 0.62, 0.55, 0.18]}
+```
+`belief` is the posterior mean of the Beta for each level 1 to 5.
+
+`GET /api/player/{player_id}/profile`
+```json
+{"player_id": "p_1", "flow_rate": 0.64,
+ "waves": [{"wave_no": 1, "level": 3, "in_flow": false, "damage_taken_ratio": 0.9}],
+ "features": {"accuracy": 0.51, "avg_reaction_ms": 420, "dmg_per_min": 0.8, "wall_time_ratio": 0.18, "speed_px_s": 173},
+ "cluster": "Cautious",
+ "deaths": [{"x": 312, "y": 140, "enemy_type": "shooter"}]}
+```
+
+`GET /api/player/{player_id}/tips`
+```json
+{"tips": ["You lose most health to shooters. Strafe sideways instead of backing up.",
+          "Your accuracy drops after 20 s. Fire in short bursts.",
+          "You spend 18% of the wave near walls, which leaves you no escape route. Stay central."],
+ "source": "llm"}
+```
+`source` is `"llm"` or `"template"`.
+
+`GET /api/eval`
+```json
+{"waves": 30,
+ "players": ["novice", "average", "expert"],
+ "static_flow_rate":   {"novice": 0.20, "average": 0.55, "expert": 0.15},
+ "adaptive_flow_rate": {"novice": 0.60, "average": 0.68, "expert": 0.62},
+ "note": "simulated players"}
+```
+The numbers in the mocks are placeholders. The real ones come from `sim.py`.
+
+Save each example response above as `mocks/<name>.json` so P1 and P2 can build before the server exists.
+
+## Module interfaces (Python)
+
+```python
+# ai/adaptive.py  (P3)
+class FlowBandit:
+    def __init__(self, n_levels=5, start=3): ...
+    def update(self, level: int, in_flow: bool) -> None: ...
+    def next_level(self, current: int, recent_deaths: int) -> int: ...  # samples within current +/- 1
+    def belief(self) -> list[float]: ...                                 # posterior means
+
+def is_in_flow(survived: bool, damage_taken_ratio: float) -> bool:
+    return survived and 0.2 <= damage_taken_ratio <= 0.7
+
+# ai/sim.py  (P3)
+def run_eval(waves=30, seed=0) -> dict: ...  # returns the /api/eval body
+
+# ai/analytics.py  (P4)
+def session_features(waves: list[dict]) -> dict: ...
+def fit_clusters(sessions: list[dict]) -> None: ...   # k-means k=3 on scaled features
+def predict_cluster(features: dict) -> str: ...
+
+# ai/synth.py  (P4)
+def make_sessions(n=300, seed=0) -> list[dict]: ...   # 3 archetypes
+
+# ai/tips.py  (P4)
+def tips(features: dict, cluster: str, deaths: list[dict]) -> dict: ...  # LLM, template fallback
+```
+
+Server keeps one `FlowBandit` per player in memory and stores every wave in SQLite.
+
+## Simulated player model (P3)
+
+Each simulated player has skill `s` (novice 1.5, average 3.0, expert 4.5) that grows by 0.03 per wave. For a wave at level `d`:
+- `p_survive = 1 / (1 + exp(-1.5 * (s - d + 0.5)))`
+- `damage_taken_ratio = clip(0.45 + 0.25 * (d - s) + noise(0, 0.1), 0, 1)`
+
+Compare a fixed level 3 against `FlowBandit` and report the flow rate per player, averaged over 20 seeds.
+
+## Starter prompts (paste after this file)
+
+**P1, game:**
+"Build `game/` as a plain HTML canvas + JS top-down arena game, our own design. WASD to move, click to shoot toward the mouse, enemies spawn from the edges in 30 s waves, health bar, simple shapes only. Read the difficulty params from the server response and apply them at the start of each wave. Track every field in the `POST /api/wave` body and send it after each wave. Show the current level on screen. Use `mocks/` until the server is up. Done when a full wave plays and posts valid JSON."
+
+**P2, server + dashboard:**
+"Build `server/app.py` with FastAPI + SQLite, implementing every endpoint in the contract. Call `ai/adaptive.py`, `ai/analytics.py` and `ai/tips.py` through the interfaces given, using stub functions until P3 and P4 push. Then build `dashboard/` in React + Vite + Recharts. It needs a player picker; a level-over-time line with flow markers; a bar chart of `belief`; a canvas death heatmap; cluster and tips cards; and the static vs adaptive eval bar chart. Poll the profile every 3 s. Done when the dashboard updates live while someone plays."
+
+**P3, adaptive AI:**
+"Implement `ai/adaptive.py` (Thompson sampling, Beta(1,1) per level, sample only within current +/- 1, force -1 after 2 deaths in a row) and `ai/sim.py` (simulated player model as specified). Write a quick test showing that the bandit moves a novice down and an expert up within 10 waves. Output the `/api/eval` JSON and save a matplotlib chart `eval.png`. Done when `run_eval()` returns real numbers."
+
+**P4, analytics AI + slides:**
+"Implement `ai/synth.py` (300 synthetic sessions from 3 archetypes: aggressive = high speed and low accuracy, cautious = high wall time and slow reaction, struggling = high damage), `ai/analytics.py` (features, log-transform skewed ones, StandardScaler, KMeans k=3, name clusters from their centroids) and `ai/tips.py`. tips.py sends only the stats JSON to the LLM, asks for 3 tips under 20 words each, and falls back to rule-based templates on any error. After 14:30, build 5 slides: problem, demo, how it works (diagram), evaluation chart, beyond games."
+
+## Neon City environment (Python, added the night before)
+
+A basic cyberpunk-style city scene in `city/neon_city.py`, drawn entirely in code with pygame-ce. It is our own art in the general neon-noir genre, not a copy of any existing game.
+
+- Rainy night sky with a hazy pink moon
+- Three parallax layers of skyscrapers with lit windows, blinking roof beacons and flickering neon signs (made-up names like VOLT, DATA BAR, PULSE)
+- Flying cars in four sky lanes with headlights, tail lights and thruster glow
+- Street traffic: cars and bikes with neon underglow
+- 40 pedestrians in tech outfits (jackets, long coats, suits) with glowing trim and visors
+- Holographic billboards with scanlines, street lamps, and wet-road reflections
+- A player character you walk with A/D or the arrow keys, with a following camera
+
+Run it from `tempo/`:
+
+```powershell
+python city/neon_city.py
+```
+
+Headless screenshot (used to test it): `python city/neon_city.py --screenshot city/preview.png`
+
+Where it fits: this can become the look of the game instead of the plain canvas arena, if the team agrees at 9:00. The bandit and analytics only need the telemetry fields in the contract, so the art style does not change the API. Decide this first thing; switching the game client from JS to Python means the game posts to the server with `requests` or `httpx` instead of `fetch`.
+
+## On hold (needs a teammate or the owner)
+
+- GitHub CLI is installed but not logged in. If the push to GitHub did not happen, run `gh auth login`, then from the `ETERNALS` folder run `gh repo create ETERNALS --public --source . --push`.
+- The city was only tested headless (screenshot render). Open it once with a real window to check the frame rate on each laptop.
+- Confirm with the organisers that bringing this template and the city scene is allowed.

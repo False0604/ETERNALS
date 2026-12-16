@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempo</title>
+<style>
+  body { margin: 0; background: #111; color: #eee; font: 16px system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; }
+  #hud { display: flex; gap: 24px; margin-bottom: 8px; }
+  canvas { background: #1b1b1b; border: 2px solid #333; }
+</style>
+</head>
+<body>
+<div>
+  <div id="hud"><span id="lvl">Level -</span><span id="wave">Wave -</span><span id="status">connecting...</span></div>
+  <canvas id="c" width="960" height="600"></canvas>
+</div>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
