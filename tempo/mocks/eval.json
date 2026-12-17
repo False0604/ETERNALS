@@ -1,4 +1,19 @@
-{"waves": 30, "players": ["novice", "average", "expert"],
- "static_flow_rate":   {"novice": 0.20, "average": 0.55, "expert": 0.15},
- "adaptive_flow_rate": {"novice": 0.60, "average": 0.68, "expert": 0.62},
- "note": "placeholder numbers, simulated players"}
+{
+ "waves": 30,
+ "players": [
+  "novice",
+  "average",
+  "expert"
+ ],
+ "static_flow_rate": {
+  "novice": 0.16,
+  "average": 0.68,
+  "expert": 0.03
+ },
+ "adaptive_flow_rate": {
+  "novice": 0.5,
+  "average": 0.45,
+  "expert": 0.34
+ },
+ "note": "simulated players"
+}
