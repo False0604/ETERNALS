@@ -6,3 +6,5 @@ __pycache__/
 *.pyc
 *.db
 eval.png
+cluster.png
+eval_neural.png

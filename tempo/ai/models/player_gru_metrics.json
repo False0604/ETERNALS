@@ -1,0 +1,23 @@
+{
+  "note": "trained and validated on simulated players",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "train_players": 600000,
+  "train_waves": 18000000,
+  "val_players_unseen": 20000,
+  "steps": 9000,
+  "batch": 8192,
+  "params": 217861,
+  "data_gen_seconds": 2.5,
+  "train_seconds": 163.7,
+  "peak_gpu_mem_gb": 5.1,
+  "telemetry": "per-player random scaling, each stat missing for 20% of players",
+  "train_trait_widen": 0.1,
+  "mae_vs_true_prob": 0.071,
+  "mae_population_baseline": 0.229,
+  "bce_played_level": 0.3466,
+  "ood_widen_0.35": {
+    "mae_vs_true_prob": 0.0782,
+    "mae_population_baseline": 0.2131,
+    "bce_played_level": 0.3059
+  }
+}
