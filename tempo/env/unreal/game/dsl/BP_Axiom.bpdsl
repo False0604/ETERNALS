@@ -1,0 +1,143 @@
+(fn `PlayerPawn`
+  (returns (Player :type "Character Object Reference"))
+  (return (`GameplayStatics.GetPlayerCharacter` 0)))
+
+(event `self.ReceiveBeginPlay`
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Helm`) :`Parent` (`self.Mesh`) :`SocketName` "head" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Chest`) :`Parent` (`self.Mesh`) :`SocketName` "spine_04" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Tail`) :`Parent` (`self.Mesh`) :`SocketName` "pelvis" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  ; AXIOM has no legs: the body floats on its tail
+  (`SkinnedMeshComponent.HideBoneByName` :`self` (`self.Mesh`) :`BoneName` "thigh_l" :`PhysBodyOption` (enumliteral `EPhysBodyOp` "PBO_None"))
+  (`SkinnedMeshComponent.HideBoneByName` :`self` (`self.Mesh`) :`BoneName` "thigh_r" :`PhysBodyOption` (enumliteral `EPhysBodyOp` "PBO_None"))
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Suit_Axiom.MI_Suit_Axiom")
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Suit_Axiom.MI_Suit_Axiom")
+  (`PrimitiveComponent.SetCollisionResponseToChannel` :`self` (`self.CapsuleComponent`) :`Channel` (enumliteral `ECollisionChannel` "ECC_Visibility") :`NewResponse` (enumliteral `ECollisionResponse` "ECR_Block"))
+  (`CharacterMovementComponent.SetMovementMode` (`self.CharacterMovement`) (enumliteral `EMovementMode` "MOVE_Flying") 0)
+  (`SceneComponent.SetVisibility` :`self` (`self.ShieldFx`) :`bNewVisibility` false :`bPropagateToChildren` false)
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.ShieldFx`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+  (set `self.MaxHealth` 2400.0)
+  (set `self.Health` 2400.0)
+  (set `self.Phase` 1)
+  (set `self.ActionTimer` 3.0)
+  (set `self.SummonTimer` 12.0)
+  (set `self.HoverZ` (.z (`Actor.K2_GetActorLocation` self)))
+  (set `self.bActive` true))
+
+(fn `Volley`
+  (bind p (`self.PlayerPawn`))
+  (bind from (+ (`Actor.K2_GetActorLocation` self) (0.0 0.0 60.0)))
+  (bind dir (`KismetMathLibrary.Normal` (- (`Actor.K2_GetActorLocation` p) from)))
+  (bind count (select `int` (`self.Phase`) :`0` 5 :`1` 5 :`2` 7 :`3` 9))
+  (for k (range count)
+    (bind d (`KismetMathLibrary.RotateAngleAxis` dir (* (- (`KismetMathLibrary.Conv_IntToDouble` k) (/ (`KismetMathLibrary.Conv_IntToDouble` (- count 1)) 2.0)) 7.0) (0.0 0.0 1.0)))
+    (bind b (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_EnemyBolt.BP_EnemyBolt_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ from (* d 120.0)) (`KismetMathLibrary.Conv_VectorToRotator` d) (1.5 1.5 1.5)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (`LightComponent.SetLightColor` :`self` (`/Game/Eternals/Blueprints/BP_EnemyBolt.Glow` b) :`NewLightColor` (make `LinearColor` 1.0 0.05 0.03 1.0))
+    (`/Game/Eternals/Blueprints/BP_EnemyBolt.Launch` b d 1900.0 10.0 self))
+  (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_EnemyShot.S_EnemyShot" from))
+
+(fn `PulseRings`
+  ; the street itself strikes: three marks chase the player's recent positions
+  (bind pl (`Actor.K2_GetActorLocation` (`self.PlayerPawn`)))
+  (bind vel (`Actor.GetVelocity` (`self.PlayerPawn`)))
+  (for k (range 3)
+    (bind at (+ pl (* vel (* 0.35 (`KismetMathLibrary.Conv_IntToDouble` k)))))
+    (bind t (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Telegraph.BP_Telegraph_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x at) (.y at) 3.0) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (`/Game/Eternals/Blueprints/BP_Telegraph.Setup` t 320.0 (+ 1.0 (* 0.35 (`KismetMathLibrary.Conv_IntToDouble` k))) 22.0 false)))
+
+(fn `SummonUnits`
+  ; AXIOM controls the bots directly: new units, and a network shield on every bot in the street
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (bind c (`/Game/Eternals/Blueprints/BP_EternalsGM.ArenaCenter` gm))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.SpawnEnemy` gm (select `int` (`self.Phase`) :`0` 0 :`1` 0 :`2` 1 :`3` 3) (+ c (-600.0 1500.0 0.0)) true)
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.SpawnEnemy` gm (select `int` (`self.Phase`) :`0` 2 :`1` 2 :`2` 4 :`3` 2) (+ c (-600.0 -1500.0 0.0)) true)
+  (if (>= (`self.Phase`) 2)
+    (for e (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C")
+      (`/Game/Eternals/Blueprints/BP_Enemy.SetShielded` (cast `/Game/Eternals/Blueprints/BP_Enemy` e) 6.0)))
+  (`/Game/Eternals/Blueprints/BP_Operative.Notify` (cast `/Game/Eternals/Blueprints/BP_Operative` (`self.PlayerPawn`)) "AXIOM REROUTES THE NETWORK" 2.0))
+
+(fn `Overload`
+  ; shields itself and raises two relays; destroying them is the only way through
+  (set `self.bShielded` true)
+  (set `self.RelaysLeft` 2)
+  (`SceneComponent.SetVisibility` :`self` (`self.ShieldFx`) :`bNewVisibility` true :`bPropagateToChildren` false)
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (bind c (`/Game/Eternals/Blueprints/BP_EternalsGM.ArenaCenter` gm))
+  (for k (range 2)
+    (bind r (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Relay.BP_Relay_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ c (`KismetMathLibrary.MakeVector` 250.0 (select `bool` (== k 0) :`true` 1700.0 :`false` -1700.0) 200.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (set `/Game/Eternals/Blueprints/BP_Relay.Owner_` r self))
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger")
+  (bind op (cast `/Game/Eternals/Blueprints/BP_Operative` (`self.PlayerPawn`)))
+  (`/Game/Eternals/Blueprints/BP_Operative.Notify` op "AXIOM IS SHIELDED  -  DESTROY THE TWO RELAYS (north and south ends)" 4.0))
+
+(fn `RelayDestroyed`
+  (params (Location :type "Vector Structure"))
+  (set `self.RelaysLeft` (- (`self.RelaysLeft`) 1))
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.DropCore` gm Location)
+  (if (<= (`self.RelaysLeft`) 0)
+    (set `self.bShielded` false)
+    (`SceneComponent.SetVisibility` :`self` (`self.ShieldFx`) :`bNewVisibility` false :`bPropagateToChildren` false)
+    (set `self.ActionTimer` 4.0)
+    (`/Game/Eternals/Blueprints/BP_Operative.Notify` (cast `/Game/Eternals/Blueprints/BP_Operative` (`self.PlayerPawn`)) "SHIELD DOWN  -  AXIOM IS EXPOSED" 3.0)))
+
+(fn `EnterPhase`
+  (params (NewPhase :type Integer))
+  (set `self.Phase` NewPhase)
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger" 0.7)
+  (if (== NewPhase 2)
+    (`/Game/Eternals/Blueprints/BP_Operative.Notify` (cast `/Game/Eternals/Blueprints/BP_Operative` (`self.PlayerPawn`)) "AXIOM: \"I have studied every fight you won. Here is what I learned.\"" 4.0))
+  (if (== NewPhase 3)
+    (`self.Overload`)))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (if (or (`self.bDead`) (not (`self.bActive`))) (return))
+  (bind p (`self.PlayerPawn`))
+  (if (not (`KismetSystemLibrary.IsValid` p)) (return))
+  (set `self.Age` (+ (`self.Age`) DeltaSeconds))
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (bind c (`/Game/Eternals/Blueprints/BP_EternalsGM.ArenaCenter` gm))
+  ; drift along the junction, facing the player
+  (set `self.OrbitAngle` (+ (`self.OrbitAngle`) (* DeltaSeconds (select `int` (`self.Phase`) :`0` 12.0 :`1` 12.0 :`2` 18.0 :`3` 8.0))))
+  (bind target (`KismetMathLibrary.MakeVector` (+ (.x c) (* 280.0 (`KismetMathLibrary.DegCos` (`self.OrbitAngle`)))) (+ (.y c) (* 1300.0 (`KismetMathLibrary.DegSin` (`self.OrbitAngle`)))) (+ (`self.HoverZ`) (* 40.0 (`KismetMathLibrary.Sin` (* 1.7 (`self.Age`)))))))
+  (`Actor.K2_SetActorLocation` self (`KismetMathLibrary.VInterpTo` (`Actor.K2_GetActorLocation` self) target DeltaSeconds 1.5) false false)
+  (`Actor.K2_SetActorRotation` self (`KismetMathLibrary.MakeRotator` :`Yaw` (.yaw (`KismetMathLibrary.FindLookAtRotation` (`Actor.K2_GetActorLocation` self) (`Actor.K2_GetActorLocation` p)))) false)
+  (`SceneComponent.K2_AddLocalRotation` :`self` (`self.Halo`) :`DeltaRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (* (select `bool` (`self.bShielded`) :`true` 240.0 :`false` 70.0) DeltaSeconds)))
+  (set `self.HitFlash` (`KismetMathLibrary.FMax` (- (`self.HitFlash`) (* DeltaSeconds 5.0)) 0.0))
+  (`LightComponent.SetIntensity` :`self` (`self.Core`) :`NewIntensity` (+ 7000.0 (* 20000.0 (`self.HitFlash`))))
+  (bind op (cast `/Game/Eternals/Blueprints/BP_Operative` p))
+  (`/Game/Eternals/UI/WBP_HUD.SetBossHealth` (`/Game/Eternals/Blueprints/BP_Operative.HUD` op) (/ (`self.Health`) (`self.MaxHealth`)))
+  (set `self.SummonTimer` (- (`self.SummonTimer`) DeltaSeconds))
+  (if (<= (`self.SummonTimer`) 0.0)
+    (set `self.SummonTimer` (select `int` (`self.Phase`) :`0` 18.0 :`1` 18.0 :`2` 15.0 :`3` 12.0))
+    (`self.SummonUnits`))
+  (set `self.ActionTimer` (- (`self.ActionTimer`) DeltaSeconds))
+  (if (<= (`self.ActionTimer`) 0.0)
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (set `self.ActionTimer` (/ (select `bool` (`self.bShielded`) :`true` 1.6 :`false` (select `int` (`self.Phase`) :`0` 2.4 :`1` 2.4 :`2` 2.0 :`3` 1.6)) (`/Game/Eternals/Blueprints/BP_EternalsGI.AggressionMul` gi)))
+    (set `self.ActionIndex` (+ (`self.ActionIndex`) 1))
+    (if (and (>= (`self.Phase`) 2) (== (`KismetMathLibrary.Percent_IntInt` (`self.ActionIndex`) 2) 0))
+      (`self.PulseRings`)
+      (else (`self.Volley`)))))
+
+(event `self.ReceiveAnyDamage`
+  (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))
+  (if (or (`self.bDead`) (`self.bShielded`)) (return))
+  (set `self.Health` (- (`self.Health`) Damage))
+  (set `self.HitFlash` 1.0)
+  (bind frac (/ (`self.Health`) (`self.MaxHealth`)))
+  (if (and (== (`self.Phase`) 1) (< frac 0.66)) (`self.EnterPhase` 2))
+  (if (and (== (`self.Phase`) 2) (< frac 0.33)) (`self.EnterPhase` 3))
+  (if (<= (`self.Health`) 0.0) (`self.Die`)))
+
+(fn `Die`
+  (set `self.bDead` true)
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_Explosion.S_Explosion")
+  (`CharacterMovementComponent.SetMovementMode` (`self.CharacterMovement`) (enumliteral `EMovementMode` "MOVE_Falling") 0)
+  (`SceneComponent.SetVisibility` :`self` (`self.Halo`) :`bNewVisibility` false :`bPropagateToChildren` false)
+  ; every bot in the street shuts down with it
+  (for e (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C")
+    (`GameplayStatics.ApplyDamage` e 9999.0 null self null))
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.OnBossDefeated` gm self)
+  (`Actor.SetLifeSpan` self 5.0))

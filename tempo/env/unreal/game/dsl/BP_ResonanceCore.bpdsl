@@ -1,0 +1,23 @@
+(event `self.ReceiveBeginPlay`
+  (set `self.BaseZ` (.z (`Actor.K2_GetActorLocation` self))))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (set `self.Age` (+ (`self.Age`) DeltaSeconds))
+  (`SceneComponent.K2_AddLocalRotation` :`self` (`self.Rings`) :`DeltaRotation` (`KismetMathLibrary.MakeRotator` :`Roll` (* 40.0 DeltaSeconds) :`Pitch` (* 25.0 DeltaSeconds) :`Yaw` (* 90.0 DeltaSeconds)))
+  (`SceneComponent.K2_AddLocalRotation` :`self` (`self.Mesh`) :`DeltaRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (* -30.0 DeltaSeconds)))
+  (bind loc (`Actor.K2_GetActorLocation` self))
+  (`Actor.K2_SetActorLocation` self (`KismetMathLibrary.MakeVector` (.x loc) (.y loc) (+ (`self.BaseZ`) (* 14.0 (`KismetMathLibrary.Sin` (* 2.2 (`self.Age`)))))) false false)
+  (`LightComponent.SetIntensity` :`self` (`self.Glow`) :`NewIntensity` (+ 3500.0 (* 1500.0 (`KismetMathLibrary.Sin` (* 4.0 (`self.Age`)))))))
+
+(event `self.ReceiveActorBeginOverlap`
+  (params (OtherActor))
+  (if (and (not (`self.bCollected`)) (== OtherActor (`GameplayStatics.GetPlayerCharacter` 0)))
+    (`self.Collect`)))
+
+(fn `Collect`
+  (set `self.bCollected` true)
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_CoreCollected.S_CoreCollected")
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.OnCoreCollected` gm (`self.CoreId`) (`Actor.K2_GetActorLocation` self))
+  (`Actor.K2_DestroyActor` self))

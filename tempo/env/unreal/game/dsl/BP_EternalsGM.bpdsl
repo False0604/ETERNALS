@@ -1,0 +1,382 @@
+(fn `GetGI`
+  (returns (GI :type "/Game/Eternals/Blueprints/BP_EternalsGI Object Reference"))
+  (bind (gi ok) (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`) :!pure true))
+  (return gi))
+
+(fn `GetPlayer`
+  (returns (Player :type "/Game/Eternals/Blueprints/BP_Operative Object Reference"))
+  (bind (op ok) (cast `/Game/Eternals/Blueprints/BP_Operative` (`GameplayStatics.GetPlayerCharacter` 0) :!pure true))
+  (return op))
+
+(event `self.ReceiveBeginPlay`
+  (`parent.ReceiveBeginPlay`)
+  (`KismetSystemLibrary.DelayUntilNextFrame`)
+  (`self.StartLevel`))
+
+; Level table. Kind 0: opening squad, 1: ambush after each core, 2: reinforcements.
+; Roles: 0 scout, 1 striker, 2 sentry (ranged), 3 heavy, 4 specialist. Introduced one at a time.
+(fn `WaveFor`
+  (params (Level :type Integer) (Kind :type Integer))
+  (returns (Types :type String))
+  (if (== Kind 0)
+    (return (select `int` Level :`0` "" :`1` "0,2" :`2` "0,2,1" :`3` "1,1,2,0" :`4` "3,2,0,1" :`5` "3,2,1,0,1" :`6` "4,2,1,0,2" :`7` "4,3,1,2,0" :`8` "4,3,3,1,2,1,0" :`9` "" :`10` "")))
+  (if (== Kind 1)
+    (return (select `int` Level :`0` "" :`1` "0" :`2` "1,0" :`3` "1,2" :`4` "2,1" :`5` "1,2,0" :`6` "1,4" :`7` "1,2,0" :`8` "1,2,4" :`9` "0,1" :`10` "")))
+  (return (select `int` Level :`0` "" :`1` "0" :`2` "0,2" :`3` "1,0" :`4` "1,2" :`5` "2,1" :`6` "1,2" :`7` "2,1" :`8` "3,1" :`9` "" :`10` "")))
+
+(fn `StartLevel`
+  (locals (L :type Integer))
+  (bind gi (`self.GetGI`))
+  (bind op (`self.GetPlayer`))
+  (if (or (< (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 1) (> (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 10))
+    (set `/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi 1))
+  (set `local.L` (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.ResetLevelMetrics` gi)
+  (set `self.CheckpointPos` (`Actor.K2_GetActorLocation` op))
+  (`self.ApplyLevelLook` (`local.L`))
+  (`self.PlaceCover` (`local.L`))
+  (`self.SpawnCores` (`local.L`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (`/Game/Eternals/UI/WBP_HUD.SetLevel` hud (`local.L`) (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelName` gi (`local.L`)))
+  (`/Game/Eternals/UI/WBP_HUD.SetCores` hud 0 5)
+  (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Recover the Resonance Cores. Bots guard every one.")
+  (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "LEVEL {L}
+{N}" :`L` (`KismetTextLibrary.Conv_IntToText` (`local.L`)) :`N` (`KismetTextLibrary.Conv_StringToText` (`KismetStringLibrary.ToUpper` (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelName` gi (`local.L`)))))) 4.0)
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelIntel` gi (`local.L`)) 8.0)
+  (`/Game/Eternals/UI/WBP_HUD.SetCoach` hud (`/Game/Eternals/Blueprints/BP_EternalsGI.CoachTip` gi) 12.0)
+  (`self.SpawnWave` (`self.WaveFor` (`local.L`) 0) (`/Game/Eternals/Blueprints/BP_EternalsGI.ExtraEnemies` gi) (`Actor.K2_GetActorLocation` op) 2200.0)
+  (set `self.ReinforceTimer` 45.0)
+  (set `self.AnalyzeTimer` 45.0)
+  (set `self.HazardTimer` 8.0)
+  ; boss levels
+  (if (== (`local.L`) 9)
+    (bind v (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Vesper.BP_Vesper_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ (`self.ArenaCenter`) (0.0 0.0 120.0)) (`KismetMathLibrary.MakeRotator` :`Yaw` 180.0) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AdjustIfPossibleButAlwaysSpawn")))
+    (set `/Game/Eternals/Blueprints/BP_Vesper.Mode` v 1)
+    (set `self.Boss` v)
+    (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "VESPER  -  THE NETWORK'S ENFORCER" true)
+    (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Defeat Vesper. It drops a Resonance Core each time it breaks.")
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger"))
+  (if (== (`local.L`) 10)
+    (bind ax (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Axiom.BP_Axiom_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ (`self.ArenaCenter`) (0.0 0.0 260.0)) (`KismetMathLibrary.MakeRotator` :`Yaw` 180.0) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AdjustIfPossibleButAlwaysSpawn")))
+    (set `self.Boss` ax)
+    (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "AXIOM  -  THE MIND BEHIND THE BOTS" true)
+    (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Destroy AXIOM. Break its relays when it shields itself.")
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger")))
+
+(fn `SpawnCores`
+  (params (Level :type Integer))
+  (bind set (select `int` Level :`0` "13,6,3,4,14" :`1` "13,6,3,4,14" :`2` "1,2,5,7,10" :`3` "0,11,9,12,8" :`4` "1,3,7,8,9" :`5` "0,2,4,10,14" :`6` "6,5,12,9,8" :`7` "11,1,3,7,10" :`8` "0,2,4,8,9" :`9` "8,9,10" :`10` "8,9,10"))
+  (bind parts (`KismetStringLibrary.ParseIntoArray` set "," true))
+  (for (s i) parts
+    (bind idx (`KismetStringLibrary.Conv_StringToInt` s))
+    (bind core (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_ResonanceCore.BP_ResonanceCore_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ (`KismetArrayLibrary.Array_Get` (`self.CorePoints`) idx) (0.0 0.0 120.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (set `/Game/Eternals/Blueprints/BP_ResonanceCore.CoreId` core i)))
+
+(fn `DropCore`
+  (params (Location :type "Vector Structure"))
+  (bind core (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_ResonanceCore.BP_ResonanceCore_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x Location) (.y Location) 120.0) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+  (set `/Game/Eternals/Blueprints/BP_ResonanceCore.CoreId` core 100)
+  (`/Game/Eternals/Blueprints/BP_Operative.Notify` (`self.GetPlayer`) "A RESONANCE CORE BROKE LOOSE" 2.5))
+
+(fn `SpawnPointNear`
+  (params (Target :type "Vector Structure") (MinFromPlayer :type Float))
+  (returns (Point :type "Vector Structure"))
+  (locals (Best :type "Vector Structure") (BestD :type Float))
+  (bind pl (`Actor.K2_GetActorLocation` (`self.GetPlayer`)))
+  (set `local.BestD` 99999999.0)
+  (set `local.Best` (`KismetArrayLibrary.Array_Get` (`self.SpawnPoints`) 0))
+  (for sp (`self.SpawnPoints`)
+    (bind d (`KismetMathLibrary.Vector_Distance` sp Target))
+    (if (and (< d (`local.BestD`)) (> (`KismetMathLibrary.Vector_Distance` sp pl) MinFromPlayer))
+      (set `local.BestD` d)
+      (set `local.Best` sp)))
+  (return (`local.Best`)))
+
+(fn `SpawnEnemy`
+  (params (EnemyType :type Integer) (Location :type "Vector Structure") (Minion :type Boolean))
+  (returns (Enemy :type "Actor Object Reference"))
+  (bind e (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ Location (0.0 0.0 160.0)) (`KismetMathLibrary.MakeRotator` :`Yaw` (`KismetMathLibrary.RandomFloatInRange` 0.0 360.0)) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AdjustIfPossibleButAlwaysSpawn")))
+  (if (`KismetSystemLibrary.IsValid` e)
+    (`/Game/Eternals/Blueprints/BP_Enemy.Init` e EnemyType Minion)
+    (set `self.AliveEnemies` (+ (`self.AliveEnemies`) 1)))
+  (return e))
+
+(fn `SpawnWave`
+  (params (Types :type String) (Extra :type Integer) (Near :type "Vector Structure") (MinFromPlayer :type Float))
+  (bind parts (`KismetStringLibrary.ParseIntoArray` Types "," true))
+  (if (== (`KismetArrayLibrary.Array_Length` parts) 0) (return))
+  (for (s i) parts
+    (bind at (+ (`self.SpawnPointNear` Near MinFromPlayer) (`KismetMathLibrary.MakeVector` (`KismetMathLibrary.RandomFloatInRange` -250.0 250.0) (`KismetMathLibrary.RandomFloatInRange` -250.0 250.0) 0.0)))
+    (`self.SpawnEnemy` (`KismetStringLibrary.Conv_StringToInt` s) at false))
+  ; adaptive extra units for strong players, drawn from the same pool
+  (for k (range Extra)
+    (bind at2 (+ (`self.SpawnPointNear` Near MinFromPlayer) (`KismetMathLibrary.MakeVector` (`KismetMathLibrary.RandomFloatInRange` -300.0 300.0) (`KismetMathLibrary.RandomFloatInRange` -300.0 300.0) 0.0)))
+    (`self.SpawnEnemy` (`KismetStringLibrary.Conv_StringToInt` (`KismetArrayLibrary.Array_Get` parts (`KismetMathLibrary.RandomIntegerInRange` 0 (- (`KismetArrayLibrary.Array_Length` parts) 1)))) at2 false)))
+
+(fn `OnCoreCollected`
+  (params (CoreId :type Integer) (Location :type "Vector Structure"))
+  (bind gi (`self.GetGI`))
+  (bind op (`self.GetPlayer`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (set `self.CoresCollected` (+ (`self.CoresCollected`) 1))
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.LvCores` gi (`self.CoresCollected`))
+  (set `self.CheckpointPos` (`KismetMathLibrary.MakeVector` (.x Location) (.y Location) 200.0))
+  (`/Game/Eternals/UI/WBP_HUD.SetCores` hud (`self.CoresCollected`) 5)
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "RESONANCE CORE SECURED  {C} / 5   -   checkpoint saved" :`C` (`KismetTextLibrary.Conv_IntToText` (`self.CoresCollected`)))) 3.0)
+  (bind L (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  (if (< (`self.CoresCollected`) 5)
+    ; combat and collection are one loop: each core pulls an ambush toward it
+    (if (< L 10)
+      (`self.SpawnWave` (`self.WaveFor` L 1) (`KismetMathLibrary.Min` (`/Game/Eternals/Blueprints/BP_EternalsGI.ExtraEnemies` gi) 1) Location 1400.0)))
+  (if (and (== L 6) (== (`self.CoresCollected`) 3) (not (`self.bBastionSpawned`)))
+    (set `self.bBastionSpawned` true)
+    (bind b (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Bastion.BP_Bastion_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ (`self.ArenaCenter`) (0.0 0.0 300.0)) (`KismetMathLibrary.MakeRotator` :`Yaw` 180.0) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AdjustIfPossibleButAlwaysSpawn")))
+    (set `self.Boss` b)
+    (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "BASTION  -  SIEGE WALKER" true)
+    (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Destroy Bastion. Shoot it while its vents glow.")
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger"))
+  (`self.OpenExit`))
+
+(fn `OpenExit`
+  (if (`self.bExitOpen`) (return))
+  (if (< (`self.CoresCollected`) 5) (return))
+  (if (`KismetSystemLibrary.IsValid` (`self.Boss`)) (return))
+  (set `self.bExitOpen` true)
+  (bind ex (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Extraction.BP_Extraction_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ (`self.ExitPoint`) (0.0 0.0 200.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_ExitOpen.S_ExitOpen")
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` (`self.GetPlayer`)))
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "ALL FIVE CORES SECURED  -  EXTRACTION BEACON ONLINE" 4.0)
+  (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Reach the extraction beacon (cyan light column)."))
+
+(fn `OnEnemyKilled`
+  (params (Enemy :type "Actor Object Reference") (EngagedSeconds :type Float))
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordKill` (`self.GetGI`) EngagedSeconds)
+  (set `self.AliveEnemies` (`KismetMathLibrary.Max` (- (`self.AliveEnemies`) 1) 0)))
+
+(fn `OnPlayerDied`
+  (bind gi (`self.GetGI`))
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordDeath` gi)
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` (`self.GetPlayer`)))
+  (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud "SIGNAL LOST" 2.5)
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "Rebooting at last checkpoint. Collected cores are kept." 3.0)
+  (`/Game/Eternals/UI/WBP_HUD.SetCoach` hud (`/Game/Eternals/Blueprints/BP_EternalsGI.CoachTip` gi) 10.0)
+  (set `self.RespawnTimer` 3.0))
+
+(fn `OnBossDefeated`
+  (params (BossActor :type "Actor Object Reference"))
+  (bind gi (`self.GetGI`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` (`self.GetPlayer`)))
+  (set `self.Boss` null)
+  (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "" false)
+  (bind L (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  (if (== L 10)
+    (set `/Game/Eternals/Blueprints/BP_EternalsGI.bAxiomDefeated` gi true)
+    (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud "AXIOM IS SILENT" 5.0)
+    (`/Game/Eternals/UI/WBP_HUD.Notify` hud "Every bot in the district powers down at once." 5.0)
+    (else
+      (`/Game/Eternals/UI/WBP_HUD.Notify` hud "TARGET DESTROYED" 3.0)))
+  (`self.OpenExit`))
+
+(fn `OnExitReached`
+  (if (`self.bLevelDone`) (return))
+  (set `self.bLevelDone` true)
+  (bind gi (`self.GetGI`))
+  (bind op (`self.GetPlayer`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op true)
+  ; stage 2-5 of the AI loop: analyse the finished level, update the profile, adapt the next one
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.AnalyzePerformance` gi true)
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi (+ (`/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi) (`self.LevelTime`)))
+  (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_TELEMETRY] " (`/Game/Eternals/Blueprints/BP_EternalsGI.TelemetryJson` gi)) false true)
+  (bind L (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "LEVEL {L} CLEAR
+profile: {T}   strength: {S}   work on: {W}" :`L` (`KismetTextLibrary.Conv_IntToText` L) :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.ProfileTier` gi)) :`S` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Strength` gi)) :`W` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Weakness` gi)))) 6.0)
+  (`/Game/Eternals/UI/WBP_HUD.SetCoach` hud (`/Game/Eternals/Blueprints/BP_EternalsGI.CoachTip` gi) 8.0)
+  (if (>= L 10)
+    (`self.ShowEnding`)
+    (else
+      (set `/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi (+ L 1))
+      (`/Game/Eternals/Blueprints/BP_EternalsGI.SaveProgress` gi)
+      (`self.TransitionLater` 6.0))))
+
+(event `TransitionLater`
+  (params (Seconds :type Float))
+  (`KismetSystemLibrary.Delay` Seconds)
+  (`GameplayStatics.OpenLevel` "L_Eternals" true ""))
+
+(fn `ShowEnding`
+  (bind gi (`self.GetGI`))
+  (set `self.bEnding` true)
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` (`self.GetPlayer`)))
+  (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "THE STREETS GO QUIET
+final profile: {T}   kills: {K}   deaths: {D}" :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.ProfileTier` gi)) :`K` (`KismetTextLibrary.Conv_IntToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.TotKills` gi)) :`D` (`KismetTextLibrary.Conv_IntToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.TotDeaths` gi)))) 14.0)
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "AXIOM learned how you fight. In the end, you learned faster. Campaign complete." 14.0)
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.NewCampaign` gi)
+  (`self.TransitionLater` 15.0))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (bind gi (`self.GetGI`))
+  (bind op (`self.GetPlayer`))
+  (if (not (`KismetSystemLibrary.IsValid` op)) (return))
+  (set `self.LevelTime` (+ (`self.LevelTime`) DeltaSeconds))
+  (if (not (`self.bInCutscene`))
+    (set `/Game/Eternals/Blueprints/BP_EternalsGI.LvTime` gi (+ (`/Game/Eternals/Blueprints/BP_EternalsGI.LvTime` gi) DeltaSeconds)))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (bind L (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  ; continuous improvement: re-read the player every 45 s
+  (set `self.AnalyzeTimer` (- (`self.AnalyzeTimer`) DeltaSeconds))
+  (if (<= (`self.AnalyzeTimer`) 0.0)
+    (set `self.AnalyzeTimer` 45.0)
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.AnalyzePerformance` gi false))
+  (if (`KismetSystemLibrary.IsValid` hud)
+    (`/Game/Eternals/UI/WBP_HUD.SetProfile` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "AI DIRECTOR
+profile {T}   difficulty {D}
+strength {S}   weakness {W}" :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.ProfileTier` gi)) :`D` (`KismetTextLibrary.Conv_DoubleToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Difficulty` gi) :`MaximumFractionalDigits` 2) :`S` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Strength` gi)) :`W` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Weakness` gi))))))
+  (if (`self.bInCutscene`)
+    (`self.TickCutscene` DeltaSeconds)
+    (return))
+  ; death and checkpoint respawn
+  (if (> (`self.RespawnTimer`) 0.0)
+    (set `self.RespawnTimer` (- (`self.RespawnTimer`) DeltaSeconds))
+    (if (<= (`self.RespawnTimer`) 0.0)
+      (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.CheckpointPos`) 1.0))
+    (return))
+  (if (or (`self.bLevelDone`) (`self.bEnding`)) (return))
+  ; level 2: the first meeting with Vesper
+  (if (and (== L 2) (not (`self.bVesperTriggered`)) (not (`/Game/Eternals/Blueprints/BP_EternalsGI.bVesperIntroDone` gi)))
+    (bind px (.x (`Actor.K2_GetActorLocation` op)))
+    (if (or (and (> px 1500.0) (>= (`self.CoresCollected`) 2)) (> px 2300.0))
+      (`self.StartVesperIntro`)))
+  ; level 7: AXIOM overloads the street grid
+  (if (>= L 7)
+    (set `self.HazardTimer` (- (`self.HazardTimer`) DeltaSeconds))
+    (if (<= (`self.HazardTimer`) 0.0)
+      (set `self.HazardTimer` (/ (select `bool` (== L 7) :`true` 6.0 :`false` 9.0) (`/Game/Eternals/Blueprints/BP_EternalsGI.Difficulty` gi)))
+      (bind pl (`Actor.K2_GetActorLocation` op))
+      (for k (range 2)
+        (bind hz (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Telegraph.BP_Telegraph_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (+ (.x pl) (`KismetMathLibrary.RandomFloatInRange` -500.0 500.0)) (+ (.y pl) (`KismetMathLibrary.RandomFloatInRange` -400.0 400.0)) 3.0) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+        (`/Game/Eternals/Blueprints/BP_Telegraph.Setup` hz 280.0 1.5 18.0 false))))
+  ; reinforcements keep pressure on, scaled by the director
+  (if (< L 9)
+    (set `self.ReinforceTimer` (- (`self.ReinforceTimer`) DeltaSeconds))
+    (if (<= (`self.ReinforceTimer`) 0.0)
+      (set `self.ReinforceTimer` (/ 40.0 (`/Game/Eternals/Blueprints/BP_EternalsGI.Difficulty` gi)))
+      (if (< (`self.AliveEnemies`) (+ 2 (`/Game/Eternals/Blueprints/BP_EternalsGI.AmbushSize` gi)))
+        (`self.SpawnWave` (`self.WaveFor` L 2) 0 (`Actor.K2_GetActorLocation` op) 2000.0)))))
+
+; ------------------------------------------------------------------ level 2: scripted defeat
+(fn `StartVesperIntro`
+  (set `self.bVesperTriggered` true)
+  (set `self.bInCutscene` true)
+  (set `self.CutStep` 0)
+  (set `self.CutTime` 0.0)
+  (set `self.bSkipRequested` false)
+  (bind op (`self.GetPlayer`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op true)
+  ; freeze the ordinary bots for the scene
+  (for e (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C")
+    (set `Actor.CustomTimeDilation` e 0.0))
+  (bind pl (`Actor.K2_GetActorLocation` op))
+  (bind fwd (`Actor.GetActorForwardVector` op))
+  (bind vloc (+ pl (* (`KismetMathLibrary.Normal` (`KismetMathLibrary.MakeVector` (.x fwd) (.y fwd) 0.0)) 900.0)))
+  (bind v (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Vesper.BP_Vesper_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x vloc) (.y vloc) (+ (.z pl) 40.0)) (`KismetMathLibrary.FindLookAtRotation` vloc pl) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AdjustIfPossibleButAlwaysSpawn")))
+  (set `/Game/Eternals/Blueprints/BP_Vesper.Mode` v 0)
+  (set `self.Boss` v)
+  ; over-the-shoulder camera: behind and beside the operative, looking at Vesper
+  (bind axis (`KismetMathLibrary.Normal` (- vloc pl)))
+  (bind side (`KismetMathLibrary.Cross_VectorVector` axis (0.0 0.0 1.0)))
+  (bind camloc (+ (+ (- pl (* axis 380.0)) (* side 170.0)) (0.0 0.0 95.0)))
+  (bind cam (`|SpawnActorFromClass` :`Class` "/Script/Engine.CameraActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` camloc (`KismetMathLibrary.FindLookAtRotation` camloc (+ (* (+ pl vloc) 0.5) (0.0 0.0 40.0))) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+  (set `self.CutCam` cam)
+  (`PlayerController.SetViewTargetWithBlend` (`GameplayStatics.GetPlayerController` 0) cam 0.8 (enumliteral `EViewTargetBlendFunction` "VTBlend_Cubic") 0.0 false)
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_BossStinger.S_BossStinger")
+  (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "VESPER" true)
+  (`/Game/Eternals/UI/WBP_HUD.SetBossHealth` hud 1.0)
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "A figure steps out of the rain.   (press E to skip)" 3.0))
+
+(fn `SkipCutscene`
+  (if (and (`self.bInCutscene`) (< (`self.CutTime`) 7.4))
+    (set `self.bSkipRequested` true)))
+
+(fn `TickCutscene`
+  (params (Dt :type Float))
+  (bind op (`self.GetPlayer`))
+  (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
+  (bind pc (`GameplayStatics.GetPlayerController` 0))
+  (set `self.CutTime` (+ (`self.CutTime`) Dt))
+  (if (`self.bSkipRequested`)
+    (set `self.bSkipRequested` false)
+    (`PlayerCameraManager.StartCameraFade` (`GameplayStatics.GetPlayerCameraManager` 0) 1.0 1.0 0.01 (make `LinearColor` 0.0 0.0 0.0 1.0) false true)
+    (set `self.CutTime` 7.4)
+    (set `self.CutStep` 4))
+  (if (and (== (`self.CutStep`) 0) (> (`self.CutTime`) 2.2))
+    (set `self.CutStep` 1)
+    (`/Game/Eternals/UI/WBP_HUD.Notify` hud "VESPER:  \"You are the one variable AXIOM cannot model. I am here to fix that.\"" 3.5))
+  ; the operative tries to fight back: three shots that Vesper shrugs off
+  (if (and (== (`self.CutStep`) 1) (> (`self.CutTime`) 3.0))
+    (set `self.CutStep` 2)
+    (if (`KismetSystemLibrary.IsValid` (`self.Boss`))
+      (`Controller.SetControlRotation` pc (`KismetMathLibrary.FindLookAtRotation` (`Actor.K2_GetActorLocation` op) (`Actor.K2_GetActorLocation` (`self.Boss`)))))
+    (`/Game/Eternals/Blueprints/BP_Operative.FireShot` op)
+    (`/Game/Eternals/Blueprints/BP_Operative.FireShot` op)
+    (`/Game/Eternals/Blueprints/BP_Operative.FireShot` op)
+    (`/Game/Eternals/UI/WBP_HUD.Notify` hud "Your shots spark off its shell. No effect." 2.5))
+  (if (and (== (`self.CutStep`) 2) (> (`self.CutTime`) 6.2))
+    (set `self.CutStep` 3)
+    (`PlayerCameraManager.StartCameraFade` (`GameplayStatics.GetPlayerCameraManager` 0) 0.0 1.0 1.1 (make `LinearColor` 0.0 0.0 0.0 1.0) false true))
+  (if (and (>= (`self.CutStep`) 3) (< (`self.CutStep`) 5) (> (`self.CutTime`) 7.4))
+    (set `self.CutStep` 5)
+    ; recovery: Vesper is gone, the operative wakes in the laundry doorway, objectives intact
+    (if (`KismetSystemLibrary.IsValid` (`self.Boss`))
+      (`Actor.K2_DestroyActor` (`self.Boss`)))
+    (set `self.Boss` null)
+    (if (`KismetSystemLibrary.IsValid` (`self.CutCam`))
+      (`Actor.K2_DestroyActor` (`self.CutCam`)))
+    (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.RecoveryPoint`) 0.6)
+    (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op true)
+    (`PlayerController.SetViewTargetWithBlend` pc op 0.0 (enumliteral `EViewTargetBlendFunction` "VTBlend_Linear") 0.0 false)
+    (`/Game/Eternals/UI/WBP_HUD.ShowBoss` hud "" false)
+    (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud "..." 1.5)
+    (set `self.CheckpointPos` (`self.RecoveryPoint`)))
+  (if (and (== (`self.CutStep`) 5) (> (`self.CutTime`) 8.6))
+    (set `self.CutStep` 6)
+    (set `self.bInCutscene` false)
+    (`PlayerCameraManager.StartCameraFade` (`GameplayStatics.GetPlayerCameraManager` 0) 1.0 0.0 1.6 (make `LinearColor` 0.0 0.0 0.0 1.0) false false)
+    (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op false)
+    (for e (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C")
+      (set `Actor.CustomTimeDilation` e 1.0))
+    (bind gi (`self.GetGI`))
+    (set `/Game/Eternals/Blueprints/BP_EternalsGI.bVesperIntroDone` gi true)
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.SaveProgress` gi)
+    (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud "You wake in a doorway. Vesper is gone." 4.0)
+    (`/Game/Eternals/UI/WBP_HUD.Notify` hud "It could have finished you. It wanted you to keep going. The bots did not get that order." 6.0)
+    (`/Game/Eternals/UI/WBP_HUD.SetObjective` hud "Recover the remaining Resonance Cores.")
+    (`self.SpawnWave` "0,1" 0 (`self.RecoveryPoint`) 1300.0)))
+
+; ------------------------------------------------------------------ per-level look and layout
+(fn `ApplyLevelLook`
+  (params (Level :type Integer))
+  (bind fogActor (`GameplayStatics.GetActorOfClass` "/Script/Engine.ExponentialHeightFog"))
+  (if (`KismetSystemLibrary.IsValid` fogActor)
+    (bind fog (cast `ExponentialHeightFogComponent` (`Actor.GetComponentByClass` fogActor "/Script/Engine.ExponentialHeightFogComponent")))
+    (`ExponentialHeightFogComponent.SetFogInscatteringColor` fog (select `int` Level :`0` (make `LinearColor` 0.03 0.025 0.02 1.0) :`1` (make `LinearColor` 0.05 0.035 0.02 1.0) :`2` (make `LinearColor` 0.04 0.02 0.06 1.0) :`3` (make `LinearColor` 0.015 0.045 0.05 1.0) :`4` (make `LinearColor` 0.02 0.05 0.03 1.0) :`5` (make `LinearColor` 0.015 0.025 0.07 1.0) :`6` (make `LinearColor` 0.07 0.035 0.01 1.0) :`7` (make `LinearColor` 0.08 0.025 0.01 1.0) :`8` (make `LinearColor` 0.07 0.01 0.01 1.0) :`9` (make `LinearColor` 0.06 0.01 0.07 1.0) :`10` (make `LinearColor` 0.09 0.005 0.005 1.0)))
+    (`ExponentialHeightFogComponent.SetFogDensity` fog (+ 0.015 (* 0.003 (`KismetMathLibrary.Conv_IntToDouble` Level)))))
+  ; AXIOM's presence grows: its spire appears at the junction from level 4
+  (if (>= Level 4)
+    (bind spire (`|SpawnActorFromClass` :`Class` "/Script/Engine.StaticMeshActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` 3250.0 (select `bool` (>= Level 10) :`true` 0.0 :`false` 2150.0) 0.0) (`KismetMathLibrary.MakeRotator`) (select `bool` (>= Level 10) :`true` (1.6 1.6 1.4) :`false` (1.0 1.0 1.0))) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (bind smc (`StaticMeshActor.StaticMeshComponent` spire))
+    (`StaticMeshComponent.SetMobility` smc (enumliteral `EComponentMobility` "Movable"))
+    (`StaticMeshComponent.SetStaticMesh` smc "/Game/Eternals/Meshes/Pickups/SM_AxiomSpire.SM_AxiomSpire")))
+
+(fn `PlaceCover`
+  (params (Level :type Integer))
+  (bind set (select `int` Level :`0` "" :`1` "0,3" :`2` "1,4,6" :`3` "0,2,5,7" :`4` "1,3,6,8" :`5` "0,2,4,7,9" :`6` "1,3,5,8,9" :`7` "0,2,4,6,8" :`8` "1,2,5,7,9" :`9` "8,9" :`10` "8,9"))
+  (bind parts (`KismetStringLibrary.ParseIntoArray` set "," true))
+  (for s parts
+    (bind p (`KismetArrayLibrary.Array_Get` (`self.CoverPoints`) (`KismetStringLibrary.Conv_StringToInt` s)))
+    (bind cover (`|SpawnActorFromClass` :`Class` "/Script/Engine.StaticMeshActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x p) (.y p) 0.0) (`KismetMathLibrary.MakeRotator` :`Yaw` (.z p)) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (bind smc (`StaticMeshActor.StaticMeshComponent` cover))
+    (`StaticMeshComponent.SetMobility` smc (enumliteral `EComponentMobility` "Movable"))
+    (`StaticMeshComponent.SetStaticMesh` smc "/Game/Eternals/Meshes/Pickups/SM_Barricade.SM_Barricade")))

@@ -1,0 +1,10 @@
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (`SceneComponent.K2_AddLocalRotation` :`self` (`self.Mesh`) :`DeltaRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (* 30.0 DeltaSeconds))))
+
+(event `self.ReceiveActorBeginOverlap`
+  (params (OtherActor))
+  (if (and (not (`self.bUsed`)) (== OtherActor (`GameplayStatics.GetPlayerCharacter` 0)))
+    (set `self.bUsed` true)
+    (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGM.OnExitReached` gm)))

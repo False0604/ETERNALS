@@ -1,0 +1,77 @@
+(fn `SetHealth`
+  (params (Pct :type Float) (Current :type Float))
+  (`ProgressBar.SetPercent` :`self` (`self.HealthBar`) :`InPercent` Pct)
+  (`ProgressBar.SetFillColorAndOpacity` :`self` (`self.HealthBar`) :`InColor` (select `bool` (< Pct 0.3) :`true` (make `LinearColor` 1.0 0.12 0.05 1.0) :`false` (make `LinearColor` 1.0 0.78 0.12 1.0)))
+  (`TextBlock.SetText` :`self` (`self.HealthText`) :`InText` (`|FormatText` :`Format` "HEALTH {H}" :`H` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` Current)))))
+
+(fn `SetAmmo`
+  (params (Mag :type Integer) (Reserve :type Integer) (Reloading :type Boolean))
+  (if Reloading
+    (`TextBlock.SetText` :`self` (`self.AmmoText`) :`InText` "RELOADING")
+    (else
+      (`TextBlock.SetText` :`self` (`self.AmmoText`) :`InText` (`|FormatText` :`Format` "{M} / {R}" :`M` (`KismetTextLibrary.Conv_IntToText` Mag) :`R` (`KismetTextLibrary.Conv_IntToText` Reserve))))))
+
+(fn `SetCores`
+  (params (Count :type Integer) (Total :type Integer))
+  (`TextBlock.SetText` :`self` (`self.CoresText`) :`InText` (`|FormatText` :`Format` "RESONANCE CORES  {C} / {T}" :`C` (`KismetTextLibrary.Conv_IntToText` Count) :`T` (`KismetTextLibrary.Conv_IntToText` Total))))
+
+(fn `SetLevel`
+  (params (Level :type Integer) (Name :type String))
+  (`TextBlock.SetText` :`self` (`self.LevelText`) :`InText` (`|FormatText` :`Format` "LEVEL {L}  {N}" :`L` (`KismetTextLibrary.Conv_IntToText` Level) :`N` (`KismetTextLibrary.Conv_StringToText` (`KismetStringLibrary.ToUpper` Name)))))
+
+(fn `SetObjective`
+  (params (Objective :type String))
+  (`TextBlock.SetText` :`self` (`self.ObjectiveText`) :`InText` (`KismetTextLibrary.Conv_StringToText` Objective)))
+
+(fn `SetProfile`
+  (params (Info :type String))
+  (`TextBlock.SetText` :`self` (`self.ProfileText`) :`InText` (`KismetTextLibrary.Conv_StringToText` Info)))
+
+(fn `ShowBoss`
+  (params (Name :type String) (bShow :type Boolean))
+  (`TextBlock.SetText` :`self` (`self.BossName`) :`InText` (`KismetTextLibrary.Conv_StringToText` Name))
+  (`Widget.SetVisibility` :`self` (`self.BossName`) :`InVisibility` (select `bool` bShow :`true` (enumliteral `ESlateVisibility` "HitTestInvisible") :`false` (enumliteral `ESlateVisibility` "Hidden")))
+  (`Widget.SetVisibility` :`self` (`self.BossBar`) :`InVisibility` (select `bool` bShow :`true` (enumliteral `ESlateVisibility` "HitTestInvisible") :`false` (enumliteral `ESlateVisibility` "Hidden"))))
+
+(fn `SetBossHealth`
+  (params (Pct :type Float))
+  (`ProgressBar.SetPercent` :`self` (`self.BossBar`) :`InPercent` Pct))
+
+(fn `Notify`
+  (params (Message :type String) (Seconds :type Float))
+  (`TextBlock.SetText` :`self` (`self.NotifyText`) :`InText` (`KismetTextLibrary.Conv_StringToText` Message))
+  (`Widget.SetRenderOpacity` :`self` (`self.NotifyText`) :`InOpacity` 1.0)
+  (set `self.NotifyTimer` Seconds))
+
+(fn `SetCoach`
+  (params (Tip :type String) (Seconds :type Float))
+  (`TextBlock.SetText` :`self` (`self.CoachText`) :`InText` (`KismetTextLibrary.Conv_StringToText` (`KismetStringLibrary.Concat_StrStr` "COACH  " Tip)))
+  (`Widget.SetRenderOpacity` :`self` (`self.CoachText`) :`InOpacity` 1.0)
+  (set `self.CoachTimer` Seconds))
+
+(fn `ShowTitle`
+  (params (Title :type String) (Seconds :type Float))
+  (`TextBlock.SetText` :`self` (`self.CenterTitle`) :`InText` (`KismetTextLibrary.Conv_StringToText` Title))
+  (`Widget.SetRenderOpacity` :`self` (`self.CenterTitle`) :`InOpacity` 1.0)
+  (set `self.TitleTimer` Seconds))
+
+(fn `SetCutscene`
+  (params (bOn :type Boolean))
+  (`Widget.SetVisibility` :`self` (`self.LetterTop`) :`InVisibility` (select `bool` bOn :`true` (enumliteral `ESlateVisibility` "HitTestInvisible") :`false` (enumliteral `ESlateVisibility` "Hidden")))
+  (`Widget.SetVisibility` :`self` (`self.LetterBottom`) :`InVisibility` (select `bool` bOn :`true` (enumliteral `ESlateVisibility` "HitTestInvisible") :`false` (enumliteral `ESlateVisibility` "Hidden")))
+  (`Widget.SetVisibility` :`self` (`self.Crosshair`) :`InVisibility` (select `bool` bOn :`true` (enumliteral `ESlateVisibility` "Hidden") :`false` (enumliteral `ESlateVisibility` "HitTestInvisible"))))
+
+(fn `DamageFlash`
+  (params (Strength :type Float))
+  (set `self.VignetteAlpha` (`KismetMathLibrary.FClamp` (+ (`self.VignetteAlpha`) Strength) 0.0 0.6)))
+
+(event `self.Tick`
+  (params (MyGeometry) (InDeltaTime))
+  (set `self.NotifyTimer` (- (`self.NotifyTimer`) InDeltaTime))
+  (`Widget.SetRenderOpacity` :`self` (`self.NotifyText`) :`InOpacity` (`KismetMathLibrary.FClamp` (`self.NotifyTimer`) 0.0 1.0))
+  (set `self.CoachTimer` (- (`self.CoachTimer`) InDeltaTime))
+  (`Widget.SetRenderOpacity` :`self` (`self.CoachText`) :`InOpacity` (`KismetMathLibrary.FClamp` (`self.CoachTimer`) 0.0 1.0))
+  (set `self.TitleTimer` (- (`self.TitleTimer`) InDeltaTime))
+  (`Widget.SetRenderOpacity` :`self` (`self.CenterTitle`) :`InOpacity` (`KismetMathLibrary.FClamp` (`self.TitleTimer`) 0.0 1.0))
+  (set `self.VignetteAlpha` (`KismetMathLibrary.FMax` (- (`self.VignetteAlpha`) (* InDeltaTime 0.8)) 0.0))
+  (`Image.SetColorAndOpacity` :`self` (`self.DamageVignette`) :`InColorAndOpacity` (make `LinearColor` 0.7 0.0 0.0 (`self.VignetteAlpha`))))

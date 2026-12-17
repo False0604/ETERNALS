@@ -259,4 +259,16 @@ blender -b --factory-startup -P Scripts/render_before.py              old-model 
 
 Iteration 2: a few deliberate cyan and magenta sources with a reason to be there (karaoke bar, hotel blade sign, one large ad screen), balconies and an entrance lobby for facade variety, parked vehicles, rubbish and street clutter. Then the Unreal first import once UE5 is installed.
 
+## Unreal game build (UE 5.9, state on 2026-12-17)
+
+UE 5.9 is now installed and the game is built in the local project `MyProject` (backup of it from before this work: `MyProject/Saved/Backups/MyProject_before_eternals_2026-12-17.zip`). Scripts are in `tempo/env/unreal/game/`, start with its README. The street kit was imported with `eternals_pipeline.py`, which needed several fixes for 5.9 (collision was lost on import).
+
+- Blender characters and props from `tempo/env/blender/Scripts/build_characters.py`: Resonance Core, Arc Carbine, five enemy types, Bastion, and armour parts for the operative, Vesper and AXIOM (worn on the stock UE mannequin, so they use its animations). Renders in `tempo/env/renders/chars/`.
+- 13 synthesised sound effects (`tempo/env/audio/make_sfx.py`).
+- 15 Blueprints written in the Blueprint graph DSL (`tempo/env/unreal/game/dsl/`): health, carbine, reload, dash, ammo drops, five cores per level with ambushes, checkpoints, extraction, ten levels, death and respawn, save/load, HUD, and a rules-based director that scores five skills and nudges difficulty by at most 0.12 per level. Telemetry is written to the log as JSON for the AI side to pick up.
+- Played through with the test helpers: level 1 start to finish, level 2 Vesper defeat, level 6 Bastion, level 9 Vesper fight, level 10 AXIOM with relays, and the ending.
+- Lighting pass (`eternals_pipeline.night_grade()`): the first import looked like a sepia daytime street. It now has manual exposure, a 4300 K white balance, mixed shop light temperatures with one magenta and one cyan shop, and dimmer shop interiors. Before/after: `tempo/env/renders/ue/`.
+
+Open: levels 3-8 hazards in real play, balance and feel with a real mouse and keyboard, `CAM_wide` sits behind a facade, the extraction beacon is very bright up close.
+
 **Git:** everything is committed locally on `main`, nothing is pushed (see "On hold" above for the push permission problem).

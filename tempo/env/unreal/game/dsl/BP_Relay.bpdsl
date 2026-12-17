@@ -1,0 +1,17 @@
+(event `self.ReceiveBeginPlay`
+  (set `self.Health` 260.0))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (`LightComponent.SetIntensity` :`self` (`self.Glow`) :`NewIntensity` (+ 6000.0 (* 4000.0 (`KismetMathLibrary.Sin` (* 6.0 (`KismetSystemLibrary.GetGameTimeInSeconds`)))))))
+
+(event `self.ReceiveAnyDamage`
+  (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))
+  (if (`self.bDead`) (return))
+  (set `self.Health` (- (`self.Health`) Damage))
+  (if (<= (`self.Health`) 0.0)
+    (set `self.bDead` true)
+    (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_Explosion.S_Explosion" (`Actor.K2_GetActorLocation` self))
+    (bind ax (cast `/Game/Eternals/Blueprints/BP_Axiom` (`self.Owner_`)))
+    (`/Game/Eternals/Blueprints/BP_Axiom.RelayDestroyed` ax (`Actor.K2_GetActorLocation` self))
+    (`Actor.K2_DestroyActor` self)))

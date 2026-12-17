@@ -1,0 +1,185 @@
+(event `self.ReceiveBeginPlay`
+  (`parent.ReceiveBeginPlay`)
+  (bind pc (`GameplayStatics.GetPlayerController` 0))
+  (bind hud (`|CreateWidget` :`Class` "/Game/Eternals/UI/WBP_HUD.WBP_HUD_C" :`OwningPlayer` pc))
+  (set `self.HUD` hud)
+  (`UserWidget.AddToViewport` hud 0)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Helmet`) :`Parent` (`self.Mesh`) :`SocketName` "head" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.ChestCell`) :`Parent` (`self.Mesh`) :`SocketName` "spine_05" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Belt`) :`Parent` (`self.Mesh`) :`SocketName` "pelvis" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Suit_Operative.MI_Suit_Operative")
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Suit_Operative.MI_Suit_Operative")
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.FirstPersonMesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Suit_Operative.MI_Suit_Operative")
+  (`PrimitiveComponent.SetMaterial` :`self` (`self.FirstPersonMesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Suit_Operative.MI_Suit_Operative")
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.Helmet`) :`bNewOwnerNoSee` true)
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.ChestCell`) :`bNewOwnerNoSee` true)
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.Belt`) :`bNewOwnerNoSee` true)
+  (set `self.LastPos` (`Actor.K2_GetActorLocation` self))
+  (`PrimitiveComponent.SetCollisionResponseToChannel` :`self` (`self.CapsuleComponent`) :`Channel` (enumliteral `ECollisionChannel` "ECC_Visibility") :`NewResponse` (enumliteral `ECollisionResponse` "ECR_Block"))
+  (`self.RefreshHUD`))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_Fire`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Fire.IA_Fire"))
+  (:`Started` (set `self.bTriggerHeld` true))
+  (:`Completed` (set `self.bTriggerHeld` false)))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_Reload`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Reload.IA_Reload"))
+  (:`Started` (`self.StartReload`)))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_Dash`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Dash.IA_Dash"))
+  (:`Started` (`self.Dash`)))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_Skip`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Skip.IA_Skip"))
+  (:`Started`
+    (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGM.SkipCutscene` gm)))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (set `self.FireCooldown` (- (`self.FireCooldown`) DeltaSeconds))
+  (set `self.DashCooldown` (- (`self.DashCooldown`) DeltaSeconds))
+  (set `self.InvulnTimer` (- (`self.InvulnTimer`) DeltaSeconds))
+  (set `self.MuzzleTimer` (- (`self.MuzzleTimer`) DeltaSeconds))
+  (set `self.Recoil` (`KismetMathLibrary.FMax` (- (`self.Recoil`) (* DeltaSeconds 2.5)) 0.0))
+  (`LightComponent.SetIntensity` :`self` (`self.MuzzleLight`) :`NewIntensity` (select `bool` (> (`self.MuzzleTimer`) 0.0) :`true` 9000.0 :`false` 0.0))
+  (if (`self.bReloading`)
+    (set `self.ReloadTimer` (- (`self.ReloadTimer`) DeltaSeconds))
+    (if (<= (`self.ReloadTimer`) 0.0)
+      (bind need (`KismetMathLibrary.Min` (- (`self.MagSize`) (`self.Mag`)) (`self.Reserve`)))
+      (set `self.Mag` (+ (`self.Mag`) need))
+      (set `self.Reserve` (- (`self.Reserve`) need))
+      (set `self.bReloading` false)))
+  (if (and (not (`self.bDead`)) (not (`self.bInputLocked`)))
+    (if (and (`self.bTriggerHeld`) (<= (`self.FireCooldown`) 0.0) (not (`self.bReloading`)))
+      (if (> (`self.Mag`) 0)
+        (`self.FireShot`)
+        (else
+          (set `self.FireCooldown` 0.4)
+          (if (> (`self.Reserve`) 0)
+            (`self.StartReload`)
+            (else
+              (`self.Notify` "OUT OF AMMO  -  destroyed bots drop energy cells" 1.5))))))
+    ; slow regeneration after 5 s without damage, up to half health
+    (set `self.RegenDelay` (- (`self.RegenDelay`) DeltaSeconds))
+    (if (and (<= (`self.RegenDelay`) 0.0) (< (`self.Health`) (* 0.5 (`self.MaxHealth`))))
+      (set `self.Health` (`KismetMathLibrary.FMin` (+ (`self.Health`) (* 5.0 DeltaSeconds)) (* 0.5 (`self.MaxHealth`)))))
+    (bind here (`Actor.K2_GetActorLocation` self))
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordDistance` gi (`KismetMathLibrary.Vector_Distance2D` here (`self.LastPos`)))
+    (set `self.LastPos` here))
+  (`self.RefreshHUD`))
+
+(fn `FireShot`
+  (set `self.Mag` (- (`self.Mag`) 1))
+  (set `self.FireCooldown` 0.11)
+  (set `self.MuzzleTimer` 0.05)
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_PlayerShot.S_PlayerShot" 0.55)
+  (bind cam (`self.FirstPersonCamera`))
+  (bind start (`SceneComponent.K2_GetComponentLocation` cam))
+  (bind dir (`KismetMathLibrary.RandomUnitVectorInConeInDegrees` (`SceneComponent.GetForwardVector` cam) (+ 0.4 (* 2.0 (`self.Recoil`)))))
+  (bind finish (+ start (* dir 9000.0)))
+  (bind (hit ok) (`KismetSystemLibrary.LineTraceSingle` :`Start` start :`End` finish :`TraceChannel` (enumliteral `ETraceTypeQuery` "TraceTypeQuery1") :`bTraceComplex` false :`DrawDebugType` (enumliteral `EDrawDebugTrace` "None") :`bIgnoreSelf` true))
+  (bind (_b _io _t _d _loc impact _n _in _pm hitActor) (`GameplayStatics.BreakHitResult` hit))
+  (bind isEnemy (and ok (`KismetSystemLibrary.IsValid` hitActor) (`Actor.ActorHasTag` hitActor "Enemy")))
+  (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordShot` gi isEnemy)
+  (if (and ok (`KismetSystemLibrary.IsValid` hitActor))
+    (`GameplayStatics.ApplyDamage` hitActor (`self.ShotDamage`) (`Pawn.GetController` self) self null))
+  (if isEnemy
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_HitMarker.S_HitMarker" 0.7))
+  (bind tracer (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Tracer.BP_Tracer_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`SceneComponent.K2_GetComponentLocation` (`self.GunMuzzle`)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+  (`/Game/Eternals/Blueprints/BP_Tracer.Setup` tracer (`SceneComponent.K2_GetComponentLocation` (`self.GunMuzzle`)) (select `bool` ok :`true` impact :`false` finish))
+  (`Pawn.AddControllerPitchInput` self -0.22)
+  (`Pawn.AddControllerYawInput` self (`KismetMathLibrary.RandomFloatInRange` -0.08 0.08))
+  (set `self.Recoil` (`KismetMathLibrary.FMin` (+ (`self.Recoil`) 0.12) 1.0)))
+
+(fn `StartReload`
+  (if (and (not (`self.bReloading`)) (< (`self.Mag`) (`self.MagSize`)) (> (`self.Reserve`) 0) (not (`self.bDead`)))
+    (set `self.bReloading` true)
+    (set `self.ReloadTimer` 1.3)
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_Reload.S_Reload" 0.6)))
+
+(fn `Dash`
+  (if (and (<= (`self.DashCooldown`) 0.0) (not (`self.bInputLocked`)) (not (`self.bDead`)))
+    (bind mv (`Pawn.GetLastMovementInputVector` self))
+    (bind dir (select `bool` (> (`KismetMathLibrary.VSize` mv) 0.1) :`true` (`KismetMathLibrary.Normal` mv) :`false` (`Actor.GetActorForwardVector` self)))
+    (`Character.LaunchCharacter` self (+ (* dir 1900.0) (0.0 0.0 120.0)) true false)
+    (set `self.DashCooldown` 1.1)
+    (set `self.InvulnTimer` 0.3)
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_Dash.S_Dash" 0.6)
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordDash` gi)))
+
+(event `self.ReceiveAnyDamage`
+  (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))
+  (if (and (not (`self.bDead`)) (<= (`self.InvulnTimer`) 0.0) (not (`self.bInputLocked`)))
+    (set `self.Health` (- (`self.Health`) Damage))
+    (set `self.RegenDelay` 5.0)
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_PlayerHurt.S_PlayerHurt" 0.7)
+    (`/Game/Eternals/UI/WBP_HUD.DamageFlash` (`self.HUD`) (/ Damage 40.0))
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordDamage` gi Damage)
+    (if (<= (`self.Health`) 0.0)
+      (`self.Die`))))
+
+(fn `Die`
+  (set `self.bDead` true)
+  (set `self.Health` 0.0)
+  (set `self.bTriggerHeld` false)
+  (bind pc (`GameplayStatics.GetPlayerController` 0))
+  (`Controller.SetIgnoreMoveInput` pc true)
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.OnPlayerDied` gm))
+
+(fn `RespawnAt`
+  (params (Location :type "Vector Structure") (HealthFraction :type Float))
+  (`Actor.K2_TeleportTo` self Location (`Actor.K2_GetActorRotation` self))
+  (set `self.Health` (* (`self.MaxHealth`) HealthFraction))
+  (set `self.Mag` (`self.MagSize`))
+  (set `self.Reserve` (`KismetMathLibrary.Max` (`self.Reserve`) 60))
+  (set `self.bDead` false)
+  (set `self.bReloading` false)
+  (set `self.InvulnTimer` 2.0)
+  (set `self.LastPos` Location)
+  (`self.SetInputLocked` false))
+
+(fn `SetInputLocked`
+  (params (bLocked :type Boolean))
+  (set `self.bInputLocked` bLocked)
+  (set `self.bTriggerHeld` false)
+  (bind pc (`GameplayStatics.GetPlayerController` 0))
+  (`Controller.SetIgnoreMoveInput` pc bLocked)
+  (`Controller.SetIgnoreLookInput` pc bLocked)
+  (`/Game/Eternals/UI/WBP_HUD.SetCutscene` (`self.HUD`) bLocked)
+  ; third-person body and armour show only while a cinematic camera is active
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.Mesh`) :`bNewOwnerNoSee` (not bLocked))
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.Helmet`) :`bNewOwnerNoSee` (not bLocked))
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.ChestCell`) :`bNewOwnerNoSee` (not bLocked))
+  (`PrimitiveComponent.SetOwnerNoSee` :`self` (`self.Belt`) :`bNewOwnerNoSee` (not bLocked))
+  (`SceneComponent.SetVisibility` :`self` (`self.FirstPersonMesh`) :`bNewVisibility` (not bLocked) :`bPropagateToChildren` false)
+  (`SceneComponent.SetVisibility` :`self` (`self.Gun`) :`bNewVisibility` (not bLocked) :`bPropagateToChildren` true))
+
+(fn `AddAmmo`
+  (params (Amount :type Integer))
+  (set `self.Reserve` (`KismetMathLibrary.Min` (+ (`self.Reserve`) Amount) 300))
+  (`self.Notify` (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "+{A} ENERGY CELLS" :`A` (`KismetTextLibrary.Conv_IntToText` Amount))) 1.0))
+
+(fn `Heal`
+  (params (Amount :type Float))
+  (set `self.Health` (`KismetMathLibrary.FMin` (+ (`self.Health`) Amount) (`self.MaxHealth`)))
+  (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.LvHeals` gi (+ (`/Game/Eternals/Blueprints/BP_EternalsGI.LvHeals` gi) 1))
+  (`self.Notify` "+HEALTH" 1.0))
+
+(fn `Notify`
+  (params (Message :type String) (Seconds :type Float))
+  (if (`KismetSystemLibrary.IsValid` (`self.HUD`))
+    (`/Game/Eternals/UI/WBP_HUD.Notify` (`self.HUD`) Message Seconds)))
+
+(fn `RefreshHUD`
+  (if (`KismetSystemLibrary.IsValid` (`self.HUD`))
+    (`/Game/Eternals/UI/WBP_HUD.SetHealth` (`self.HUD`) (/ (`self.Health`) (`self.MaxHealth`)) (`self.Health`))
+    (`/Game/Eternals/UI/WBP_HUD.SetAmmo` (`self.HUD`) (`self.Mag`) (`self.Reserve`) (`self.bReloading`))))

@@ -1,0 +1,222 @@
+; ETERNALS game instance: campaign state and the adaptive AI loop.
+; Stage 1 collects gameplay data (Record* functions), stage 2 analyses it (AnalyzePerformance),
+; stage 3 keeps the player profile (SkillScore, ProfileTier, Strength, Weakness), stage 4A coaches
+; (BuildCoachTip), stage 4B adapts the game (ApplyDifficulty), stage 5 repeats every level and mid-level.
+; This is an explainable rules-based director, not a trained model. TelemetryJson writes the same data to
+; the log for an external model (tempo/ai/ue_bridge.py), and ExternalDifficulty lets one drive stage 4B.
+
+(event `self.ReceiveInit`
+  (`self.LoadProgress`))
+
+(fn `NewCampaign`
+  (set `self.CurrentLevel` 1)
+  (set `self.SkillScore` 0.45)
+  (set `self.Difficulty` 1.0)
+  (set `self.SamplesSeen` 0)
+  (set `self.TotShots` 0)
+  (set `self.TotHits` 0)
+  (set `self.TotDeaths` 0)
+  (set `self.TotKills` 0)
+  (set `self.TotTime` 0.0)
+  (set `self.bVesperIntroDone` false)
+  (set `self.ProfileTier` "Unrated")
+  (set `self.Strength` "-")
+  (set `self.Weakness` "-")
+  (set `self.CoachTip` "Collect the five Resonance Cores. Bots guard every one.")
+  (`self.ApplyDifficulty` 0.45)
+  (`self.SaveProgress`))
+
+(fn `ResetLevelMetrics`
+  (set `self.LvShots` 0)
+  (set `self.LvHits` 0)
+  (set `self.LvDamageTaken` 0.0)
+  (set `self.LvDeaths` 0)
+  (set `self.LvKills` 0)
+  (set `self.LvTime` 0.0)
+  (set `self.LvDashes` 0)
+  (set `self.LvReactionSum` 0.0)
+  (set `self.LvReactionCount` 0)
+  (set `self.LvKillTimeSum` 0.0)
+  (set `self.LvDistance` 0.0)
+  (set `self.LvCores` 0))
+
+(fn `RecordShot`
+  (params (bHit :type Boolean))
+  (set `self.LvShots` (+ (`self.LvShots`) 1))
+  (set `self.TotShots` (+ (`self.TotShots`) 1))
+  (if bHit
+    (set `self.LvHits` (+ (`self.LvHits`) 1))
+    (set `self.TotHits` (+ (`self.TotHits`) 1))))
+
+(fn `RecordDamage`
+  (params (Amount :type Float))
+  (set `self.LvDamageTaken` (+ (`self.LvDamageTaken`) Amount)))
+
+(fn `RecordKill`
+  (params (EngagedSeconds :type Float))
+  (set `self.LvKills` (+ (`self.LvKills`) 1))
+  (set `self.TotKills` (+ (`self.TotKills`) 1))
+  (set `self.LvKillTimeSum` (+ (`self.LvKillTimeSum`) EngagedSeconds)))
+
+(fn `RecordDeath`
+  (set `self.LvDeaths` (+ (`self.LvDeaths`) 1))
+  (set `self.TotDeaths` (+ (`self.TotDeaths`) 1))
+  (`self.AnalyzePerformance` false))
+
+(fn `RecordDash`
+  (set `self.LvDashes` (+ (`self.LvDashes`) 1)))
+
+(fn `RecordReaction`
+  (params (Seconds :type Float))
+  (set `self.LvReactionSum` (+ (`self.LvReactionSum`) (`KismetMathLibrary.FMin` Seconds 4.0)))
+  (set `self.LvReactionCount` (+ (`self.LvReactionCount`) 1)))
+
+(fn `RecordDistance`
+  (params (Cm :type Float))
+  (set `self.LvDistance` (+ (`self.LvDistance`) Cm)))
+
+; Stage 2 + 3. bFinal commits the level into the profile (end of level); otherwise a provisional read
+; (every 45 s and on each death) only nudges difficulty, so one bad fight never decides the profile.
+(fn `AnalyzePerformance`
+  (params (bFinal :type Boolean))
+  (locals (Minutes :type Float) (AccN :type Float) (React :type Float) (Surv :type Float) (Eff :type Float)
+          (Mob :type Float) (LevelScore :type Float) (Best :type Float) (Worst :type Float) (Score :type Float))
+  (set `local.Minutes` (`KismetMathLibrary.FMax` (/ (`self.LvTime`) 60.0) 0.5))
+  (if (> (`self.LvShots`) 8)
+    (set `self.Accuracy` (/ (`KismetMathLibrary.Conv_IntToDouble` (`self.LvHits`)) (`KismetMathLibrary.Conv_IntToDouble` (`self.LvShots`)))))
+  (set `local.AccN` (`KismetMathLibrary.FClamp` (/ (`self.Accuracy`) 0.6) 0.0 1.0))
+  (if (> (`self.LvReactionCount`) 0)
+    (set `self.ReactionTime` (/ (`self.LvReactionSum`) (`KismetMathLibrary.Conv_IntToDouble` (`self.LvReactionCount`)))))
+  (set `local.React` (`KismetMathLibrary.FClamp` (/ (- 1.8 (`self.ReactionTime`)) 1.4) 0.0 1.0))
+  (set `local.Surv` (`KismetMathLibrary.FClamp` (- (- 1.0 (/ (/ (`self.LvDamageTaken`) (`local.Minutes`)) 160.0)) (* (`KismetMathLibrary.Conv_IntToDouble` (`self.LvDeaths`)) 0.2)) 0.0 1.0))
+  (set `local.Eff` (`KismetMathLibrary.FClamp` (/ (/ (`KismetMathLibrary.Conv_IntToDouble` (`self.LvKills`)) (`local.Minutes`)) 4.0) 0.0 1.0))
+  (set `local.Mob` (+ (* 0.5 (`KismetMathLibrary.FClamp` (/ (/ (`KismetMathLibrary.Conv_IntToDouble` (`self.LvDashes`)) (`local.Minutes`)) 5.0) 0.0 1.0)) (* 0.5 (`KismetMathLibrary.FClamp` (/ (/ (`self.LvDistance`) (`local.Minutes`)) 5000.0) 0.0 1.0))))
+  (set `self.Survivability` (`local.Surv`))
+  (set `self.Efficiency` (`local.Eff`))
+  (set `self.Mobility` (`local.Mob`))
+  (set `local.LevelScore` (+ (* 0.3 (`local.AccN`)) (* 0.2 (`local.React`)) (* 0.3 (`local.Surv`)) (* 0.1 (`local.Eff`)) (* 0.1 (`local.Mob`))))
+  ; strengths and weaknesses
+  (set `local.Best` -1.0)
+  (set `local.Worst` 2.0)
+  (if (> (`local.AccN`) (`local.Best`)) (set `local.Best` (`local.AccN`)) (set `self.Strength` "accuracy"))
+  (if (> (`local.React`) (`local.Best`)) (set `local.Best` (`local.React`)) (set `self.Strength` "reaction speed"))
+  (if (> (`local.Surv`) (`local.Best`)) (set `local.Best` (`local.Surv`)) (set `self.Strength` "survivability"))
+  (if (> (`local.Eff`) (`local.Best`)) (set `local.Best` (`local.Eff`)) (set `self.Strength` "kill speed"))
+  (if (> (`local.Mob`) (`local.Best`)) (set `local.Best` (`local.Mob`)) (set `self.Strength` "movement"))
+  (if (< (`local.AccN`) (`local.Worst`)) (set `local.Worst` (`local.AccN`)) (set `self.Weakness` "accuracy"))
+  (if (< (`local.React`) (`local.Worst`)) (set `local.Worst` (`local.React`)) (set `self.Weakness` "reaction speed"))
+  (if (< (`local.Surv`) (`local.Worst`)) (set `local.Worst` (`local.Surv`)) (set `self.Weakness` "survivability"))
+  (if (< (`local.Eff`) (`local.Worst`)) (set `local.Worst` (`local.Eff`)) (set `self.Weakness` "kill speed"))
+  (if (< (`local.Mob`) (`local.Worst`)) (set `local.Worst` (`local.Mob`)) (set `self.Weakness` "movement"))
+  (if bFinal
+    (if (== (`self.SamplesSeen`) 0)
+      (set `self.SkillScore` (`local.LevelScore`))
+      (else
+        (set `self.SkillScore` (+ (* 0.6 (`self.SkillScore`)) (* 0.4 (`local.LevelScore`))))))
+    (`KismetArrayLibrary.Array_Add` (`self.SkillHistory`) (`self.SkillScore`))
+    (set `self.SamplesSeen` (+ (`self.SamplesSeen`) 1))
+    (set `local.Score` (`self.SkillScore`))
+    (else
+      (set `local.Score` (+ (* 0.75 (`self.SkillScore`)) (* 0.25 (`local.LevelScore`))))))
+  (if (< (`local.Score`) 0.3)
+    (set `self.ProfileTier` "Beginner")
+    (elif (< (`local.Score`) 0.45)
+      (set `self.ProfileTier` "Developing")
+      (elif (< (`local.Score`) 0.6)
+        (set `self.ProfileTier` "Intermediate")
+        (elif (< (`local.Score`) 0.75)
+          (set `self.ProfileTier` "Advanced")
+          (else
+            (set `self.ProfileTier` "Expert"))))))
+  (`self.ApplyDifficulty` (`local.Score`))
+  (`self.BuildCoachTip`))
+
+; Stage 4B. Difficulty moves at most 0.12 per read toward a target set by the score. It changes enemy
+; aggression, fire rate, aim spread, reaction delay and group size; never enemy health.
+(fn `ApplyDifficulty`
+  (params (Score :type Float))
+  (locals (Target :type Float))
+  (set `local.Target` (`KismetMathLibrary.Lerp` 0.65 1.45 (`KismetMathLibrary.FClamp` Score 0.0 1.0)))
+  (if (`self.bUseExternalModel`)
+    (set `local.Target` (`KismetMathLibrary.FClamp` (`self.ExternalDifficulty`) 0.6 1.5)))
+  (if (<= (`self.Difficulty`) 0.01) (set `self.Difficulty` 1.0))
+  (set `self.Difficulty` (+ (`self.Difficulty`) (`KismetMathLibrary.FClamp` (- (`local.Target`) (`self.Difficulty`)) -0.12 0.12)))
+  (set `self.AggressionMul` (`self.Difficulty`))
+  (set `self.FireRateMul` (`self.Difficulty`))
+  (set `self.AccuracyMul` (/ 1.0 (`self.Difficulty`)))
+  (set `self.ReactionDelay` (/ 0.9 (`self.Difficulty`)))
+  (set `self.ExtraEnemies` (`KismetMathLibrary.Clamp` (`KismetMathLibrary.FFloor` (* (- (`self.Difficulty`) 0.95) 5.0)) 0 3))
+  (set `self.AmbushSize` (`KismetMathLibrary.Clamp` (`KismetMathLibrary.Round` (* (`self.Difficulty`) 2.0)) 1 4))
+  (set `self.DirectorLog` (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "score {S}  difficulty {D}  tier {T}" :`S` (`KismetTextLibrary.Conv_DoubleToText` Score :`MaximumFractionalDigits` 2) :`D` (`KismetTextLibrary.Conv_DoubleToText` (`self.Difficulty`) :`MaximumFractionalDigits` 2) :`T` (`KismetTextLibrary.Conv_StringToText` (`self.ProfileTier`)))))
+  (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_DIRECTOR] " (`self.DirectorLog`)) false true))
+
+; Stage 4A. One tip about the weakest area, shown between fights (level start and after a death).
+(fn `BuildCoachTip`
+  (if (and (> (`self.SkillScore`) 0.7) (> (`self.SamplesSeen`) 1))
+    (set `self.CoachTip` "You are ahead of the curve. The network is adapting: expect faster, coordinated attacks.")
+    (elif (== (`self.Weakness`) "accuracy")
+      (set `self.CoachTip` (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "Accuracy {A}%. Fire in short bursts and let the crosshair settle between shots." :`A` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` (* 100.0 (`self.Accuracy`)))))))
+      (elif (== (`self.Weakness`) "reaction speed")
+        (set `self.CoachTip` "Bots get the first shot. Pre-aim doorways and corners before you step out.")
+        (elif (== (`self.Weakness`) "survivability")
+          (set `self.CoachTip` "You are taking heavy damage. Dash sideways (Shift) the moment a bot's eye flares.")
+          (elif (== (`self.Weakness`) "kill speed")
+            (set `self.CoachTip` "Fights drag on. Finish one target at a time; drop scouts first, they call others.")
+            (elif (== (`self.Weakness`) "movement")
+              (set `self.CoachTip` "You stand still under fire. Move between cover and dash to break line of sight.")
+              (else
+                (set `self.CoachTip` "Collect the five Resonance Cores. Bots guard every one.")))))))))
+
+(fn `TelemetryJson`
+  (returns (Json :type String))
+  (return (`KismetStringLibrary.Concat_StrStr` (`KismetStringLibrary.Concat_StrStr` "{" (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "\"level\":{L},\"shots\":{SH},\"hits\":{H},\"damage_taken\":{DT},\"deaths\":{DE},\"kills\":{K},\"time_s\":{T},\"dashes\":{DA},\"avg_reaction_s\":{R},\"distance_cm\":{DI},\"skill\":{SK},\"tier\":\"{TI}\",\"difficulty\":{DF}" :`L` (`KismetTextLibrary.Conv_IntToText` (`self.CurrentLevel`)) :`SH` (`KismetTextLibrary.Conv_IntToText` (`self.LvShots`)) :`H` (`KismetTextLibrary.Conv_IntToText` (`self.LvHits`)) :`DT` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` (`self.LvDamageTaken`))) :`DE` (`KismetTextLibrary.Conv_IntToText` (`self.LvDeaths`)) :`K` (`KismetTextLibrary.Conv_IntToText` (`self.LvKills`)) :`T` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` (`self.LvTime`))) :`DA` (`KismetTextLibrary.Conv_IntToText` (`self.LvDashes`)) :`R` (`KismetTextLibrary.Conv_DoubleToText` (`self.ReactionTime`) :`MaximumFractionalDigits` 2 :`bUseGrouping` false) :`DI` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` (`self.LvDistance`)) :`bUseGrouping` false) :`SK` (`KismetTextLibrary.Conv_DoubleToText` (`self.SkillScore`) :`MaximumFractionalDigits` 3) :`TI` (`KismetTextLibrary.Conv_StringToText` (`self.ProfileTier`)) :`DF` (`KismetTextLibrary.Conv_DoubleToText` (`self.Difficulty`) :`MaximumFractionalDigits` 3)))) "}")))
+
+(fn `SaveProgress`
+  (bind sg (cast `/Game/Eternals/Blueprints/SG_Eternals` (`GameplayStatics.CreateSaveGameObject` "/Game/Eternals/Blueprints/SG_Eternals.SG_Eternals_C")))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.CurrentLevel` sg (`self.CurrentLevel`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.SkillScore` sg (`self.SkillScore`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.SkillHistory` sg (`self.SkillHistory`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.ProfileTier` sg (`self.ProfileTier`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.Difficulty` sg (`self.Difficulty`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.TotShots` sg (`self.TotShots`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.TotHits` sg (`self.TotHits`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.TotDeaths` sg (`self.TotDeaths`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.TotKills` sg (`self.TotKills`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.TotTime` sg (`self.TotTime`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.SamplesSeen` sg (`self.SamplesSeen`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.bVesperIntroDone` sg (`self.bVesperIntroDone`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.Strength` sg (`self.Strength`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.Weakness` sg (`self.Weakness`))
+  (`GameplayStatics.SaveGameToSlot` sg "EternalsCampaign" 0))
+
+(fn `LoadProgress`
+  (if (`GameplayStatics.DoesSaveGameExist` "EternalsCampaign" 0)
+    (bind sg (cast `/Game/Eternals/Blueprints/SG_Eternals` (`GameplayStatics.LoadGameFromSlot` "EternalsCampaign" 0)))
+    (set `self.CurrentLevel` (`KismetMathLibrary.Clamp` (`/Game/Eternals/Blueprints/SG_Eternals.CurrentLevel` sg) 1 10))
+    (set `self.SkillScore` (`/Game/Eternals/Blueprints/SG_Eternals.SkillScore` sg))
+    (set `self.SkillHistory` (`/Game/Eternals/Blueprints/SG_Eternals.SkillHistory` sg))
+    (set `self.ProfileTier` (`/Game/Eternals/Blueprints/SG_Eternals.ProfileTier` sg))
+    (set `self.Difficulty` (`/Game/Eternals/Blueprints/SG_Eternals.Difficulty` sg))
+    (set `self.TotShots` (`/Game/Eternals/Blueprints/SG_Eternals.TotShots` sg))
+    (set `self.TotHits` (`/Game/Eternals/Blueprints/SG_Eternals.TotHits` sg))
+    (set `self.TotDeaths` (`/Game/Eternals/Blueprints/SG_Eternals.TotDeaths` sg))
+    (set `self.TotKills` (`/Game/Eternals/Blueprints/SG_Eternals.TotKills` sg))
+    (set `self.TotTime` (`/Game/Eternals/Blueprints/SG_Eternals.TotTime` sg))
+    (set `self.SamplesSeen` (`/Game/Eternals/Blueprints/SG_Eternals.SamplesSeen` sg))
+    (set `self.bVesperIntroDone` (`/Game/Eternals/Blueprints/SG_Eternals.bVesperIntroDone` sg))
+    (set `self.Strength` (`/Game/Eternals/Blueprints/SG_Eternals.Strength` sg))
+    (set `self.Weakness` (`/Game/Eternals/Blueprints/SG_Eternals.Weakness` sg))
+    (`self.ApplyDifficulty` (`self.SkillScore`))
+    (`self.BuildCoachTip`)
+    (else
+      (`self.NewCampaign`))))
+
+(fn `LevelName`
+  (params (Level :type Integer))
+  (returns (Name :type String))
+  (return (select `int` Level :`0` "Training" :`1` "Shophouse Lane" :`2` "Laundry Row" :`3` "Night Market" :`4` "Pharmacy Corner" :`5` "Signal Junction" :`6` "Bastion Crossing" :`7` "Overload District" :`8` "The Long Night" :`9` "Vesper's Court" :`10` "AXIOM Core")))
+
+(fn `LevelIntel`
+  (params (Level :type Integer))
+  (returns (Text :type String))
+  (return (select `int` Level :`0` "" :`1` "Street bots went hostile at midnight. Five Resonance Cores fell in this lane. Recover them." :`2` "Core signatures near the laundry. Something else is moving with the bots tonight." :`3` "You survived Vesper. The bots now move in mixed squads, as if someone briefs them." :`4` "Heavy units on the corner. Their firmware carries a signature: AXIOM." :`5` "Every squad you beat comes back smarter. The network is studying you." :`6` "A siege walker guards the crossing. AXIOM sent it after your last fight." :`7` "AXIOM is overloading the grid. Watch the ground: the street itself will strike." :`8` "Last cores before the court. Vesper waits at the junction tomorrow." :`9` "Vesper. Last time you woke up in a doorway. Not tonight." :`10` "AXIOM: the intelligence behind every bot, every ambush, every adjustment. End it.")))

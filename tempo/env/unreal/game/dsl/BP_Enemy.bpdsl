@@ -1,0 +1,228 @@
+(event `self.ReceiveBeginPlay`
+  (set `self.StrafeSign` (select `bool` (`KismetMathLibrary.RandomBool`) :`true` 1.0 :`false` -1.0))
+  (set `self.BobPhase` (`KismetMathLibrary.RandomFloatInRange` 0.0 6.28))
+  (`SceneComponent.SetVisibility` :`self` (`self.Shield`) :`bNewVisibility` false :`bPropagateToChildren` false)
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Shield`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Legs`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Torso`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision")))
+
+(fn `PlayerPawn`
+  (returns (Player :type "Character Object Reference"))
+  (return (`GameplayStatics.GetPlayerCharacter` 0)))
+
+; Five roles share this Blueprint. Stats never scale with difficulty; aggression, fire rate,
+; aim spread and reaction delay come from the adaptive director in the game instance.
+(fn `Init`
+  (params (NewType :type Integer) (BossMinion :type Boolean))
+  (locals (HH :type Float) (R :type Float))
+  (set `self.EnemyType` NewType)
+  (set `self.bIsBossMinion` BossMinion)
+  (switch int NewType
+    (:`0`
+      (set `self.MaxHealth` 45.0) (set `self.Damage` 6.0) (set `self.AttackRange` 1700.0) (set `self.PreferredRange` 900.0)
+      (set `self.DetectRange` 2800.0) (set `self.FireInterval` 1.0) (set `self.Windup` 0.35) (set `self.Speed` 640.0)
+      (set `self.Spread` 4.0) (set `self.MountZ` 42.0) (set `local.HH` 45.0) (set `local.R` 40.0)
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Legs`) :`NewMesh` "/Game/Eternals/Meshes/Scout/SM_Scout_Legs.SM_Scout_Legs")
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Torso`) :`NewMesh` "/Game/Eternals/Meshes/Scout/SM_Scout_Torso.SM_Scout_Torso")
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Eye`) :`NewLocation` (32.0 0.0 15.0) :`bSweep` false :`bTeleport` true)
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Muzzle`) :`NewLocation` (40.0 0.0 15.0) :`bSweep` false :`bTeleport` true))
+    (:`1`
+      (set `self.MaxHealth` 90.0) (set `self.Damage` 18.0) (set `self.AttackRange` 230.0) (set `self.PreferredRange` 0.0)
+      (set `self.DetectRange` 2400.0) (set `self.FireInterval` 1.4) (set `self.Windup` 0.55) (set `self.Speed` 700.0)
+      (set `self.Spread` 0.0) (set `self.MountZ` 0.0) (set `local.HH` 75.0) (set `local.R` 45.0)
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Legs`) :`NewMesh` "/Game/Eternals/Meshes/Striker/SM_Striker_Base.SM_Striker_Base")
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Torso`) :`NewMesh` "/Game/Eternals/Meshes/Striker/SM_Striker_Torso.SM_Striker_Torso")
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Eye`) :`NewLocation` (30.0 0.0 108.0) :`bSweep` false :`bTeleport` true)
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Muzzle`) :`NewLocation` (60.0 0.0 80.0) :`bSweep` false :`bTeleport` true))
+    (:`2`
+      (set `self.MaxHealth` 110.0) (set `self.Damage` 10.0) (set `self.AttackRange` 2500.0) (set `self.PreferredRange` 1500.0)
+      (set `self.DetectRange` 3000.0) (set `self.FireInterval` 1.5) (set `self.Windup` 0.6) (set `self.Speed` 300.0)
+      (set `self.Spread` 3.0) (set `self.MountZ` 62.0) (set `local.HH` 82.0) (set `local.R` 60.0)
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Legs`) :`NewMesh` "/Game/Eternals/Meshes/Sentry/SM_Sentry_Legs.SM_Sentry_Legs")
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Torso`) :`NewMesh` "/Game/Eternals/Meshes/Sentry/SM_Sentry_Torso.SM_Sentry_Torso")
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Eye`) :`NewLocation` (48.0 0.0 31.0) :`bSweep` false :`bTeleport` true)
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Muzzle`) :`NewLocation` (85.0 0.0 69.0) :`bSweep` false :`bTeleport` true))
+    (:`3`
+      (set `self.MaxHealth` 320.0) (set `self.Damage` 24.0) (set `self.AttackRange` 2600.0) (set `self.PreferredRange` 1200.0)
+      (set `self.DetectRange` 2700.0) (set `self.FireInterval` 2.6) (set `self.Windup` 0.9) (set `self.Speed` 230.0)
+      (set `self.Spread` 2.0) (set `self.MountZ` 105.0) (set `local.HH` 125.0) (set `local.R` 85.0)
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Legs`) :`NewMesh` "/Game/Eternals/Meshes/Heavy/SM_Heavy_Legs.SM_Heavy_Legs")
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Torso`) :`NewMesh` "/Game/Eternals/Meshes/Heavy/SM_Heavy_Torso.SM_Heavy_Torso")
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Eye`) :`NewLocation` (56.0 0.0 90.0) :`bSweep` false :`bTeleport` true)
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Muzzle`) :`NewLocation` (62.0 55.0 140.0) :`bSweep` false :`bTeleport` true))
+    (:`4`
+      (set `self.MaxHealth` 140.0) (set `self.Damage` 8.0) (set `self.AttackRange` 2100.0) (set `self.PreferredRange` 1800.0)
+      (set `self.DetectRange` 2500.0) (set `self.FireInterval` 2.2) (set `self.Windup` 0.6) (set `self.Speed` 280.0)
+      (set `self.Spread` 3.0) (set `self.MountZ` 75.0) (set `local.HH` 82.0) (set `local.R` 50.0)
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Legs`) :`NewMesh` "/Game/Eternals/Meshes/Specialist/SM_Specialist_Legs.SM_Specialist_Legs")
+      (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Torso`) :`NewMesh` "/Game/Eternals/Meshes/Specialist/SM_Specialist_Torso.SM_Specialist_Torso")
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Eye`) :`NewLocation` (0.0 0.0 88.0) :`bSweep` false :`bTeleport` true)
+      (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Muzzle`) :`NewLocation` (30.0 0.0 60.0) :`bSweep` false :`bTeleport` true)
+      (`LightComponent.SetLightColor` :`self` (`self.Eye`) :`NewLightColor` (make `LinearColor` 0.1 0.8 1.0 1.0))))
+  (`CapsuleComponent.SetCapsuleSize` :`self` (`self.CapsuleComponent`) :`InRadius` (`local.R`) :`InHalfHeight` (`local.HH`) :`bUpdateOverlaps` true)
+  (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Legs`) :`NewLocation` (`KismetMathLibrary.MakeVector` 0.0 0.0 (- 0.0 (`local.HH`))) :`bSweep` false :`bTeleport` true)
+  (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Torso`) :`NewLocation` (`KismetMathLibrary.MakeVector` 0.0 0.0 (- (`self.MountZ`) (`local.HH`))) :`bSweep` false :`bTeleport` true)
+  (set `self.Health` (`self.MaxHealth`))
+  ; Pawn collision ignores the Visibility trace by default; the player's hitscan uses it
+  (`PrimitiveComponent.SetCollisionResponseToChannel` :`self` (`self.CapsuleComponent`) :`Channel` (enumliteral `ECollisionChannel` "ECC_Visibility") :`NewResponse` (enumliteral `ECollisionResponse` "ECR_Block"))
+  (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+  (set `CharacterMovementComponent.MaxWalkSpeed` (`self.CharacterMovement`) (* (`self.Speed`) (+ 0.8 (* 0.2 (`/Game/Eternals/Blueprints/BP_EternalsGI.AggressionMul` gi)))))
+  (set `self.AlertDelay` (`/Game/Eternals/Blueprints/BP_EternalsGI.ReactionDelay` gi))
+  (set `self.AttackTimer` (`KismetMathLibrary.RandomFloatInRange` 2.5 4.0))
+  ; from level 8 the bots run on AXIOM's direct link: red eyes
+  (if (>= (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 8)
+    (`LightComponent.SetLightColor` :`self` (`self.Eye`) :`NewLightColor` (make `LinearColor` 1.0 0.05 0.03 1.0)))
+  (set `self.TorsoMID` (`PrimitiveComponent.CreateDynamicMaterialInstance` :`self` (`self.Torso`) :`ElementIndex` 0)))
+
+(fn `CanSeePlayer`
+  (returns (bVisible :type Boolean))
+  (bind p (`self.PlayerPawn`))
+  (if (not (`KismetSystemLibrary.IsValid` p)) (return false))
+  (bind (hit ok) (`KismetSystemLibrary.LineTraceSingle` :`Start` (`SceneComponent.K2_GetComponentLocation` (`self.Eye`)) :`End` (`Actor.K2_GetActorLocation` p) :`TraceChannel` (enumliteral `ETraceTypeQuery` "TraceTypeQuery1") :`bTraceComplex` false :`DrawDebugType` (enumliteral `EDrawDebugTrace` "None") :`bIgnoreSelf` true))
+  (bind (_b _io _t _d _loc _ip _n _in _pm hitActor) (`GameplayStatics.BreakHitResult` hit))
+  (return (or (not ok) (== hitActor p))))
+
+(fn `Alert`
+  (if (not (`self.bEngaged`))
+    (set `self.bEngaged` true)
+    (set `self.EngageTime` (`KismetSystemLibrary.GetGameTimeInSeconds`))
+    (set `self.AttackTimer` (+ (`self.AttackTimer`) (`self.AlertDelay`)))
+    ; scouts call the squad
+    (if (== (`self.EnemyType`) 0)
+      (bind others (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C"))
+      (for e others
+        (if (< (`Actor.GetDistanceTo` self e) 2000.0)
+          (bind en (cast `/Game/Eternals/Blueprints/BP_Enemy` e))
+          (if (not (`/Game/Eternals/Blueprints/BP_Enemy.bEngaged` en))
+            (`/Game/Eternals/Blueprints/BP_Enemy.Alert` en)))))))
+
+(fn `SetShielded`
+  (params (Seconds :type Float))
+  (set `self.ShieldTimer` Seconds)
+  (`SceneComponent.SetVisibility` :`self` (`self.Shield`) :`bNewVisibility` true :`bPropagateToChildren` false))
+
+(fn `Think`
+  (params (Dt :type Float))
+  (bind p (`self.PlayerPawn`))
+  (if (not (`KismetSystemLibrary.IsValid` p)) (return))
+  (bind me (`Actor.K2_GetActorLocation` self))
+  (bind pl (`Actor.K2_GetActorLocation` p))
+  (bind dist (`KismetMathLibrary.Vector_Distance` me pl))
+  (bind seen (`self.CanSeePlayer`))
+  (if (not (`self.bEngaged`))
+    (if (or (and seen (< dist (`self.DetectRange`))) (< dist 700.0))
+      (`self.Alert`))
+    (return))
+  (bind ctrl (`Pawn.GetController` self))
+  ; movement: strikers close in, ranged units hold their preferred band and strafe
+  (if (== (`self.EnemyType`) 1)
+    (`AIBlueprintHelperLibrary.SimpleMoveToActor` ctrl p)
+    (else
+      (if (or (not seen) (> dist (`self.AttackRange`)))
+        (`AIBlueprintHelperLibrary.SimpleMoveToActor` ctrl p)
+        (elif (< dist (* 0.6 (`self.PreferredRange`)))
+          (`AIBlueprintHelperLibrary.SimpleMoveToLocation` ctrl (+ me (* (`KismetMathLibrary.Normal` (- me pl)) 500.0)))
+          (else
+            (if (< (`KismetMathLibrary.RandomFloat`) 0.12)
+              (set `self.StrafeSign` (- 0.0 (`self.StrafeSign`))))
+            (if (< (`KismetMathLibrary.RandomFloat`) 0.3)
+              (`AIBlueprintHelperLibrary.SimpleMoveToLocation` ctrl (+ me (* (`KismetMathLibrary.Cross_VectorVector` (`KismetMathLibrary.Normal` (- pl me)) (0.0 0.0 1.0)) (* 380.0 (`self.StrafeSign`)))))))))))
+  ; specialists project shields onto nearby squadmates every 5 s
+  (if (== (`self.EnemyType`) 4)
+    (set `self.SupportTimer` (- (`self.SupportTimer`) Dt))
+    (if (<= (`self.SupportTimer`) 0.0)
+      (set `self.SupportTimer` 5.0)
+      (bind allies (`GameplayStatics.GetAllActorsOfClass` "/Game/Eternals/Blueprints/BP_Enemy.BP_Enemy_C"))
+      (for a allies
+        (if (and (!= a self) (< (`Actor.GetDistanceTo` self a) 1000.0))
+          (bind ally (cast `/Game/Eternals/Blueprints/BP_Enemy` a))
+          (`/Game/Eternals/Blueprints/BP_Enemy.SetShielded` ally 4.0)))))
+  ; telegraphed attack: the eye flares for the windup, then the shot or strike lands
+  (if (and (<= (`self.AttackTimer`) 0.0) (not (`self.bWinding`)) seen (< dist (+ (`self.AttackRange`) 40.0)))
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (set `self.bWinding` true)
+    (set `self.WindupTimer` (`KismetMathLibrary.FMax` (/ (`self.Windup`) (`/Game/Eternals/Blueprints/BP_EternalsGI.AggressionMul` gi)) 0.3))))
+
+(fn `Attack`
+  (bind p (`self.PlayerPawn`))
+  (if (not (`KismetSystemLibrary.IsValid` p)) (return))
+  (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+  (set `self.AttackTimer` (* (/ (`self.FireInterval`) (`/Game/Eternals/Blueprints/BP_EternalsGI.FireRateMul` gi)) (`KismetMathLibrary.RandomFloatInRange` 0.85 1.2)))
+  (bind me (`Actor.K2_GetActorLocation` self))
+  (bind pl (`Actor.K2_GetActorLocation` p))
+  (if (== (`self.EnemyType`) 1)
+    (`Character.LaunchCharacter` self (* (`KismetMathLibrary.Normal` (- pl me)) 900.0) true false)
+    (if (< (`KismetMathLibrary.Vector_Distance` me pl) (+ (`self.AttackRange`) 80.0))
+      (`GameplayStatics.ApplyDamage` p (`self.Damage`) (`Pawn.GetController` self) self null))
+    (else
+      (bind muzzle (`SceneComponent.K2_GetComponentLocation` (`self.Muzzle`)))
+      (bind speed (select `int` (`self.EnemyType`) :`0` 2300.0 :`1` 2300.0 :`2` 2700.0 :`3` 1700.0 :`4` 2000.0))
+      (bind lead (* (`Actor.GetVelocity` p) (* 0.35 (/ (`KismetMathLibrary.Vector_Distance` muzzle pl) speed))))
+      (bind aim (`KismetMathLibrary.RandomUnitVectorInConeInDegrees` (`KismetMathLibrary.Normal` (- (+ pl lead) muzzle)) (* (`self.Spread`) (`/Game/Eternals/Blueprints/BP_EternalsGI.AccuracyMul` gi))))
+      (bind bolt (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_EnemyBolt.BP_EnemyBolt_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` muzzle (`KismetMathLibrary.Conv_VectorToRotator` aim) (select `bool` (== (`self.EnemyType`) 3) :`true` (2.2 2.2 2.2) :`false` (1.0 1.0 1.0))) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+      (`/Game/Eternals/Blueprints/BP_EnemyBolt.Launch` bolt aim speed (`self.Damage`) self)
+      (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_EnemyShot.S_EnemyShot" muzzle :`VolumeMultiplier` 0.8))))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (if (`self.bDead`) (return))
+  (set `self.ThinkTimer` (- (`self.ThinkTimer`) DeltaSeconds))
+  (if (<= (`self.ThinkTimer`) 0.0)
+    (set `self.ThinkTimer` 0.2)
+    (`self.Think` 0.2))
+  (set `self.AttackTimer` (- (`self.AttackTimer`) DeltaSeconds))
+  (if (`self.bWinding`)
+    (set `self.WindupTimer` (- (`self.WindupTimer`) DeltaSeconds))
+    (`LightComponent.SetIntensity` :`self` (`self.Eye`) :`NewIntensity` 9000.0)
+    (if (<= (`self.WindupTimer`) 0.0)
+      (set `self.bWinding` false)
+      (`self.Attack`))
+    (else
+      (`LightComponent.SetIntensity` :`self` (`self.Eye`) :`NewIntensity` 700.0)))
+  (if (> (`self.ShieldTimer`) 0.0)
+    (set `self.ShieldTimer` (- (`self.ShieldTimer`) DeltaSeconds))
+    (if (<= (`self.ShieldTimer`) 0.0)
+      (`SceneComponent.SetVisibility` :`self` (`self.Shield`) :`bNewVisibility` false :`bPropagateToChildren` false)))
+  ; torso: bob and turn toward the player while engaged
+  (set `self.BobPhase` (+ (`self.BobPhase`) (* DeltaSeconds (select `bool` (== (`self.EnemyType`) 1) :`true` 3.0 :`false` 6.0))))
+  (bind p (`self.PlayerPawn`))
+  (if (and (`self.bEngaged`) (`KismetSystemLibrary.IsValid` p))
+    (bind want (`KismetMathLibrary.FindLookAtRotation` (`Actor.K2_GetActorLocation` self) (`Actor.K2_GetActorLocation` p)))
+    (set `self.TorsoYaw` (.yaw (`KismetMathLibrary.RInterpTo` (`KismetMathLibrary.MakeRotator` :`Yaw` (`self.TorsoYaw`)) (`KismetMathLibrary.MakeRotator` :`Yaw` (.yaw want)) DeltaSeconds 7.0)))
+    (else
+      (set `self.TorsoYaw` (+ (.yaw (`Actor.K2_GetActorRotation` self)) (* 25.0 (`KismetMathLibrary.Sin` (* 0.5 (`self.BobPhase`))))))))
+  (`SceneComponent.K2_SetWorldRotation` :`self` (`self.Torso`) :`NewRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (`self.TorsoYaw`)) :`bSweep` false :`bTeleport` true)
+  (bind rel (`SceneComponent.RelativeLocation` (`self.Torso`)))
+  (bind bob (select `bool` (== (`self.EnemyType`) 1) :`true` 9.0 :`false` 2.5))
+  (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Torso`) :`NewLocation` (`KismetMathLibrary.MakeVector` (.x rel) (.y rel) (+ (- (`self.MountZ`) (`CapsuleComponent.GetUnscaledCapsuleHalfHeight` (`self.CapsuleComponent`))) (* bob (`KismetMathLibrary.Sin` (`self.BobPhase`))))) :`bSweep` false :`bTeleport` true)
+  (set `self.HitFlash` (`KismetMathLibrary.FMax` (- (`self.HitFlash`) (* DeltaSeconds 6.0)) 0.0))
+  (if (`KismetSystemLibrary.IsValid` (`self.TorsoMID`))
+    (`MaterialInstanceDynamic.SetScalarParameterValue` (`self.TorsoMID`) "HitFlash" (* 3.0 (`self.HitFlash`)))))
+
+(event `self.ReceiveAnyDamage`
+  (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))
+  (if (`self.bDead`) (return))
+  (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+  (if (and (`self.bEngaged`) (not (`self.bReactionLogged`)))
+    (set `self.bReactionLogged` true)
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordReaction` gi (- (`KismetSystemLibrary.GetGameTimeInSeconds`) (`self.EngageTime`))))
+  (`self.Alert`)
+  (set `self.Health` (- (`self.Health`) (* Damage (select `bool` (> (`self.ShieldTimer`) 0.0) :`true` 0.35 :`false` 1.0))))
+  (set `self.HitFlash` 1.0)
+  (if (<= (`self.Health`) 0.0)
+    (`self.Die`)))
+
+(fn `Die`
+  (set `self.bDead` true)
+  (bind here (`Actor.K2_GetActorLocation` self))
+  (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_EnemyDeath.S_EnemyDeath" here)
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.CapsuleComponent`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+  ; every destroyed bot drops energy cells (ammo); some drop a repair pack
+  (bind cells (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Pickup.BP_Pickup_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ here (0.0 0.0 -20.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+  (`/Game/Eternals/Blueprints/BP_Pickup.Setup` cells 0 (select `int` (`self.EnemyType`) :`0` 12 :`1` 16 :`2` 20 :`3` 40 :`4` 24))
+  (if (< (`KismetMathLibrary.RandomFloat`) (select `bool` (== (`self.EnemyType`) 3) :`true` 0.6 :`false` 0.2))
+    (bind med (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Pickup.BP_Pickup_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ here (60.0 40.0 -20.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (`/Game/Eternals/Blueprints/BP_Pickup.Setup` med 1 25))
+  (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
+  (`/Game/Eternals/Blueprints/BP_EternalsGM.OnEnemyKilled` gm self (- (`KismetSystemLibrary.GetGameTimeInSeconds`) (`self.EngageTime`)))
+  (`Actor.K2_DestroyActor` self))

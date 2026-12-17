@@ -1,0 +1,17 @@
+(event `self.ReceiveBeginPlay`
+  ; the collision sphere is not the root, so point the projectile movement at it
+  (`MovementComponent.SetUpdatedComponent` :`self` (`self.Move`) :`NewUpdatedComponent` (`self.Sphere`))
+  (`Actor.SetLifeSpan` self 4.0))
+
+(fn `Launch`
+  (params (Direction :type "Vector Structure") (Speed :type Float) (NewDamage :type Float) (Shooter :type "Actor Object Reference"))
+  (set `self.Damage` NewDamage)
+  (set `self.InstigatorActor` Shooter)
+  (`PrimitiveComponent.IgnoreActorWhenMoving` :`self` (`self.Sphere`) :`Actor` Shooter :`bShouldIgnore` true)
+  (set `ProjectileMovementComponent.Velocity` (`self.Move`) (* (`KismetMathLibrary.Normal` Direction) Speed)))
+
+(event `self.ReceiveHit`
+  (params (MyComp) (Other) (OtherComp) (bSelfMoved) (HitLocation) (HitNormal) (NormalImpulse) (Hit))
+  (if (== Other (`GameplayStatics.GetPlayerCharacter` 0))
+    (`GameplayStatics.ApplyDamage` Other (`self.Damage`) null self null))
+  (`Actor.K2_DestroyActor` self))

@@ -1,0 +1,38 @@
+(event `self.ReceiveBeginPlay`
+  (set `self.BaseZ` (.z (`Actor.K2_GetActorLocation` self)))
+  (`Actor.SetLifeSpan` self 40.0))
+
+(fn `Setup`
+  (params (NewKind :type Integer) (NewAmount :type Integer))
+  (set `self.Kind` NewKind)
+  (set `self.Amount` NewAmount)
+  (if (== NewKind 1)
+    (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Pickups/SM_HealthPack.SM_HealthPack")
+    (`LightComponent.SetLightColor` :`self` (`self.Glow`) :`NewLightColor` (make `LinearColor` 0.1 0.9 1.0 1.0))))
+
+(event `self.ReceiveTick`
+  (params (DeltaSeconds))
+  (set `self.Age` (+ (`self.Age`) DeltaSeconds))
+  (`SceneComponent.K2_AddLocalRotation` :`self` (`self.Mesh`) :`DeltaRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (* 120.0 DeltaSeconds)))
+  (bind p (`GameplayStatics.GetPlayerCharacter` 0))
+  (if (and (> (`self.Age`) 0.35) (`KismetSystemLibrary.IsValid` p))
+    (bind me (`Actor.K2_GetActorLocation` self))
+    (bind target (`Actor.K2_GetActorLocation` p))
+    (bind dist (`KismetMathLibrary.Vector_Distance` me target))
+    ; armed after 0.35 s so a drop is never collected before Setup runs; then it drifts to the player
+    (if (< dist 120.0)
+      (`self.Collect` p)
+      (elif (< dist 500.0)
+        (`Actor.K2_SetActorLocation` self (`KismetMathLibrary.VInterpTo_Constant` me target DeltaSeconds 900.0) false false)))))
+
+(fn `Collect`
+  (params (Player :type "Actor Object Reference"))
+  (bind op (cast `/Game/Eternals/Blueprints/BP_Operative` Player))
+  (if (== (`self.Kind`) 1)
+    (`/Game/Eternals/Blueprints/BP_Operative.Heal` op (`KismetMathLibrary.Conv_IntToDouble` (`self.Amount`)))
+    (else
+      (`/Game/Eternals/Blueprints/BP_Operative.AddAmmo` op (`self.Amount`))))
+  (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_Pickup.S_Pickup")
+  (`Actor.K2_DestroyActor` self))
+
+(event `self.ReceiveActorBeginOverlap` :!delete)

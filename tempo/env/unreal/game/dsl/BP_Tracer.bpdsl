@@ -1,0 +1,8 @@
+(fn `Setup`
+  (params (Start :type "Vector Structure") (End :type "Vector Structure"))
+  (bind d (- End Start))
+  (bind len (`KismetMathLibrary.VSize` d))
+  (`Actor.K2_SetActorLocationAndRotation` self (+ Start (* d 0.5)) (`KismetMathLibrary.MakeRotFromZ` d) false false)
+  (`SceneComponent.SetRelativeScale3D` :`self` (`self.Beam`) :`NewScale3D` (`KismetMathLibrary.MakeVector` 0.012 0.012 (/ len 100.0)))
+  (`SceneComponent.K2_SetWorldLocation` :`self` (`self.Flash`) :`NewLocation` Start)
+  (`Actor.SetLifeSpan` self 0.06))
