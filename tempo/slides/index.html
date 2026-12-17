@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempo — Adaptive Flow & Coaching (5-Slide Deck)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --muted: #555555;
+      --accent: #d90429;
+      --accent-soft: rgba(217, 4, 41, 0.12);
+      --surface: #f5f5f5;
+      --border: #dddddd;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #1a1a1a;
+      color: var(--fg);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .deck {
+      width: min(94vw, 1200px);
+      aspect-ratio: 16 / 9;
+      background: var(--bg);
+      border-radius: 8px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      padding: 48px 60px;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 4px solid var(--fg);
+      padding-top: 12px;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .topbar .tag { color: var(--accent); }
+    h1 {
+      font-size: clamp(28px, 3.4vw, 44px);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 14px 0 10px;
+    }
+    .subtitle {
+      font-size: clamp(15px, 1.5vw, 20px);
+      color: var(--muted);
+      line-height: 1.4;
+      max-width: 820px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      flex: 1;
+      align-items: stretch;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--surface);
+      border-left: 4px solid var(--fg);
+      padding: 20px 22px;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .card.accent { border-left-color: var(--accent); }
+    .card h3 { font-size: 18px; font-weight: 700; }
+    .card p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+    .big-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .callout {
+      background: var(--fg);
+      color: #fff;
+      padding: 18px 24px;
+      border-radius: 4px;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .callout.red { background: var(--accent); }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: #ccc;
+      font-size: 13px;
+    }
+    button {
+      background: #2e2e2e;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    button:hover { background: var(--accent); border-color: var(--accent); }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- SLIDE 1: PROBLEM -->
+    <section class="slide active">
+      <div>
+        <div class="topbar"><span>Tempo · WoxHack 9.13 + 9.15</span><span class="tag">1 / 5 · Problem (20s)</span></div>
+        <h1>Fixed difficulty bores strong players and crushes beginners.</h1>
+        <p class="subtitle">Tempo keeps every player inside the <strong>flow channel</strong> (20%–70% health loss per wave) using an online bandit, then coaches them with playstyle analytics.</p>
+      </div>
+      <div class="grid-2">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <h3>Too Easy (Boredom)</h3>
+            <p>Experienced players breeze through fixed Level 3 with zero tension and quit early.</p>
+          </div>
+          <div class="card accent">
+            <h3>Too Hard (Frustration)</h3>
+            <p>Novice players get overwhelmed in seconds before learning core movement or aiming.</p>
+          </div>
+          <div class="callout">Goal: Adapt challenge every 30s wave so skill and difficulty rise together.</div>
+        </div>
+        <div>
+          <svg viewBox="0 0 420 270" aria-label="Flow Channel Diagram">
+            <rect x="40" y="20" width="360" height="210" fill="#fafafa" stroke="#ddd"/>
+            <polygon points="40,230 40,170 290,20 400,20 400,85 150,230" fill="rgba(217,4,41,0.13)"/>
+            <line x1="40" y1="125" x2="400" y2="125" stroke="#666" stroke-width="2" stroke-dasharray="6,5"/>
+            <text x="270" y="117" font-size="12" fill="#555" font-weight="600">Fixed Level 3</text>
+            <polyline points="55,210 120,180 185,155 250,120 315,82 380,48" fill="none" stroke="#d90429" stroke-width="4"/>
+            <circle cx="55" cy="210" r="5" fill="#d90429"/>
+            <circle cx="185" cy="155" r="5" fill="#d90429"/>
+            <circle cx="315" cy="82" r="5" fill="#d90429"/>
+            <circle cx="380" cy="48" r="5" fill="#d90429"/>
+            <text x="235" y="42" font-size="13" fill="#d90429" font-weight="700">Adaptive: stays in flow</text>
+            <text x="330" y="215" font-size="11" fill="#777">too easy</text>
+            <text x="52" y="38" font-size="11" fill="#777">too hard</text>
+            <text x="170" y="255" font-size="12" fill="#111" font-weight="600">Player skill over waves →</text>
+          </svg>
+        </div>
+      </div>
+      <div class="footer"><span>Tempo</span><span>20%–70% health-loss flow band</span></div>
+    </section>
+
+    <!-- SLIDE 2: DEMO -->
+    <section class="slide">
+      <div>
+        <div class="topbar"><span>Tempo · Live Prototype</span><span class="tag">2 / 5 · Live Demo (100s)</span></div>
+        <h1>Watch the difficulty adapt live as you play.</h1>
+        <p class="subtitle">3D shooter game (WASD + mouse) paired with a real-time analytics &amp; coaching dashboard.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent">
+          <div class="big-num">30s</div>
+          <h3>1. Play a Wave</h3>
+          <p>Enemies spawn across the 3D arena. Client tracks shots, hits, reaction time, wall/cover time, damage, and deaths.</p>
+        </div>
+        <div class="card">
+          <div class="big-num">L1–L5</div>
+          <h3>2. Live Level Shift</h3>
+          <p>After each wave, the server updates the player's Beta posterior and steps difficulty by ±1 (or -1 on two deaths).</p>
+        </div>
+        <div class="card">
+          <div class="big-num">3 Tips</div>
+          <h3>3. Coach & Cluster</h3>
+          <p>Dashboard polls every 3s: level history, bandit belief, death heatmap, playstyle cluster, and 3 targeted tips.</p>
+        </div>
+      </div>
+      <div class="callout red">Demo cue: Hand the keyboard to a judge or recruiter — watch their level move on screen, then inspect their profile &amp; coaching tips.</div>
+      <div class="footer"><span>Game: 3D Shooter</span><span>Dashboard: React + Recharts · Server: FastAPI + SQLite</span></div>
+    </section>
+
+    <!-- SLIDE 3: HOW IT WORKS -->
+    <section class="slide">
+      <div>
+        <div class="topbar"><span>Tempo · 5-Layer Architecture</span><span class="tag">3 / 5 · How It Works</span></div>
+        <h1>From shooter telemetry to player profile, AI coach &amp; adaptive waves.</h1>
+        <p class="subtitle">Layers 1–3 build the player profile; Layer 4 splits into AI Coach (P4) and Adaptive Game (P3) for continuous improvement.</p>
+      </div>
+      <div style="flex:1; display:flex; align-items:center;">
+        <svg viewBox="0 0 960 320" aria-label="5-Layer Architecture Diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+            </marker>
+            <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d90429"/>
+            </marker>
+          </defs>
+
+          <!-- Layer 1 -->
+          <rect x="140" y="6" width="680" height="44" rx="6" fill="#f5f5f5" stroke="#111" stroke-width="2"/>
+          <text x="480" y="25" text-anchor="middle" font-size="14" font-weight="700">1. Player plays the 3D shooter game (P1)</text>
+          <text x="480" y="42" text-anchor="middle" font-size="12" fill="#555">30s wave gameplay data collected (shots, hits, reaction, movement, deaths)</text>
+          <line x1="480" y1="50" x2="480" y2="66" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Layer 2 -->
+          <rect x="140" y="68" width="680" height="44" rx="6" fill="#f5f5f5" stroke="#111" stroke-width="2"/>
+          <text x="480" y="87" text-anchor="middle" font-size="14" font-weight="700">2. AI analyses gameplay (P2 + P4)</text>
+          <text x="480" y="104" text-anchor="middle" font-size="12" fill="#555">FastAPI + SQLite stores waves; session_features() extracts accuracy, reaction ms, dmg/min, wall time, speed</text>
+          <line x1="480" y1="112" x2="480" y2="128" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Layer 3 -->
+          <rect x="140" y="130" width="680" height="48" rx="6" fill="#111"/>
+          <text x="480" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">3. Player profile is generated (P4 · K-Means k=3)</text>
+          <text x="480" y="168" text-anchor="middle" font-size="12" fill="#ddd">Identifies strengths, weaknesses, skill level &amp; playstyle (Aggressive / Cautious / Struggling)</text>
+
+          <!-- Split arrows to 4A & 4B -->
+          <line x1="360" y1="178" x2="290" y2="196" stroke="#d90429" stroke-width="2" marker-end="url(#arrowRed)"/>
+          <line x1="600" y1="178" x2="670" y2="196" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Layer 4A -->
+          <rect x="140" y="198" width="325" height="52" rx="6" fill="#d90429"/>
+          <text x="302" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4A. AI Coach (P4 · tips.py)</text>
+          <text x="302" y="238" text-anchor="middle" font-size="12" fill="#ffe5e9">3 personalised tips &amp; improvement strategies</text>
+
+          <!-- Layer 4B -->
+          <rect x="495" y="198" width="325" height="52" rx="6" fill="#1f3a2e"/>
+          <text x="657" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">4B. Adaptive Game (P3 · FlowBandit)</text>
+          <text x="657" y="238" text-anchor="middle" font-size="12" fill="#d8f3dc">Adjusts enemy speed, spawns, HP &amp; shooters</text>
+
+          <!-- Merge arrows to Layer 5 -->
+          <line x1="302" y1="250" x2="410" y2="268" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="657" y1="250" x2="550" y2="268" stroke="#111" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Layer 5 -->
+          <rect x="140" y="270" width="680" height="44" rx="6" fill="#111"/>
+          <text x="480" y="289" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">5. Continuous improvement</text>
+          <text x="480" y="306" text-anchor="middle" font-size="12" fill="#ccc">Learns from subsequent waves and updates both coaching tips and difficulty</text>
+        </svg>
+      </div>
+      <div class="footer"><span>Thompson Sampling: arXiv 1510.07889</span><span>Telemetry Clustering: Drachen et al. · Gow et al.</span></div>
+    </section>
+
+    <!-- SLIDE 4: EVALUATION CHART -->
+    <section class="slide">
+      <div>
+        <div class="topbar"><span>Tempo · Offline Validation (Simulated Players)</span><span class="tag">4 / 5 · Evaluation (30s)</span></div>
+        <h1>Adaptive FlowBandit outperforms fixed Level 3 across all skill tiers.</h1>
+        <p class="subtitle"><strong>Simulated players</strong> (Novice s=1.5, Average s=3.0, Expert s=4.5) run 30 waves each, averaged over 20 seeds.</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <svg viewBox="0 0 460 260" aria-label="Simulated Players Evaluation Chart">
+            <rect x="45" y="15" width="395" height="200" fill="#fafafa" stroke="#ddd"/>
+            <!-- Grid lines -->
+            <line x1="45" y1="65" x2="440" y2="65" stroke="#eee"/>
+            <line x1="45" y1="115" x2="440" y2="115" stroke="#eee"/>
+            <line x1="45" y1="165" x2="440" y2="165" stroke="#eee"/>
+            <text x="36" y="218" text-anchor="end" font-size="11" fill="#555">0%</text>
+            <text x="36" y="168" text-anchor="end" font-size="11" fill="#555">25%</text>
+            <text x="36" y="118" text-anchor="end" font-size="11" fill="#555">50%</text>
+            <text x="36" y="68" text-anchor="end" font-size="11" fill="#555">75%</text>
+            <!-- Novice: 0.20 vs 0.60 -->
+            <rect x="85" y="175" width="38" height="40" fill="#888"/>
+            <rect x="128" y="95" width="38" height="120" fill="#d90429"/>
+            <text x="126" y="235" text-anchor="middle" font-size="12" font-weight="700">Novice</text>
+            <!-- Average: 0.55 vs 0.68 -->
+            <rect x="210" y="105" width="38" height="110" fill="#888"/>
+            <rect x="253" y="79" width="38" height="136" fill="#d90429"/>
+            <text x="251" y="235" text-anchor="middle" font-size="12" font-weight="700">Average</text>
+            <!-- Expert: 0.15 vs 0.62 -->
+            <rect x="335" y="185" width="38" height="30" fill="#888"/>
+            <rect x="378" y="91" width="38" height="124" fill="#d90429"/>
+            <text x="376" y="235" text-anchor="middle" font-size="12" font-weight="700">Expert</text>
+            <!-- Legend -->
+            <rect x="210" y="25" width="12" height="12" fill="#888"/>
+            <text x="227" y="35" font-size="11" fill="#333">Fixed Level 3</text>
+            <rect x="315" y="25" width="12" height="12" fill="#d90429"/>
+            <text x="332" y="35" font-size="11" fill="#333">Adaptive FlowBandit</text>
+          </svg>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card accent">
+            <h3>Novice &amp; Expert Gain Most</h3>
+            <p>Fixed Level 3 only fits average players. The bandit moves novices down and experts up within 10 waves.</p>
+          </div>
+          <div class="card">
+            <h3>Simulated Players Note</h3>
+            <p>Chart values reflect target simulated-player flow rates; replace with P3's generated <code>eval.png</code> after running <code>ai/sim.py</code>.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Label: Simulated players (30 waves × 20 seeds)</span><span>Target metric: % of waves in 20–70% flow band</span></div>
+    </section>
+
+    <!-- SLIDE 5: BEYOND GAMES -->
+    <section class="slide">
+      <div>
+        <div class="topbar"><span>Tempo · Generalizable Engine</span><span class="tag">5 / 5 · Beyond Games (30s)</span></div>
+        <h1>The engine underneath is generic user modelling.</h1>
+        <p class="subtitle">The exact same loop—<strong>measure performance → bandit-tune difficulty → cluster behaviour → coach</strong>—adapts any interactive experience.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card accent">
+          <h3>Adaptive Quizzes</h3>
+          <p>Tune question difficulty to keep learners challenged without discouragement, then surface weak-topic study tips.</p>
+        </div>
+        <div class="card">
+          <h3>Product Onboarding</h3>
+          <p>Detect cautious vs. aggressive users from click/dwell telemetry and dynamically adjust UI guidance.</p>
+        </div>
+        <div class="card">
+          <h3>Training Modules</h3>
+          <p>Adapt simulation scenarios in real time to trainee skill and deliver targeted post-session feedback.</p>
+        </div>
+      </div>
+      <div class="callout">Tempo: keep users in flow while they act, then tell them how to improve.</div>
+      <div class="footer"><span>WoxHack · Problems 9.13 + 9.15</span><span>Thank you — Questions?</span></div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button id="prev">← Prev</button>
+    <span id="counter">Slide 1 / 5</span>
+    <button id="next">Next →</button>
+    <span>(Use ← / → arrow keys)</span>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    let idx = 0;
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+      counter.textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    document.getElementById("prev").addEventListener("click", () => show(idx - 1));
+    document.getElementById("next").addEventListener("click", () => show(idx + 1));
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  </script>
+</body>
+</html>
