@@ -15,7 +15,7 @@ const EYE = 1.7, RADIUS = 0.45, WALK = 5.5, RUN = 10, REACH = 4.5
 // ---------------------------------------------------------------- renderer
 const canvas = $('view')
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true })
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25))
 renderer.setSize(innerWidth, innerHeight)
 renderer.toneMapping = THREE.ACESFilmicToneMapping
 renderer.toneMappingExposure = 1.0
@@ -71,6 +71,66 @@ function place(name, x, y, z, rotY = 0) {
   return o
 }
 
+// Static objects (buildings, lamps, props, skyline) are batched: every copy of a model is drawn
+// in one instanced call per material instead of one call per copy. Big win on level 3.
+let batches = {}
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3()
+function stat(name, x, y, z, rotY = 0, scale = 1) {
+  _q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rotY)
+  ;(batches[name] ||= []).push(new THREE.Matrix4().compose(_p.set(x, y, z), _q, _s.set(scale, scale, scale)))
+}
+function flushStatic() {
+  for (const [name, mats] of Object.entries(batches)) {
+    const root = models[name]
+    root.updateMatrixWorld(true)
+    root.traverse(mesh => {
+      if (!mesh.isMesh) return
+      const inst = new THREE.InstancedMesh(mesh.geometry, mesh.material, mats.length)
+      mats.forEach((m, i) => inst.setMatrixAt(i, _m.multiplyMatrices(m, mesh.matrixWorld)))
+      inst.computeBoundingSphere()
+      inst.matrixAutoUpdate = false
+      scene.add(inst)
+    })
+  }
+  batches = {}
+}
+
+// Ground textures come from Blender (blender/textures.py), repeated across the city.
+const texLoader = new THREE.TextureLoader()
+function groundTex(name, repeat) {
+  const t = texLoader.load(`/textures/${name}.png`)
+  t.wrapS = t.wrapT = THREE.RepeatWrapping
+  t.repeat.set(repeat, repeat)
+  t.colorSpace = THREE.SRGBColorSpace
+  t.anisotropy = 8
+  return t
+}
+
+// A small scene of coloured light panels, baked into an environment map once.
+// Glass, car paint and the wet road reflect it, which gives the neon smear on the street.
+let envCache = null
+function neonEnv() {
+  if (envCache) return envCache
+  const env = new THREE.Scene()
+  env.background = new THREE.Color(0x0a0610)
+  const panel = (color, x, y, z, w, h) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }))
+    m.position.set(x, y, z)
+    m.lookAt(0, 0, 0)
+    env.add(m)
+  }
+  const cols = [0xff1a80, 0x10c8ff, 0xffa020, 0x8030ff, 0x30ff70, 0xff3020]
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2
+    panel(cols[i % cols.length], Math.cos(a) * 10, 1 + (i % 4) * 2.2, Math.sin(a) * 10, 1.2 + (i % 3), 0.6 + (i % 2))
+  }
+  panel(0x2a1840, 0, 12, 0, 30, 30)
+  const pm = new THREE.PMREMGenerator(renderer)
+  envCache = pm.fromScene(env, 0.03).texture
+  pm.dispose()
+  return envCache
+}
+
 // ---------------------------------------------------------------- level build
 function buildLevel(index) {
   const L = LEVELS[index]
@@ -78,11 +138,12 @@ function buildLevel(index) {
   $('talk').style.display = 'none'
   talkTimer = 0
   scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x0a0814)
-  scene.fog = new THREE.FogExp2(0x120c22, 0.0085)
+  scene.background = new THREE.Color(0x160a24)
+  scene.fog = new THREE.FogExp2(0x1f0f2e, 0.0105)     // magenta-tinted haze, like light bouncing off wet smog
+  scene.environment = neonEnv()                          // reflections of neon on glass, cars and wet road
 
-  scene.add(new THREE.HemisphereLight(0x8a80c0, 0x2a2638, 2.4))
-  const moon = new THREE.DirectionalLight(0xb0c0ff, 1.4)
+  scene.add(new THREE.HemisphereLight(0x7a6ab0, 0x221a30, 1.6))
+  const moon = new THREE.DirectionalLight(0x9fb0ff, 0.8)
   moon.position.set(-80, 120, 40)
   scene.add(moon)
 
@@ -93,11 +154,13 @@ function buildLevel(index) {
   })
 
   // ground, pavements, lane markings
+  const asphalt = groundTex('asphalt', (ext + 200) / 8)
   const road = new THREE.Mesh(new THREE.PlaneGeometry(ext + 200, ext + 200),
-    new THREE.MeshStandardMaterial({ color: 0x1a1822, roughness: 0.4, metalness: 0.15 }))
+    new THREE.MeshStandardMaterial({ map: asphalt, color: 0x9a96aa, roughness: 0.14, metalness: 0.55, envMapIntensity: 1.6 }))
   road.rotation.x = -Math.PI / 2
   scene.add(road)
-  const paveMat = new THREE.MeshStandardMaterial({ color: 0x3a3744, roughness: 0.85 })
+  const paveMat = new THREE.MeshStandardMaterial({ map: groundTex('pavement', BLOCK / 4), color: 0xb0aabd,
+                                                   roughness: 0.35, metalness: 0.25, envMapIntensity: 1.0 })
   const centers = blockCenters(L.blocks)
   for (const c of centers) {
     const slab = new THREE.Mesh(new THREE.BoxGeometry(BLOCK, 0.15, BLOCK), paveMat)
@@ -130,17 +193,66 @@ function buildLevel(index) {
   // buildings
   state.lots = planLots(L.blocks, meta, rand)
   for (const lot of state.lots) {
-    place(lot.name, lot.x, 0.15, lot.z, lot.rotY)
+    stat(lot.name, lot.x, 0.15, lot.z, lot.rotY)
     state.colliders.push({ x: lot.x, z: lot.z, hx: lot.ex / 2, hz: lot.ez / 2 })
   }
 
-  // street lamps and holo boards along block edges
+  // street lamps, holo boards, vending machines and rubbish along block edges
   for (const c of centers) {
     for (let t = -BLOCK / 2 + 6; t < BLOCK / 2; t += 14) {
-      place('streetlamp', c.x + t, 0.15, c.z - BLOCK / 2 + 0.8, -Math.PI / 2)
-      place('streetlamp', c.x + t, 0.15, c.z + BLOCK / 2 - 0.8, Math.PI / 2)
+      stat('streetlamp', c.x + t, 0.15, c.z - BLOCK / 2 + 0.8, -Math.PI / 2)
+      stat('streetlamp', c.x + t, 0.15, c.z + BLOCK / 2 - 0.8, Math.PI / 2)
     }
-    if (rand() < 0.5) place('holo_board', c.x - BLOCK / 2 + 1.5, 0.15, c.z + (rand() - 0.5) * 20, Math.PI / 2)
+    if (rand() < 0.6) stat('holo_board', c.x - BLOCK / 2 + 1.5, 0.15, c.z + (rand() - 0.5) * 20, Math.PI / 2)
+    for (let k = 0; k < 3; k++) {
+      const t = (rand() - 0.5) * (BLOCK - 10)
+      const prop = rand() < 0.5 ? 'vending' : 'trash'
+      const [x, z, r] = rand() < 0.5 ? [c.x + t, c.z - BLOCK / 2 + 1.6, Math.PI] : [c.x + BLOCK / 2 - 1.6, c.z + t, -Math.PI / 2]
+      if (!blocked(x, z, 0.6)) {
+        stat(prop, x, 0.15, z, r)
+        state.colliders.push({ x, z, hx: 0.7, hz: 0.7 })
+      }
+    }
+  }
+
+  // coloured light spilling from shops onto the wet street (a handful of real lights; the rest is emission)
+  const spill = [0xff2a8c, 0x18d8ff, 0xffa020, 0x50ff80, 0xa040ff]
+  for (const lot of state.lots.filter(() => rand() < 0.35).slice(0, 14)) {
+    const light = new THREE.PointLight(spill[Math.floor(rand() * spill.length)], 22, 22, 1.8)
+    light.position.set(lot.x + Math.sin(lot.rotY) * (lot.ex / 2 + 1), 4.5, lot.z + Math.cos(lot.rotY) * (lot.ez / 2 + 1))
+    scene.add(light)
+  }
+
+  // elevated monorail along the middle road, with one train running on it
+  const railZ = lines[Math.floor(lines.length / 2)]
+  for (let x = -ext / 2 + 8; x < ext / 2; x += 16) stat('rail_segment', x, 0, railZ)
+  state.colliders.push(...Array.from({ length: Math.ceil(ext / 16) }, (_, i) => ({ x: -ext / 2 + 8 + i * 16, z: railZ, hx: 1, hz: 1 })))
+  const train = place('train', 0, 10.6, railZ)
+  train.userData = { alongX: true, line: railZ, dir: 1, speed: 16, t: 0 }
+  state.train = train
+
+  // power and data cables strung across the streets between rooftops
+  const cableMat = new THREE.LineBasicMaterial({ color: 0x050407 })
+  for (let i = 0; i < L.blocks * 10; i++) {
+    const a = state.lots[Math.floor(rand() * state.lots.length)]
+    const b = state.lots[Math.floor(rand() * state.lots.length)]
+    const dist = Math.hypot(a.x - b.x, a.z - b.z)
+    if (a === b || dist > 50 || dist < 18) continue
+    const ya = Math.min(a.h, 14) * (0.5 + rand() * 0.4), yb = Math.min(b.h, 14) * (0.5 + rand() * 0.4)
+    const pts = []
+    for (let k = 0; k <= 16; k++) {
+      const t = k / 16
+      pts.push(new THREE.Vector3(a.x + (b.x - a.x) * t, ya + (yb - ya) * t - Math.sin(t * Math.PI) * dist * 0.08, a.z + (b.z - a.z) * t))
+    }
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), cableMat))
+  }
+
+  // distant skyline beyond the city wall: big towers fading into the haze
+  const far = ['megablock', 'arcology', 'glass_tower', 'corp_hq', 'twin_towers'].filter(n => models[n])
+  for (let k = 0; k < 28; k++) {
+    const a = (k / 28) * Math.PI * 2 + rand() * 0.1
+    const r = ext / 2 + 70 + rand() * 90
+    stat(far[k % far.length], Math.cos(a) * r, 0, Math.sin(a) * r, rand() * 6, 1.6 + rand() * 1.2)
   }
 
   // shards on pavements and road edges, away from buildings
@@ -171,7 +283,8 @@ function buildLevel(index) {
     const alongX = rand() < 0.5
     const line = lines[Math.floor(rand() * lines.length)]
     const dir = rand() < 0.5 ? 1 : -1
-    const car = place(rand() < 0.25 ? 'bike' : 'car', 0, 0, 0)
+    const kind = rand()
+    const car = place(kind < 0.2 ? 'bike' : kind < 0.5 ? 'taxi' : 'car', 0, 0, 0)
     car.userData = { alongX, line: line + dir * 3.2, dir, speed: 8 + rand() * 9, t: (rand() - 0.5) * ext }
     state.cars.push(car)
   }
@@ -182,12 +295,12 @@ function buildLevel(index) {
     state.flyers.push(f)
   }
   // people walking along pavements
-  const looks = ['person_a', 'person_b', 'person_c']
+  const looks = ['person_a', 'person_b', 'person_c', 'person_d']
   for (let i = 0; i < L.people; i++) {
     const c = centers[Math.floor(rand() * centers.length)]
     const alongX = rand() < 0.5
     const off = (rand() < 0.5 ? -1 : 1) * (BLOCK / 2 - 1.2)
-    const p = place(looks[i % 3], 0, 0.15, 0)
+    const p = place(looks[i % looks.length], 0, 0.15, 0)
     p.userData = { type: 'person', c, alongX, off, t: (rand() - 0.5) * (BLOCK - 4), dir: rand() < 0.5 ? 1 : -1,
                    speed: 1 + rand() * 0.8, phase: rand() * 6, line: LINES[i % LINES.length] }
     state.people.push(p)
@@ -206,10 +319,12 @@ function buildLevel(index) {
   state.rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0x6f7aa8, transparent: true, opacity: 0.35 }))
   scene.add(state.rain)
 
+  flushStatic()
+
   // start at the opposite corner from the gate
   camera.position.set(lines[0] + 2, EYE, lines[0] + 2)
   camera.rotation.set(0, Math.PI * 1.25, 0)
-  camera.lookAt(0, EYE, 0)
+  camera.lookAt(lines[0] + 2, EYE + 2, 0)      // look down the street, not into a wall
 
   composer = new EffectComposer(renderer)
   composer.addPass(new RenderPass(scene, camera))
@@ -385,6 +500,12 @@ function tick() {
     // models face -X in Blender, which stays -X in three.js
     if (u.alongX) { p.position.set(u.c.x + u.t, 0.15 + Math.abs(Math.sin(now * 6 + u.phase)) * 0.04, u.c.z + u.off); p.rotation.y = u.dir > 0 ? Math.PI : 0 }
     else { p.position.set(u.c.x + u.off, 0.15 + Math.abs(Math.sin(now * 6 + u.phase)) * 0.04, u.c.z + u.t); p.rotation.y = u.dir > 0 ? Math.PI / 2 : -Math.PI / 2 }
+  }
+  if (state.train) {
+    const u = state.train.userData
+    u.t += u.speed * dt
+    if (u.t > half + 30) u.t = -half - 30
+    state.train.position.x = u.t
   }
   for (const s of state.shards) {
     s.rotation.y += dt * 1.6

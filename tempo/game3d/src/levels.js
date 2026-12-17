@@ -7,8 +7,8 @@ export const LEVELS = [
   { name: 'Tower District', blocks: 5, shards: 8, cars: 26, flyers: 28, people: 60, rain: 2400 },
 ]
 
-export const BLOCK = 50      // block side, metres
-export const ROAD = 14       // road width
+export const BLOCK = 52      // block side, metres
+export const ROAD = 12       // narrow roads give the canyon-street feel
 export const LOT = BLOCK / 2 // four lots per block
 
 // Seeded random so each level has the same layout every time.
@@ -49,7 +49,8 @@ export function roadLines(n) {
 
 // Pick a building for every lot. Every building type shows up before any repeats.
 export function planLots(n, meta, rand) {
-  const types = Object.keys(meta).filter(k => !['vehicle', 'prop', 'pickup', 'goal', 'person'].includes(meta[k].kind))
+  const types = Object.keys(meta).filter(k => !['vehicle', 'prop', 'pickup', 'goal', 'person'].includes(meta[k].kind)
+    && meta[k].w <= LOT && meta[k].d <= LOT)
   let bag = []
   const lots = []
   for (const c of blockCenters(n)) {

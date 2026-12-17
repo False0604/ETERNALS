@@ -181,9 +181,9 @@ Where it fits: this can become the look of the game instead of the plain canvas 
 
 ## On hold (needs a teammate or the owner)
 
-- **GitHub push is on hold.** The local repo is committed (branch `main`), but the public GitHub repo was not created: GitHub CLI is not logged in, and the browser extension has no access to github.com. To finish, from the `ETERNALS` folder run:
-  1. `gh auth login` (choose GitHub.com, HTTPS, log in with browser)
-  2. `gh repo create ETERNALS --public --source . --push`
+- **GitHub push is on hold.** The repo is https://github.com/False0604/ETERNALS and the local remote `origin` points there. The push was refused (403) because this PC's saved GitHub login is the account AryanBaswapur, which has no write access to it. Fix one of two ways, then run `git push -u origin main` from the `ETERNALS` folder:
+  1. On GitHub, False0604 adds AryanBaswapur under Settings > Collaborators, and AryanBaswapur accepts the invite.
+  2. Or log this PC in as False0604: `gh auth login`, then `gh auth setup-git`.
 - The city was only tested headless (screenshot render). Open it once with a real window to check the frame rate on each laptop.
 - Confirm with the organisers that bringing this template and the city scene is allowed.
 
@@ -191,8 +191,11 @@ Where it fits: this can become the look of the game instead of the plain canvas 
 
 The 3D version replaces the 2D pygame scene as the main game. Everything in it is made in Blender from a script, then loaded into a three.js first-person game.
 
-**Blender side** (`tempo/blender/build_city.py`, needs Blender 5.3):
-- Builds 30 models from code: 20 building types (glass tower, stepped tower, twin towers with sky bridge, corp HQ, apartment block, capsule hotel, row house, container home, noodle shop, convenience store, arcade, clinic, bar, repair shop, data center, parking garage, patrol kiosk, market stalls, hotel, billboard tower) plus car, flying car, bike, streetlamp, holo board, data shard, exit gate and 3 people in tech outfits.
+**Blender side** (`tempo/blender/build_city.py` + `textures.py`, needs Blender 5.3):
+- Redesigned in the cyberpunk genre after looking at references (genre concept art and rainy Mong Kok night streets, viewed on Bing Images because Google showed a CAPTCHA). What we took from them: narrow canyon streets, stacks of lightbox and blade signs in mixed colours, AC units and window cages on every facade, rain-stained concrete, warm shop light at street level, coloured haze. Nothing is copied from any specific game.
+- Textures are generated with numpy inside Blender (no downloaded images): rain-streaked concrete, three window atlases (lit and dark windows, blinds, silhouettes) with matching emission maps, metal panels, shop interiors, advert screens, asphalt and pavement.
+- Every mass has bevelled edges and world-scale UVs. People are built with Blender's skin modifier (proper limbs, head, hair, glowing visor and jacket trim). Cars, taxi, flying car, bike and monorail train use real side profiles.
+- 37 models: 21 buildings (megablock, arcology, glass tower, twin towers, corp HQ, Kowloon-style stack, capsule hotel, shophouse, container home, noodle shop, convenience store, arcade, clinic, bar, repair shop, data center, parking garage, patrol kiosk, market stalls, hotel, holo ad tower), 5 vehicles, 4 people, and props (streetlamp, holo board, vending machine, rubbish, monorail span, shard, exit gate).
 - Renders a preview of each into `tempo/blender/renders/` (`_contact_sheet.png` shows them all) and exports GLB files to `tempo/game3d/public/models/` with sizes in `models.json`.
 - Rebuild everything: `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P blender/build_city.py` from `tempo/`. Rebuild one model: add `-- noodle_shop` at the end. Then `python blender/contact_sheet.py`.
 
@@ -201,6 +204,8 @@ The 3D version replaces the 2D pygame scene as the main game. Everything in it i
 - 3 levels (Market Row, Hotel Strip, Tower District). Each level is a bigger city grid with more traffic. Collect every data shard, then click the green exit gate.
 - Left click also talks to pedestrians. Their lines are fixed text for now; this is where the LLM goes later.
 - Minimap bottom left: buildings, shards (cyan), exit gate (green), and you (pink arrow).
+- Street dressing: wet reflective road (environment map of neon panels), magenta haze, coloured shop light spill, elevated monorail with a running train, cables strung across streets, vending machines and rubbish, and a distant skyline in the fog.
+- Static objects are drawn with GPU instancing; level 3 doubled its frame rate in testing.
 - Layout and level numbers live in `src/levels.js`. The adaptive engine (P3) should tune `LEVELS` (shard count, traffic, people) instead of the old arena params.
 - Run: `cd tempo/game3d`, `npm install`, `npm run dev`, then open http://localhost:5175. Add `?debug` to the URL to play without mouse lock (used for automated testing).
 

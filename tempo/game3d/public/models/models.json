@@ -1,152 +1,188 @@
 {
- "glass_tower": {
-  "w": 14,
-  "d": 14,
-  "h": 73,
+ "megablock": {
+  "w": 24,
+  "d": 24,
+  "h": 104,
   "kind": "tower"
  },
- "stepped_tower": {
+ "arcology": {
+  "w": 22,
+  "d": 22,
+  "h": 100,
+  "kind": "tower"
+ },
+ "glass_tower": {
   "w": 18,
-  "d": 16,
-  "h": 70,
+  "d": 20,
+  "h": 86,
   "kind": "tower"
  },
  "twin_towers": {
-  "w": 20,
-  "d": 10,
-  "h": 56,
+  "w": 24,
+  "d": 15,
+  "h": 64,
   "kind": "tower"
  },
  "corp_hq": {
-  "w": 22,
-  "d": 22,
-  "h": 94,
+  "w": 24,
+  "d": 26,
+  "h": 104,
   "kind": "tower"
  },
- "apartment_block": {
-  "w": 22,
-  "d": 13.2,
-  "h": 32,
+ "kowloon_stack": {
+  "w": 24,
+  "d": 16,
+  "h": 44,
   "kind": "residential"
  },
  "capsule_hotel": {
-  "w": 12,
-  "d": 8,
-  "h": 18,
+  "w": 13,
+  "d": 12,
+  "h": 30,
   "kind": "hotel"
  },
- "row_house": {
-  "w": 7,
-  "d": 9,
-  "h": 9.0,
+ "shophouse": {
+  "w": 9,
+  "d": 13,
+  "h": 22,
   "kind": "residential"
  },
  "container_home": {
   "w": 7,
-  "d": 3,
-  "h": 7.8,
+  "d": 4,
+  "h": 11.5,
   "kind": "residential"
  },
  "noodle_shop": {
-  "w": 9,
-  "d": 10,
-  "h": 6.6,
+  "w": 11,
+  "d": 12,
+  "h": 18.2,
   "kind": "store"
  },
  "convenience_store": {
-  "w": 12,
-  "d": 11.5,
-  "h": 6.1,
+  "w": 14,
+  "d": 13,
+  "h": 15.2,
   "kind": "store"
  },
  "arcade": {
-  "w": 14,
-  "d": 12,
-  "h": 8.6,
+  "w": 15,
+  "d": 15,
+  "h": 18.2,
   "kind": "store"
  },
  "clinic": {
-  "w": 12,
-  "d": 11,
-  "h": 9.6,
+  "w": 13,
+  "d": 14,
+  "h": 21.2,
   "kind": "service"
  },
  "bar": {
-  "w": 8,
-  "d": 10,
-  "h": 7.6,
+  "w": 10,
+  "d": 13,
+  "h": 18.2,
   "kind": "store"
  },
  "repair_shop": {
-  "w": 10,
-  "d": 10.5,
-  "h": 6.6,
+  "w": 12,
+  "d": 13,
+  "h": 15.2,
   "kind": "store"
  },
  "data_center": {
   "w": 24,
-  "d": 16,
-  "h": 10.2,
+  "d": 17,
+  "h": 12,
   "kind": "industrial"
  },
  "parking_garage": {
   "w": 20,
-  "d": 16,
-  "h": 13,
+  "d": 17,
+  "h": 16,
   "kind": "industrial"
  },
  "patrol_kiosk": {
-  "w": 5,
-  "d": 5,
-  "h": 4.0,
+  "w": 5.5,
+  "d": 5.5,
+  "h": 4.3,
   "kind": "service"
  },
  "market_stalls": {
   "w": 15,
-  "d": 4,
-  "h": 2.8,
+  "d": 4.5,
+  "h": 3.8,
   "kind": "store"
  },
  "hotel": {
-  "w": 16,
-  "d": 18,
-  "h": 44,
+  "w": 18,
+  "d": 19,
+  "h": 54,
   "kind": "hotel"
  },
- "billboard_tower": {
-  "w": 12,
+ "holo_tower": {
+  "w": 14,
   "d": 2,
-  "h": 29.5,
+  "h": 34.5,
   "kind": "landmark"
  },
  "car": {
-  "w": 4.4,
-  "d": 1.9,
-  "h": 1.7,
+  "w": 4.7,
+  "d": 2.0,
+  "h": 1.5,
+  "kind": "vehicle"
+ },
+ "taxi": {
+  "w": 4.9,
+  "d": 2.0,
+  "h": 2.1,
   "kind": "vehicle"
  },
  "flying_car": {
-  "w": 4.0,
-  "d": 3.0,
-  "h": 1.2,
+  "w": 5.0,
+  "d": 3.6,
+  "h": 1.4,
   "kind": "vehicle"
  },
  "bike": {
-  "w": 2.0,
-  "d": 0.6,
-  "h": 1.1,
+  "w": 2.1,
+  "d": 0.8,
+  "h": 1.2,
+  "kind": "vehicle"
+ },
+ "train": {
+  "w": 14.8,
+  "d": 2.9,
+  "h": 3.0,
   "kind": "vehicle"
  },
  "streetlamp": {
-  "w": 1.6,
-  "d": 0.4,
-  "h": 6.1,
+  "w": 1.8,
+  "d": 0.5,
+  "h": 6.6,
   "kind": "prop"
  },
  "holo_board": {
-  "w": 3.4,
-  "d": 0.3,
-  "h": 4.8,
+  "w": 3.6,
+  "d": 0.5,
+  "h": 5.2,
+  "kind": "prop"
+ },
+ "vending": {
+  "w": 1.2,
+  "d": 0.9,
+  "h": 2.0,
+  "kind": "prop"
+ },
+ "trash": {
+  "w": 2.4,
+  "d": 2.0,
+  "h": 1.2,
+  "kind": "prop"
+ },
+ "rail_segment": {
+  "w": 16,
+  "d": 3.2,
+  "h": 10.6,
   "kind": "prop"
  },
  "shard": {
@@ -157,26 +193,32 @@
  },
  "exit_gate": {
   "w": 6,
-  "d": 1,
-  "h": 6.3,
+  "d": 1.2,
+  "h": 6.7,
   "kind": "goal"
  },
  "person_a": {
-  "w": 0.4,
-  "d": 0.7,
-  "h": 2.0,
+  "w": 0.5,
+  "d": 0.6,
+  "h": 1.85,
   "kind": "person"
  },
  "person_b": {
-  "w": 0.4,
-  "d": 0.7,
-  "h": 2.0,
+  "w": 0.5,
+  "d": 0.6,
+  "h": 1.85,
   "kind": "person"
  },
  "person_c": {
-  "w": 0.4,
-  "d": 0.7,
-  "h": 2.0,
+  "w": 0.5,
+  "d": 0.6,
+  "h": 1.85,
+  "kind": "person"
+ },
+ "person_d": {
+  "w": 0.5,
+  "d": 0.6,
+  "h": 1.85,
   "kind": "person"
  }
 }
