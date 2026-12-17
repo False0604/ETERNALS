@@ -186,3 +186,25 @@ Where it fits: this can become the look of the game instead of the plain canvas 
   2. `gh repo create ETERNALS --public --source . --push`
 - The city was only tested headless (screenshot render). Open it once with a real window to check the frame rate on each laptop.
 - Confirm with the organisers that bringing this template and the city scene is allowed.
+
+## Neon City 3D (first-person, Blender models)
+
+The 3D version replaces the 2D pygame scene as the main game. Everything in it is made in Blender from a script, then loaded into a three.js first-person game.
+
+**Blender side** (`tempo/blender/build_city.py`, needs Blender 5.3):
+- Builds 30 models from code: 20 building types (glass tower, stepped tower, twin towers with sky bridge, corp HQ, apartment block, capsule hotel, row house, container home, noodle shop, convenience store, arcade, clinic, bar, repair shop, data center, parking garage, patrol kiosk, market stalls, hotel, billboard tower) plus car, flying car, bike, streetlamp, holo board, data shard, exit gate and 3 people in tech outfits.
+- Renders a preview of each into `tempo/blender/renders/` (`_contact_sheet.png` shows them all) and exports GLB files to `tempo/game3d/public/models/` with sizes in `models.json`.
+- Rebuild everything: `"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P blender/build_city.py` from `tempo/`. Rebuild one model: add `-- noodle_shop` at the end. Then `python blender/contact_sheet.py`.
+
+**Game side** (`tempo/game3d/`, three.js 0.187 + Vite):
+- First person. WASD to move, Shift to run, mouse or touchpad to look, left click to interact, Esc to pause.
+- 3 levels (Market Row, Hotel Strip, Tower District). Each level is a bigger city grid with more traffic. Collect every data shard, then click the green exit gate.
+- Left click also talks to pedestrians. Their lines are fixed text for now; this is where the LLM goes later.
+- Minimap bottom left: buildings, shards (cyan), exit gate (green), and you (pink arrow).
+- Layout and level numbers live in `src/levels.js`. The adaptive engine (P3) should tune `LEVELS` (shard count, traffic, people) instead of the old arena params.
+- Run: `cd tempo/game3d`, `npm install`, `npm run dev`, then open http://localhost:5175. Add `?debug` to the URL to play without mouse lock (used for automated testing).
+
+**Not done yet / next:**
+- AI integration: send level time and shard count to the server after each level, and let the bandit choose the next level's settings. NPC dialogue through the LLM.
+- No sound.
+- Tested in the browser pane with the debug hook (walking, collision, shard pickup, gate, level 2). Mouse lock itself needs a normal browser window, so try it once in Chrome.

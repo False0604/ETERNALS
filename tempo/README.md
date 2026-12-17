@@ -49,3 +49,13 @@ A/D or arrow keys to walk, Esc to quit. See HANDOFF.md for details.
 | P4 analytics AI | `ai/analytics.py`, `ai/synth.py`, `ai/tips.py` |
 
 Every stub has a `TODO (Px)` comment saying what to build. Tests: `python -m pytest ai`.
+
+## Neon City 3D (main game)
+
+```powershell
+cd game3d; npm install; npm run dev   # http://localhost:5175
+```
+
+WASD move, Shift run, mouse or touchpad look, left click interact. Models are built in Blender by `blender/build_city.py`.
+
+![Blender models](blender/renders/_contact_sheet.png)

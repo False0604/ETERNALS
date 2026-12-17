@@ -1,0 +1,1 @@
+{"name":"neon-city-3d","private":true,"type":"module","scripts":{"dev":"vite --port 5175","build":"vite build","preview":"vite preview --port 5175"},"dependencies":{"three":"^0.187.0"},"devDependencies":{"vite":"^8.4.4"}}

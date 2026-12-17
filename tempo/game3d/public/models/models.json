@@ -1,0 +1,182 @@
+{
+ "glass_tower": {
+  "w": 14,
+  "d": 14,
+  "h": 73,
+  "kind": "tower"
+ },
+ "stepped_tower": {
+  "w": 18,
+  "d": 16,
+  "h": 70,
+  "kind": "tower"
+ },
+ "twin_towers": {
+  "w": 20,
+  "d": 10,
+  "h": 56,
+  "kind": "tower"
+ },
+ "corp_hq": {
+  "w": 22,
+  "d": 22,
+  "h": 94,
+  "kind": "tower"
+ },
+ "apartment_block": {
+  "w": 22,
+  "d": 13.2,
+  "h": 32,
+  "kind": "residential"
+ },
+ "capsule_hotel": {
+  "w": 12,
+  "d": 8,
+  "h": 18,
+  "kind": "hotel"
+ },
+ "row_house": {
+  "w": 7,
+  "d": 9,
+  "h": 9.0,
+  "kind": "residential"
+ },
+ "container_home": {
+  "w": 7,
+  "d": 3,
+  "h": 7.8,
+  "kind": "residential"
+ },
+ "noodle_shop": {
+  "w": 9,
+  "d": 10,
+  "h": 6.6,
+  "kind": "store"
+ },
+ "convenience_store": {
+  "w": 12,
+  "d": 11.5,
+  "h": 6.1,
+  "kind": "store"
+ },
+ "arcade": {
+  "w": 14,
+  "d": 12,
+  "h": 8.6,
+  "kind": "store"
+ },
+ "clinic": {
+  "w": 12,
+  "d": 11,
+  "h": 9.6,
+  "kind": "service"
+ },
+ "bar": {
+  "w": 8,
+  "d": 10,
+  "h": 7.6,
+  "kind": "store"
+ },
+ "repair_shop": {
+  "w": 10,
+  "d": 10.5,
+  "h": 6.6,
+  "kind": "store"
+ },
+ "data_center": {
+  "w": 24,
+  "d": 16,
+  "h": 10.2,
+  "kind": "industrial"
+ },
+ "parking_garage": {
+  "w": 20,
+  "d": 16,
+  "h": 13,
+  "kind": "industrial"
+ },
+ "patrol_kiosk": {
+  "w": 5,
+  "d": 5,
+  "h": 4.0,
+  "kind": "service"
+ },
+ "market_stalls": {
+  "w": 15,
+  "d": 4,
+  "h": 2.8,
+  "kind": "store"
+ },
+ "hotel": {
+  "w": 16,
+  "d": 18,
+  "h": 44,
+  "kind": "hotel"
+ },
+ "billboard_tower": {
+  "w": 12,
+  "d": 2,
+  "h": 29.5,
+  "kind": "landmark"
+ },
+ "car": {
+  "w": 4.4,
+  "d": 1.9,
+  "h": 1.7,
+  "kind": "vehicle"
+ },
+ "flying_car": {
+  "w": 4.0,
+  "d": 3.0,
+  "h": 1.2,
+  "kind": "vehicle"
+ },
+ "bike": {
+  "w": 2.0,
+  "d": 0.6,
+  "h": 1.1,
+  "kind": "vehicle"
+ },
+ "streetlamp": {
+  "w": 1.6,
+  "d": 0.4,
+  "h": 6.1,
+  "kind": "prop"
+ },
+ "holo_board": {
+  "w": 3.4,
+  "d": 0.3,
+  "h": 4.8,
+  "kind": "prop"
+ },
+ "shard": {
+  "w": 0.5,
+  "d": 0.5,
+  "h": 0.9,
+  "kind": "pickup"
+ },
+ "exit_gate": {
+  "w": 6,
+  "d": 1,
+  "h": 6.3,
+  "kind": "goal"
+ },
+ "person_a": {
+  "w": 0.4,
+  "d": 0.7,
+  "h": 2.0,
+  "kind": "person"
+ },
+ "person_b": {
+  "w": 0.4,
+  "d": 0.7,
+  "h": 2.0,
+  "kind": "person"
+ },
+ "person_c": {
+  "w": 0.4,
+  "d": 0.7,
+  "h": 2.0,
+  "kind": "person"
+ }
+}

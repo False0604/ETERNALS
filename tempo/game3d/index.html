@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon City</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07060c; color: #e8e6ef;
+               font: 15px/1.4 "Segoe UI", system-ui, sans-serif; }
+  canvas#view { display: block; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+  #hud { position: fixed; top: 14px; left: 16px; pointer-events: none; }
+  #hud b { color: #39e6ff; font-weight: 600; }
+  #hud div { margin-bottom: 2px; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+           border-radius: 50%; background: rgba(255,255,255,.8); pointer-events: none; }
+  #hint { position: fixed; left: 50%; top: calc(50% + 26px); transform: translateX(-50%);
+          background: rgba(10,8,18,.75); padding: 4px 10px; display: none; pointer-events: none; }
+  #talk { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); max-width: 520px;
+          background: rgba(10,8,18,.85); border-left: 3px solid #ff2a8c; padding: 10px 14px; display: none; }
+  #mapwrap { position: fixed; left: 16px; bottom: 16px; width: 200px; height: 200px;
+             background: rgba(8,7,14,.82); border: 1px solid #3a3550; }
+  #map { width: 200px; height: 200px; display: block; }
+  #overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5,4,10,.78); }
+  #overlay .card { max-width: 460px; padding: 28px 30px; background: #0f0d18; border-top: 4px solid #39e6ff; }
+  #overlay h1 { margin: 0 0 8px; font-size: 30px; font-weight: 700; }
+  #overlay p { margin: 6px 0; color: #c6c2d4; }
+  #overlay .go { margin-top: 16px; color: #39e6ff; }
+  #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #07060c; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="hud" class="mono">
+  <div>Level <b id="lvl">1</b></div>
+  <div>Shards <b id="shards">0/0</b></div>
+  <div>Time <b id="time">0.0</b></div>
+</div>
+<div id="cross"></div>
+<div id="hint" class="mono"></div>
+<div id="talk"></div>
+<div id="mapwrap"><canvas id="map" width="200" height="200"></canvas></div>
+<div id="overlay"><div class="card">
+  <h1 id="ovTitle">Neon City</h1>
+  <p id="ovBody">Loading the district.</p>
+  <p class="mono" style="font-size:13px;color:#8c87a3">WASD move, Shift run, mouse or touchpad to look, left click to interact, Esc to pause</p>
+  <p class="go" id="ovGo"></p>
+</div></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
