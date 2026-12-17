@@ -1,0 +1,711 @@
+{
+ "materials": {
+  "M_Char_Armor": {
+   "kind": "surface",
+   "color": [
+    0.13,
+    0.14,
+    0.15
+   ],
+   "rough": 0.45,
+   "metal": 0.6
+  },
+  "M_Char_ArmorLight": {
+   "kind": "surface",
+   "color": [
+    0.42,
+    0.42,
+    0.4
+   ],
+   "rough": 0.5,
+   "metal": 0.5
+  },
+  "M_Char_Olive": {
+   "kind": "surface",
+   "color": [
+    0.2,
+    0.22,
+    0.17
+   ],
+   "rough": 0.55,
+   "metal": 0.35
+  },
+  "M_Char_Rust": {
+   "kind": "surface",
+   "color": [
+    0.3,
+    0.2,
+    0.13
+   ],
+   "rough": 0.7,
+   "metal": 0.5
+  },
+  "M_Char_Black": {
+   "kind": "surface",
+   "color": [
+    0.015,
+    0.015,
+    0.018
+   ],
+   "rough": 0.3,
+   "metal": 0.2
+  },
+  "M_Char_Rubber": {
+   "kind": "surface",
+   "color": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "rough": 0.85,
+   "metal": 0.0
+  },
+  "M_Char_Gunmetal": {
+   "kind": "surface",
+   "color": [
+    0.07,
+    0.075,
+    0.08
+   ],
+   "rough": 0.3,
+   "metal": 0.9
+  },
+  "M_Char_Ceramic": {
+   "kind": "surface",
+   "color": [
+    0.62,
+    0.48,
+    0.26
+   ],
+   "rough": 0.25,
+   "metal": 0.85
+  },
+  "M_Char_Fabric": {
+   "kind": "surface",
+   "color": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "rough": 0.9,
+   "metal": 0.0
+  },
+  "M_Glow_Amber": {
+   "kind": "emissive",
+   "color": [
+    1.0,
+    0.42,
+    0.06
+   ],
+   "emit": 12.0
+  },
+  "M_Glow_Yellow": {
+   "kind": "emissive",
+   "color": [
+    1.0,
+    0.78,
+    0.12
+   ],
+   "emit": 10.0
+  },
+  "M_Glow_Cyan": {
+   "kind": "emissive",
+   "color": [
+    0.1,
+    0.85,
+    1.0
+   ],
+   "emit": 10.0
+  },
+  "M_Glow_Magenta": {
+   "kind": "emissive",
+   "color": [
+    0.85,
+    0.12,
+    1.0
+   ],
+   "emit": 12.0
+  },
+  "M_Glow_Red": {
+   "kind": "emissive",
+   "color": [
+    1.0,
+    0.05,
+    0.03
+   ],
+   "emit": 14.0
+  },
+  "M_Glow_Blue": {
+   "kind": "emissive",
+   "color": [
+    0.15,
+    0.45,
+    1.0
+   ],
+   "emit": 10.0
+  },
+  "M_Glow_Core": {
+   "kind": "emissive",
+   "color": [
+    0.35,
+    1.0,
+    0.85
+   ],
+   "emit": 25.0
+  },
+  "M_Glow_White": {
+   "kind": "emissive",
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emit": 8.0
+  }
+ },
+ "assets": {
+  "SM_ResonanceCore": {
+   "fbx": "Characters/SM_ResonanceCore.fbx",
+   "material_slots": [
+    "M_Glow_Core",
+    "M_Char_Gunmetal",
+    "M_Char_ArmorLight"
+   ],
+   "bounds_m": [
+    0.315,
+    0.306,
+    0.415
+   ],
+   "triangles": 3240,
+   "group": "core",
+   "mount_z_m": 0.0
+  },
+  "SM_ResonanceCore_Rings": {
+   "fbx": "Characters/SM_ResonanceCore_Rings.fbx",
+   "material_slots": [
+    "M_Char_Ceramic",
+    "M_Glow_Core"
+   ],
+   "bounds_m": [
+    0.55,
+    0.556,
+    0.556
+   ],
+   "triangles": 2520,
+   "group": "core",
+   "mount_z_m": 0.0
+  },
+  "SM_ArcCarbine": {
+   "fbx": "Characters/SM_ArcCarbine.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Gunmetal",
+    "M_Char_Rubber",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.875,
+    0.095,
+    0.292
+   ],
+   "triangles": 1436,
+   "group": "carbine",
+   "mount_z_m": 0.0
+  },
+  "SM_Sentry_Legs": {
+   "fbx": "Characters/SM_Sentry_Legs.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_ArmorLight"
+   ],
+   "bounds_m": [
+    1.013,
+    1.013,
+    0.787
+   ],
+   "triangles": 3516,
+   "group": "sentry",
+   "mount_z_m": 0.0
+  },
+  "SM_Sentry_Torso": {
+   "fbx": "Characters/SM_Sentry_Torso.fbx",
+   "material_slots": [
+    "M_Char_Rust",
+    "M_Char_ArmorLight",
+    "M_Char_Gunmetal",
+    "M_Glow_Amber",
+    "M_Char_Black",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    1.16,
+    1.12,
+    0.775
+   ],
+   "triangles": 4724,
+   "group": "sentry",
+   "mount_z_m": 0.62
+  },
+  "SM_Scout_Legs": {
+   "fbx": "Characters/SM_Scout_Legs.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.692,
+    0.692,
+    0.516
+   ],
+   "triangles": 3460,
+   "group": "scout",
+   "mount_z_m": 0.0
+  },
+  "SM_Scout_Torso": {
+   "fbx": "Characters/SM_Scout_Torso.fbx",
+   "material_slots": [
+    "M_Char_ArmorLight",
+    "M_Char_Black",
+    "M_Glow_Amber",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.615,
+    0.36,
+    0.668
+   ],
+   "triangles": 644,
+   "group": "scout",
+   "mount_z_m": 0.42
+  },
+  "SM_Striker_Base": {
+   "fbx": "Characters/SM_Striker_Base.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.834,
+    0.834,
+    0.225
+   ],
+   "triangles": 1176,
+   "group": "striker",
+   "mount_z_m": 0.0
+  },
+  "SM_Striker_Torso": {
+   "fbx": "Characters/SM_Striker_Torso.fbx",
+   "material_slots": [
+    "M_Char_Olive",
+    "M_Char_Armor",
+    "M_Glow_Amber",
+    "M_Char_ArmorLight"
+   ],
+   "bounds_m": [
+    1.043,
+    0.57,
+    0.794
+   ],
+   "triangles": 684,
+   "group": "striker",
+   "mount_z_m": 0.0
+  },
+  "SM_Heavy_Legs": {
+   "fbx": "Characters/SM_Heavy_Legs.fbx",
+   "material_slots": [
+    "M_Char_Rubber",
+    "M_Char_Gunmetal",
+    "M_Char_Rust",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.5,
+    1.18,
+    1.175
+   ],
+   "triangles": 1556,
+   "group": "heavy",
+   "mount_z_m": 0.0
+  },
+  "SM_Heavy_Torso": {
+   "fbx": "Characters/SM_Heavy_Torso.fbx",
+   "material_slots": [
+    "M_Char_Rust",
+    "M_Char_ArmorLight",
+    "M_Char_Black",
+    "M_Glow_Amber",
+    "M_Char_Gunmetal",
+    "M_Char_Armor"
+   ],
+   "bounds_m": [
+    1.035,
+    1.86,
+    1.5
+   ],
+   "triangles": 1444,
+   "group": "heavy",
+   "mount_z_m": 1.05
+  },
+  "SM_Specialist_Legs": {
+   "fbx": "Characters/SM_Specialist_Legs.fbx",
+   "material_slots": [
+    "M_Char_ArmorLight",
+    "M_Char_Rubber",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.87,
+    0.986,
+    0.85
+   ],
+   "triangles": 1052,
+   "group": "specialist",
+   "mount_z_m": 0.0
+  },
+  "SM_Specialist_Torso": {
+   "fbx": "Characters/SM_Specialist_Torso.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_ArmorLight",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    0.634,
+    0.634,
+    0.88
+   ],
+   "triangles": 2500,
+   "group": "specialist",
+   "mount_z_m": 0.75
+  },
+  "SM_ShieldDome": {
+   "fbx": "Characters/SM_ShieldDome.fbx",
+   "material_slots": [
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    6.0,
+    6.0,
+    6.0
+   ],
+   "triangles": 320,
+   "group": "specialist",
+   "mount_z_m": 0.0
+  },
+  "SM_Bastion_Legs": {
+   "fbx": "Characters/SM_Bastion_Legs.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Olive",
+    "M_Char_Gunmetal",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    3.7,
+    3.85,
+    2.0
+   ],
+   "triangles": 4588,
+   "group": "bastion",
+   "mount_z_m": 0.0
+  },
+  "SM_Bastion_Hull": {
+   "fbx": "Characters/SM_Bastion_Hull.fbx",
+   "material_slots": [
+    "M_Char_Olive",
+    "M_Glow_Blue",
+    "M_Char_Black",
+    "M_Char_Rubber",
+    "M_Char_Gunmetal",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    3.85,
+    2.55,
+    1.823
+   ],
+   "triangles": 4132,
+   "group": "bastion",
+   "mount_z_m": 1.8
+  },
+  "SM_Operative_Helmet": {
+   "fbx": "Characters/SM_Operative_Helmet.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow",
+    "M_Char_Fabric"
+   ],
+   "bounds_m": [
+    0.345,
+    0.299,
+    0.315
+   ],
+   "triangles": 2456,
+   "group": "operative",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Chest": {
+   "fbx": "Characters/SM_Operative_Chest.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.05,
+    0.3,
+    0.236
+   ],
+   "triangles": 604,
+   "group": "operative",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Belt": {
+   "fbx": "Characters/SM_Operative_Belt.fbx",
+   "material_slots": [
+    "M_Char_Fabric",
+    "M_Glow_Yellow",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.39,
+    0.419,
+    0.075
+   ],
+   "triangles": 1444,
+   "group": "operative",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Shoulder": {
+   "fbx": "Characters/SM_Operative_Shoulder.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.198,
+    0.234,
+    0.108
+   ],
+   "triangles": 972,
+   "group": "operative",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Head": {
+   "fbx": "Characters/SM_Vesper_Head.fbx",
+   "material_slots": [
+    "M_Char_Ceramic",
+    "M_Char_Black",
+    "M_Char_Gunmetal",
+    "M_Glow_Magenta"
+   ],
+   "bounds_m": [
+    0.176,
+    0.19,
+    0.588
+   ],
+   "triangles": 2720,
+   "group": "vesper",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Collar": {
+   "fbx": "Characters/SM_Vesper_Collar.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Magenta"
+   ],
+   "bounds_m": [
+    0.217,
+    0.343,
+    0.26
+   ],
+   "triangles": 240,
+   "group": "vesper",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Blade": {
+   "fbx": "Characters/SM_Vesper_Blade.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Magenta",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    1.16,
+    0.04,
+    0.05
+   ],
+   "triangles": 404,
+   "group": "vesper",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Helm": {
+   "fbx": "Characters/SM_Axiom_Helm.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Gunmetal",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.283,
+    0.281,
+    0.27
+   ],
+   "triangles": 444,
+   "group": "axiom",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Chest": {
+   "fbx": "Characters/SM_Axiom_Chest.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.365,
+    0.871,
+    0.467
+   ],
+   "triangles": 372,
+   "group": "axiom",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Halo": {
+   "fbx": "Characters/SM_Axiom_Halo.fbx",
+   "material_slots": [
+    "M_Glow_Red",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    1.28,
+    1.28,
+    0.03
+   ],
+   "triangles": 2400,
+   "group": "axiom",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Tail": {
+   "fbx": "Characters/SM_Axiom_Tail.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.26,
+    0.26,
+    1.73
+   ],
+   "triangles": 4238,
+   "group": "axiom",
+   "mount_z_m": 0.0
+  },
+  "SM_AmmoCell": {
+   "fbx": "Characters/SM_AmmoCell.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.148,
+    0.148,
+    0.27
+   ],
+   "triangles": 660,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_HealthPack": {
+   "fbx": "Characters/SM_HealthPack.fbx",
+   "material_slots": [
+    "M_Char_ArmorLight",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    0.31,
+    0.22,
+    0.18
+   ],
+   "triangles": 132,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_ExtractionBeacon": {
+   "fbx": "Characters/SM_ExtractionBeacon.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Cyan",
+    "M_Char_Armor"
+   ],
+   "bounds_m": [
+    1.798,
+    1.798,
+    2.6
+   ],
+   "triangles": 1712,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_EnemyBolt": {
+   "fbx": "Characters/SM_EnemyBolt.fbx",
+   "material_slots": [
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.5,
+    0.098,
+    0.095
+   ],
+   "triangles": 276,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_Missile": {
+   "fbx": "Characters/SM_Missile.fbx",
+   "material_slots": [
+    "M_Char_Olive",
+    "M_Char_Gunmetal",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.82,
+    0.16,
+    0.16
+   ],
+   "triangles": 350,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_AxiomSpire": {
+   "fbx": "Characters/SM_AxiomSpire.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    1.22,
+    1.22,
+    9.0
+   ],
+   "triangles": 348,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_Barricade": {
+   "fbx": "Characters/SM_Barricade.fbx",
+   "material_slots": [
+    "M_Char_ArmorLight",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    2.42,
+    0.42,
+    1.1
+   ],
+   "triangles": 120,
+   "group": "pickups",
+   "mount_z_m": 0.0
+  }
+ }
+}
