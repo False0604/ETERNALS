@@ -43,7 +43,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ai.adaptive import FlowBandit, is_in_flow
+from ai.adaptive import FLOW_LOW, FlowBandit, is_in_flow
 
 DEFAULT_DB = Path(__file__).resolve().parent.parent / "server" / "tempo.db"
 N_LEVELS = 5
@@ -54,6 +54,7 @@ POLICIES = {
     "plain": {"share": 0.0, "discount": 1.0, "prior_strength": 0.0},
     "tuned": {"share": 1.0, "discount": 0.95, "prior_strength": 0.0},
     "neural_guided": {"share": 1.0, "discount": 0.95, "prior_strength": 32.0},
+    "neural_hold2": {"share": 1.0, "discount": 0.95, "prior_strength": 32.0, "hold": 2},
 }
 # Reward model for dm/dr: the tuned bandit's posterior mean, with the logged prior.
 REWARD_MODEL = {"share": 1.0, "discount": 0.95, "prior_strength": 32.0}
@@ -61,7 +62,8 @@ REWARD_MODEL = {"share": 1.0, "discount": 0.95, "prior_strength": 32.0}
 
 def make_bandit(spec: dict) -> FlowBandit:
     return FlowBandit(n_levels=N_LEVELS, start=START_LEVEL, share=spec["share"],
-                      discount=spec["discount"], prior_strength=spec["prior_strength"] or 1.0)
+                      discount=spec["discount"], prior_strength=spec["prior_strength"] or 1.0,
+                      hold=spec.get("hold", 0), change=spec.get("change", False), pacing=spec.get("pacing", False))
 
 
 def _uses_prior(spec: dict) -> bool:
@@ -88,7 +90,8 @@ def load_log(db: Path = DEFAULT_DB) -> list[dict]:
                     "damage_taken_ratio": body["damage_taken_ratio"], "next_level": r["next_level"],
                     "next_prob": r["next_prob"],
                     "next_probs": {int(k): v for k, v in probs.items()} if probs else None,
-                    "prior": json.loads(r["prior"]) if r["prior"] else None})
+                    "prior": json.loads(r["prior"]) if r["prior"] else None,
+                    "band": json.loads(r["band"]) if "band" in cols and r["band"] else None})
     return out
 
 
@@ -119,8 +122,9 @@ def decisions(rows: list[dict], policies: dict[str, dict] = POLICIES) -> Decisio
         model = make_bandit(REWARD_MODEL)
         streak = 0
         for k, r in enumerate(waves):
+            low = (r.get("band") or [FLOW_LOW])[0]   # the player's own band, if the server had fitted one
             for b in [*bandits.values(), model]:
-                b.update(r["level"], r["in_flow"], r["survived"], r["damage_taken_ratio"])
+                b.update(r["level"], r["in_flow"], r["survived"], r["damage_taken_ratio"], flow_low=low)
             streak = 0 if r["survived"] else streak + 1
             if r.get("next_prob") is None:
                 continue
@@ -133,7 +137,8 @@ def decisions(rows: list[dict], policies: dict[str, dict] = POLICIES) -> Decisio
             for name, spec in policies.items():
                 if _uses_prior(spec) and prior is None:
                     prior_missing += 1
-                p = bandits[name].choice_probs(r["level"], streak, prior if _uses_prior(spec) else None)
+                p = bandits[name].choice_probs(r["level"], streak, prior if _uses_prior(spec) else None,
+                                               wave_no=r["wave_no"] + 1)
                 row = np.zeros(N_LEVELS)
                 for lv, v in p.items():
                     row[lv - 1] = v

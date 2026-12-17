@@ -96,11 +96,14 @@ void UTempoAdaptiveSubsystem::ResetWave()
 	bHasLastLocation = false;
 	DistanceCm = CoverSeconds = TrackedSeconds = 0.0;
 	Deaths.Reset();
+	DamageByEnemy.Reset();
+	Headshots = 0;
+	FirstDamageTime = -1.0;
 }
 
 // ------------------------------------------------------------------ session
 
-void UTempoAdaptiveSubsystem::StartSession(const FString& PlayerName)
+void UTempoAdaptiveSubsystem::StartSession(const FString& PlayerName, bool bConsent)
 {
 	WaveNo = 0;
 	DeathStreak = 0;
@@ -109,6 +112,7 @@ void UTempoAdaptiveSubsystem::StartSession(const FString& PlayerName)
 
 	TSharedRef<FJsonObject> Body = MakeShared<FJsonObject>();
 	Body->SetStringField(TEXT("player_name"), PlayerName);
+	Body->SetBoolField(TEXT("consent"), bConsent);
 	PostJson(TEXT("/api/session"), Body,
 		[this](TSharedPtr<FJsonObject> R)
 		{
@@ -164,6 +168,15 @@ void UTempoAdaptiveSubsystem::EndWave(bool bSurvived)
 	Body->SetNumberField(TEXT("wall_time_ratio"), TrackedSeconds > 0.0 ? FMath::Clamp(CoverSeconds / TrackedSeconds, 0.0, 1.0) : 0.0);
 	Body->SetNumberField(TEXT("duration_s"), Duration);
 	Body->SetArrayField(TEXT("deaths"), Deaths);
+	// optional fields, for coaching
+	if (FirstDamageTime >= 0.0)
+	{
+		Body->SetNumberField(TEXT("time_to_first_damage_s"), FMath::Max(0.0, FirstDamageTime - WaveStart));
+	}
+	TSharedRef<FJsonObject> ByEnemy = MakeShared<FJsonObject>();
+	for (const TPair<FString, float>& P : DamageByEnemy) ByEnemy->SetNumberField(P.Key, P.Value);
+	Body->SetObjectField(TEXT("damage_by_enemy"), ByEnemy);
+	if (bReportHeadshots) Body->SetNumberField(TEXT("headshots"), FMath::Min(Headshots, FMath::Min(Hits, Shots)));
 
 	PostJson(TEXT("/api/wave"), Body,
 		[this](TSharedPtr<FJsonObject> R)
@@ -216,7 +229,52 @@ void UTempoAdaptiveSubsystem::RecordDamage(float Amount, float MaxHealth)
 	if (MaxHealth > 0.f && Amount > 0.f)
 	{
 		DamageRatio += Amount / MaxHealth;
+		if (FirstDamageTime < 0.0) FirstDamageTime = Now();
 	}
+}
+
+void UTempoAdaptiveSubsystem::RecordDamageFrom(float Amount, float MaxHealth, const FString& EnemyType)
+{
+	RecordDamage(Amount, MaxHealth);
+	if (MaxHealth > 0.f && Amount > 0.f)
+	{
+		DamageByEnemy.FindOrAdd(EnemyType) += Amount / MaxHealth;
+	}
+}
+
+void UTempoAdaptiveSubsystem::RecordHeadshot()
+{
+	++Headshots;
+}
+
+// ------------------------------------------------------------------ surveys and privacy
+
+void UTempoAdaptiveSubsystem::SubmitWaveRating(int32 WaveNumber, const FString& Answer)
+{
+	if (SessionId.IsEmpty()) return;
+	TSharedRef<FJsonObject> Body = MakeShared<FJsonObject>();
+	Body->SetStringField(TEXT("session_id"), SessionId);
+	Body->SetNumberField(TEXT("wave_no"), WaveNumber);
+	Body->SetStringField(TEXT("answer"), Answer);
+	PostJson(TEXT("/api/survey"), Body, [](TSharedPtr<FJsonObject>) {}, []() {});
+}
+
+void UTempoAdaptiveSubsystem::SubmitQuestionnaire(const TMap<FString, int32>& Items)
+{
+	if (SessionId.IsEmpty() || Items.Num() == 0) return;
+	TSharedRef<FJsonObject> Body = MakeShared<FJsonObject>();
+	Body->SetStringField(TEXT("session_id"), SessionId);
+	TSharedRef<FJsonObject> Ratings = MakeShared<FJsonObject>();
+	for (const TPair<FString, int32>& P : Items) Ratings->SetNumberField(P.Key, FMath::Clamp(P.Value, 1, 7));
+	Body->SetObjectField(TEXT("items"), Ratings);
+	PostJson(TEXT("/api/survey"), Body, [](TSharedPtr<FJsonObject>) {}, []() {});
+}
+
+void UTempoAdaptiveSubsystem::ForgetMe()
+{
+	if (PlayerId.IsEmpty()) return;
+	PostJson(TEXT("/api/player/") + PlayerId, MakeShared<FJsonObject>(),
+		[this](TSharedPtr<FJsonObject>) { PlayerId.Reset(); SessionId.Reset(); }, []() {}, TEXT("DELETE"));
 }
 
 void UTempoAdaptiveSubsystem::RecordEnemySpotted()
@@ -292,17 +350,19 @@ bool UTempoAdaptiveSubsystem::IsNearCover(AActor* Player, float Radius)
 // ------------------------------------------------------------------ http
 
 void UTempoAdaptiveSubsystem::PostJson(const FString& Path, const TSharedRef<FJsonObject>& Body,
-	TFunction<void(TSharedPtr<FJsonObject>)> OnOk, TFunction<void()> OnFail)
+	TFunction<void(TSharedPtr<FJsonObject>)> OnOk, TFunction<void()> OnFail, const FString& Verb)
 {
-	FString Payload;
-	const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Payload);
-	FJsonSerializer::Serialize(Body, Writer);
-
 	const TSharedRef<IHttpRequest, ESPMode::ThreadSafe> Req = FHttpModule::Get().CreateRequest();
 	Req->SetURL(ServerUrl + Path);
-	Req->SetVerb(TEXT("POST"));
-	Req->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
-	Req->SetContentAsString(Payload);
+	Req->SetVerb(Verb);
+	if (Verb != TEXT("DELETE"))
+	{
+		FString Payload;
+		const TSharedRef<TJsonWriter<>> Writer = TJsonWriterFactory<>::Create(&Payload);
+		FJsonSerializer::Serialize(Body, Writer);
+		Req->SetHeader(TEXT("Content-Type"), TEXT("application/json"));
+		Req->SetContentAsString(Payload);
+	}
 	Req->SetTimeout(RequestTimeoutS);
 
 	TWeakObjectPtr<UTempoAdaptiveSubsystem> WeakThis(this);

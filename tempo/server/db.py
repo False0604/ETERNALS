@@ -23,6 +23,11 @@ def connect() -> sqlite3.Connection:
                session_id TEXT, player_id TEXT, wave_no INTEGER, level INTEGER,
                in_flow INTEGER, body TEXT)"""
     )
+    con.execute(
+        """CREATE TABLE IF NOT EXISTS surveys (
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               session_id TEXT, player_id TEXT, wave_no INTEGER, answer TEXT, items TEXT)"""
+    )
     have = {r["name"] for r in con.execute("PRAGMA table_info(waves)")}
     for name, kind in DECISION_COLUMNS.items():   # added later: older databases get them here
         if name not in have:
@@ -35,7 +40,16 @@ def connect() -> sqlite3.Connection:
 # the chance of every candidate (JSON {level: p}), the belief and model prior it
 # used (JSON lists, prior null without the neural model) and the policy id.
 DECISION_COLUMNS = {"next_level": "INTEGER", "next_prob": "REAL", "next_probs": "TEXT",
-                    "belief": "TEXT", "prior": "TEXT", "policy": "TEXT"}
+                    "belief": "TEXT", "prior": "TEXT", "policy": "TEXT", "band": "TEXT"}
+
+
+def delete_player(con: sqlite3.Connection, player_id: str) -> dict[str, int]:
+    """Remove everything stored about one player. Returns rows deleted per table."""
+    out = {}
+    for table in ("waves", "surveys", "sessions", "players"):
+        out[table] = con.execute(f"DELETE FROM {table} WHERE player_id = ?", (player_id,)).rowcount
+    con.commit()
+    return out
 
 
 def row_to_wave(row: sqlite3.Row) -> dict:

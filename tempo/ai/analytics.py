@@ -47,6 +47,61 @@ def session_features(waves: list[dict]) -> dict:
     }
 
 
+HEATMAP_SIZE = (800.0, 600.0)   # the plugin maps deaths onto this box
+HEATMAP_BINS = (4, 3)           # 200 x 200 cells
+
+
+def death_heatmap(deaths: list[dict], bins: tuple[int, int] = HEATMAP_BINS) -> dict:
+    """Death counts on a coarse grid, plus the cell with the most deaths."""
+    grid = np.zeros((bins[1], bins[0]), dtype=int)
+    for d in deaths:
+        cx = int(np.clip(d.get("x", 0) / HEATMAP_SIZE[0] * bins[0], 0, bins[0] - 1))
+        cy = int(np.clip(d.get("y", 0) / HEATMAP_SIZE[1] * bins[1], 0, bins[1] - 1))
+        grid[cy, cx] += 1
+    out = {"bins": list(bins), "grid": grid.tolist(), "hotspot": None}
+    if deaths:
+        cy, cx = np.unravel_index(int(grid.argmax()), grid.shape)
+        col = ["left", "centre-left", "centre-right", "right"][cx] if bins[0] == 4 else str(cx)
+        row = ["top", "middle", "bottom"][cy] if bins[1] == 3 else str(cy)
+        out["hotspot"] = {"cell": [int(cx), int(cy)], "name": f"{row} {col}", "deaths": int(grid[cy, cx]),
+                          "share": round(float(grid[cy, cx]) / len(deaths), 3)}
+    return out
+
+
+def extra_signals(waves: list[dict]) -> dict:
+    """Shooter signals beyond the 5 cluster features. Optional wave fields
+    (time_to_first_damage_s, damage_by_enemy, headshots) are used when sent."""
+    deaths = [d for w in waves for d in w.get("deaths", [])]
+    by_type: dict[str, int] = {}
+    for d in deaths:
+        by_type[d.get("enemy_type", "unknown")] = by_type.get(d.get("enemy_type", "unknown"), 0) + 1
+    dmg: dict[str, float] = {}
+    for w in waves:
+        for k, v in (w.get("damage_by_enemy") or {}).items():
+            dmg[k] = dmg.get(k, 0.0) + float(v)
+    ttfd = [w["time_to_first_damage_s"] for w in waves if w.get("time_to_first_damage_s") is not None]
+    hits = sum(w.get("hits", 0) for w in waves if w.get("headshots") is not None)
+    heads = sum(w["headshots"] for w in waves if w.get("headshots") is not None)
+    total_dmg = sum(dmg.values())
+    return {
+        "deaths": len(deaths),
+        "deaths_by_enemy": dict(sorted(by_type.items(), key=lambda kv: -kv[1])),
+        "damage_share_by_enemy": {k: round(v / total_dmg, 3) for k, v in sorted(dmg.items(), key=lambda kv: -kv[1])}
+        if total_dmg else {},
+        "avg_time_to_first_damage_s": round(float(np.mean(ttfd)), 1) if ttfd else None,
+        "headshot_rate": round(heads / hits, 3) if hits else None,
+        "heatmap": death_heatmap(deaths),
+    }
+
+
+def population_means() -> dict:
+    """Mean of each cluster feature over the synthetic training sessions, as a
+    reference point for tips ("your accuracy 31%, typical 45%")."""
+    from ai.synth import make_sessions
+    rows = make_sessions(300, seed=SEED)
+    return {f: round(float(np.mean([r[f] for r in rows])), 3) for f in FEATURES}
+
+
 def _log_skewed(X: np.ndarray) -> np.ndarray:
     X = np.array(X, dtype=float, copy=True)
     for f in SKEWED:

@@ -1,0 +1,3 @@
+# Optional: baselines for  python -m ai.bench  (the server does not need these)
+openskill==6.2.0
+vowpalwabbit==9.11.9

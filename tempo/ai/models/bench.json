@@ -1,0 +1,133 @@
+{
+ "note": "simulated players",
+ "players": 1000,
+ "max_waves": 30,
+ "policies": {
+  "fixed_3": {
+   "flow_rate": 0.3926,
+   "flow_waves_per_player": 5.61,
+   "waves_played": 14.29,
+   "quit_rate": 0.804,
+   "changes_per_10": 0.0,
+   "oscillations_per_10": 0.0,
+   "flow_after_shock": 0.3433
+  },
+  "staircase": {
+   "flow_rate": 0.4698,
+   "flow_waves_per_player": 10.49,
+   "waves_played": 22.34,
+   "quit_rate": 0.472,
+   "changes_per_10": 2.48,
+   "oscillations_per_10": 0.23,
+   "flow_after_shock": 0.4207
+  },
+  "openskill": {
+   "flow_rate": 0.516,
+   "flow_waves_per_player": 11.28,
+   "waves_played": 21.86,
+   "quit_rate": 0.504,
+   "changes_per_10": 1.63,
+   "oscillations_per_10": 0.51,
+   "flow_after_shock": 0.3851
+  },
+  "vw_cb": {
+   "flow_rate": 0.4725,
+   "flow_waves_per_player": 9.9,
+   "waves_played": 20.94,
+   "quit_rate": 0.544,
+   "changes_per_10": 4.7,
+   "oscillations_per_10": 2.19,
+   "flow_after_shock": 0.4085
+  },
+  "plain": {
+   "flow_rate": 0.4226,
+   "flow_waves_per_player": 7.57,
+   "waves_played": 17.91,
+   "quit_rate": 0.69,
+   "changes_per_10": 4.82,
+   "oscillations_per_10": 1.73,
+   "flow_after_shock": 0.3157
+  },
+  "tuned": {
+   "flow_rate": 0.4683,
+   "flow_waves_per_player": 9.65,
+   "waves_played": 20.61,
+   "quit_rate": 0.562,
+   "changes_per_10": 4.22,
+   "oscillations_per_10": 1.66,
+   "flow_after_shock": 0.3456
+  },
+  "tuned+hold2": {
+   "flow_rate": 0.4495,
+   "flow_waves_per_player": 8.83,
+   "waves_played": 19.65,
+   "quit_rate": 0.617,
+   "changes_per_10": 2.83,
+   "oscillations_per_10": 0.06,
+   "flow_after_shock": 0.3448
+  },
+  "tuned+change": {
+   "flow_rate": 0.4667,
+   "flow_waves_per_player": 9.49,
+   "waves_played": 20.34,
+   "quit_rate": 0.566,
+   "changes_per_10": 4.53,
+   "oscillations_per_10": 1.71,
+   "flow_after_shock": 0.3856
+  },
+  "tuned+pacing": {
+   "flow_rate": 0.4452,
+   "flow_waves_per_player": 9.04,
+   "waves_played": 20.29,
+   "quit_rate": 0.562,
+   "changes_per_10": 6.19,
+   "oscillations_per_10": 2.97,
+   "flow_after_shock": 0.3437
+  },
+  "tuned+hold2+change": {
+   "flow_rate": 0.445,
+   "flow_waves_per_player": 8.79,
+   "waves_played": 19.75,
+   "quit_rate": 0.609,
+   "changes_per_10": 2.99,
+   "oscillations_per_10": 0.07,
+   "flow_after_shock": 0.3594
+  },
+  "neural": {
+   "flow_rate": 0.5268,
+   "flow_waves_per_player": 12.24,
+   "waves_played": 23.23,
+   "quit_rate": 0.428,
+   "changes_per_10": 3.24,
+   "oscillations_per_10": 1.22,
+   "flow_after_shock": 0.4426
+  },
+  "neural+hold2": {
+   "flow_rate": 0.5057,
+   "flow_waves_per_player": 11.13,
+   "waves_played": 22.0,
+   "quit_rate": 0.472,
+   "changes_per_10": 2.4,
+   "oscillations_per_10": 0.0,
+   "flow_after_shock": 0.4341
+  },
+  "neural+change": {
+   "flow_rate": 0.5278,
+   "flow_waves_per_player": 12.26,
+   "waves_played": 23.24,
+   "quit_rate": 0.427,
+   "changes_per_10": 3.24,
+   "oscillations_per_10": 1.22,
+   "flow_after_shock": 0.4493
+  },
+  "neural+pacing": {
+   "flow_rate": 0.4986,
+   "flow_waves_per_player": 11.42,
+   "waves_played": 22.9,
+   "quit_rate": 0.436,
+   "changes_per_10": 6.02,
+   "oscillations_per_10": 3.09,
+   "flow_after_shock": 0.4027
+  }
+ }
+}

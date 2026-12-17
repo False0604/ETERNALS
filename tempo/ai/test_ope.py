@@ -61,7 +61,7 @@ def test_estimators_recover_simulated_truth_for_another_policy():
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(db_mod, "DB_PATH", tmp_path / "test.db")
-    for d in (app_mod.bandits, app_mod.session_player, app_mod.death_streak, app_mod.history):
+    for d in app_mod.MEMORY:
         d.clear()
     return TestClient(app_mod.app)
 

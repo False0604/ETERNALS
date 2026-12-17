@@ -138,12 +138,24 @@ def predict_cluster(features: dict) -> str: ...
 def make_sessions(n=300, seed=0) -> list[dict]: ...   # 3 archetypes
 
 # ai/tips.py  (P4)
-def tips(features: dict, cluster: str, deaths: list[dict]) -> dict: ...  # LLM, template fallback
+def tips(features, cluster, deaths, signals=None, previous=None, flow_rate=None, llm="auto") -> dict: ...
+    # evidence-grounded: LLM when configured (numbers checked), template fallback
 ```
 
 Server keeps one `FlowBandit` per player in memory and stores every wave in SQLite.
 
 **Decision logging (additive, no API change).** Each row in the `waves` table also stores the decision the server made after that wave: `next_level`, `next_prob` (the chance the bandit had of choosing it), `next_probs` (JSON, chance of every candidate), `belief`, `prior` (JSON, null without the neural model) and `policy` (bandit settings and a hash of the model weights). `server/db.py` adds these columns to older databases automatically. `FlowBandit.choice_probs(current, recent_deaths, prior)` gives the probabilities. `python -m ai.ope` uses them to score other policies on real logged play (off-policy evaluation). `POST /api/admin/reload_model` now also returns `"model"`, the new weights hash. If the game ever plays a level other than `next_level`, keep sending the level it actually played: OPE skips those decisions.
+
+**Additions after the gap review (all additive, old clients keep working).**
+- `POST /api/session` accepts `"consent": false`. That player gets an `anon_...` id, adapts normally, and nothing about them is written to disk.
+- `POST /api/wave` accepts optional `time_to_first_damage_s`, `damage_by_enemy` (`{"elite": 0.4}`, share of max health) and `headshots` (at most `hits`).
+- `POST /api/survey`: `{"session_id", "wave_no", "answer": "too_easy" | "about_right" | "too_hard"}` after a wave, or `{"session_id", "items": {"challenge_skill": 6, ...}}` (ratings 1–7) after a session. It returns `{"stored": true, "band": [low, high]}`. Each player's own answers tune their flow band (`ai/flow_check.py`).
+- `GET /api/flow_check`: agreement between our flow label and players' answers (accuracy, Cohen's kappa, confusion matrix), the per-player bands, and the session questionnaire correlation.
+- `DELETE /api/player/{player_id}`: deletes the player's waves, surveys, sessions and name.
+- `GET /api/player/{id}/profile` adds `signals` (deaths and damage by enemy type, a 4×3 death heatmap with its hotspot, time to first damage, headshot rate) and `flow_band`.
+- `GET /api/player/{id}/tips` adds `evidence`, the facts each tip is built from, and `note` when the LLM answer was rejected. With 2 or more sessions it coaches on the latest one and compares it with the one before. The LLM runs only when `LLM_PROVIDER`, that provider's key and `LLM_MODEL` are set in `.env`. Every number in an LLM tip must come from the evidence, or the templates are used.
+- `GET /api/bench` returns the simulated-player benchmark (`ai/bench.py`). `GET /api/engine` shows which engine options are on.
+- Engine options, via environment variables, all off by default: `TEMPO_HOLD=2` (stay at least 2 waves at a new level), `TEMPO_CHANGE=1` (change detection), `TEMPO_PACING=1` (build-up, peak, relax). See `docs/eval/README.md` for why they are off.
 
 ## Simulated player model (P3)
 

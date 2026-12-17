@@ -35,7 +35,7 @@ Get the subsystem anywhere with **Get Game Instance Subsystem → Tempo Adaptive
 
 | When | Call |
 |---|---|
-| Player starts a run | `StartSession(PlayerName)`, then wait for `OnSessionStarted(Difficulty)` |
+| Player starts a run | `StartSession(PlayerName, bConsent)`, then wait for `OnSessionStarted(Difficulty)`. Ask for consent once (see section 7) |
 | Wave starts | `BeginWave()` |
 | Player fires | `RecordShot(bHit)` |
 | Player takes damage | `RecordDamage(Amount, MaxHealth)` |
@@ -44,6 +44,12 @@ Get the subsystem anywhere with **Get Game Instance Subsystem → Tempo Adaptive
 | Every tick (or a 0.1 s timer) | `RecordMovement(PlayerLocation, IsNearCover(Player), DeltaSeconds)` |
 | Player dies | `RecordPlayerDeath(Location, KillerType)`, where KillerType is e.g. `shooter`, `rusher` or `elite` |
 | Wave ends (30 s, or on death) | `EndWave(bSurvived)`, then wait for `OnDifficultyChanged(Difficulty, Result)` |
+| Optional: damage with a known source | `RecordDamageFrom(Amount, MaxHealth, EnemyType)` instead of `RecordDamage` (feeds "which enemy hurts you most" tips) |
+| Optional: a headshot | `RecordHeadshot()`, and set `bReportHeadshots=True` in `DefaultGame.ini` |
+| Every 2–3 waves, between waves | a one-tap prompt "Too easy / About right / Too hard" → `SubmitWaveRating(WaveNumber, "too_easy" \| "about_right" \| "too_hard")` |
+| End of a session | 2–3 sliders rated 1–7 → `SubmitQuestionnaire({"challenge_skill": 6, "absorbed": 5, "frustrated": 2})` |
+
+Time to first damage is measured automatically from `RecordDamage` and `RecordDamageFrom`.
 
 `EndWave` never blocks. If the server is down, a local rule picks the next level (`Result.bOffline = true`), so the game keeps adapting offline.
 
@@ -91,5 +97,25 @@ This fine-tunes the model on the real waves and keeps the new weights only if th
 ```powershell
 Invoke-RestMethod -Method Post http://localhost:8000/api/admin/reload_model
 ```
+
+After the surveys come in, check how well "in flow" matches what players said:
+
+```powershell
+Invoke-RestMethod http://localhost:8000/api/flow_check
+```
+
+Each player's own answers also tune their flow band after 6 answers. That happens automatically.
+
+## 7. Privacy
+
+- Ask once, before the first session, whether the player agrees to their play data being stored to improve the game. Pass the answer as `bConsent`. With `false`, the game still adapts, but the server keeps that player in memory only and writes nothing to disk.
+- Use a nickname, not a real name, for `PlayerName`.
+- Put a "Delete my data" button in the settings that calls `ForgetMe()`. It removes every stored wave, survey and session for that player.
+
+## 8. Bot players
+
+`python -m ai.bot_client` (from `tempo/`, with the server running) plays simulated bots through the same HTTP API the plugin uses: waves, surveys and tips. Use it to smoke-test the server before a playtest.
+
+In-engine bots are a later step: Epic's **Learning Agents** plugin (UE5, experimental) trains agents by reinforcement or imitation learning. The plan is to record a few human playtests, train an imitation policy per skill band, and let those bots play waves through this subsystem. That would test the full game → server → difficulty loop inside Unreal. It needs the engine installed, so it hasn't been started.
 
 Note: this plugin has not been compiled here (Unreal is not installed on the dev machine). It uses only standard UE5 modules (HTTP, Json). Report any compile error and it is a quick fix.
