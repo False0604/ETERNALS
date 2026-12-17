@@ -53,16 +53,22 @@ def _dpm(d: float, e: float) -> float:
     return 16.0 * d * d * (1.3 - e)
 
 
-def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS) -> list[dict]:
-    """One simulated campaign. Returns one record per level."""
+def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, fixed_d: float = 1.0,
+                  shift: tuple[int, float] | None = None, checks: list | None = None) -> list[dict]:
+    """One simulated campaign. Returns one record per level.
+    fixed_d: difficulty for the "fixed" policy. shift: (level, delta) adds delta to aim and evasion
+    from that level on (fatigue or a sudden jump in skill). checks: if a list is given, every model
+    answer is appended to it with the belief the model held before the sample (ai/ue_report.py)."""
     a, e, r, learn, mob = ARCHETYPES[archetype]
     rng = np.random.default_rng(seed)
     model = UEDirector(seed=seed + 50_000)
     rules = RulesDirector()
-    d = 1.0
+    d = fixed_d if policy == "fixed" else 1.0
     health = MAX_HEALTH
     out = []
     for level in range(1, levels + 1):
+        if shift and level == shift[0]:
+            a, e = float(np.clip(a + shift[1], 0.05, 0.95)), float(np.clip(e + shift[1], 0.05, 0.95))
         c = {"shots": 0, "hits": 0, "damage_taken": 0.0, "deaths": 0, "kills": 0, "time_s": 0.0,
              "dashes": 0, "distance_cm": 0.0, "reactions": 0, "avg_reaction_s": r}
         react_sum = 0.0
@@ -108,8 +114,13 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS) 
             finished = progress >= 1.0
             kind = "death" if died else ("level_end" if finished else "check")
             if policy == "model":
+                before = model.bandit.belief()
                 ans = model.sample(c | {"kind": kind, "level": level, "difficulty": round(d, 3),
                                         "max_health": MAX_HEALTH, "ambushes": ambushes})
+                if checks is not None:
+                    checks.append({"level": level, "kind": kind, "played": ans["played_tier"],
+                                   "p_flow": before[ans["played_tier"] - 1], "direction": ans["direction"],
+                                   "learned": ans["learned"]})
                 d = step_toward(d, ans["difficulty"])
             elif policy == "rules":
                 d = rules.read(c, final=finished)
