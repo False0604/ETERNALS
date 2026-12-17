@@ -1,4 +1,5 @@
 """FastAPI server. Owner: P2. Run from repo root:  python -m uvicorn server.app:app --reload --port 8000
+(use --port 8010 when the Unreal editor is open: its MCP server holds 8000)
 
 Endpoints match HANDOFF.md. Everything added after the original contract is
 additive: new optional request fields, new response keys, new endpoints.
@@ -23,6 +24,7 @@ from ai.adaptive import FLOW_HIGH, FLOW_LOW, FlowBandit, is_in_flow
 from ai.analytics import extra_signals, player_profile, session_features
 from ai.sim import run_eval
 from ai.tips import tips as make_tips
+from ai.ue_director import TIERS, START_TIER, UEDirector
 from server.db import connect, delete_player, row_to_wave
 from server.levels import LEVELS, START_LEVEL
 
@@ -45,7 +47,9 @@ bands: dict[str, tuple[float, float]] = {}   # per-player flow band, from their 
 # players who declined data collection: kept in memory only, never written to disk
 anon_waves: dict[str, list[dict]] = {}
 anon_surveys: dict[str, list[dict]] = {}
-MEMORY = (bandits, session_player, death_streak, history, bands, anon_waves, anon_surveys)
+ue_directors: dict[str, UEDirector] = {}   # Unreal game: one difficulty model per player
+ue_anon: set[str] = set()                  # Unreal players who declined data collection
+MEMORY = (bandits, session_player, death_streak, history, bands, anon_waves, anon_surveys, ue_directors, ue_anon)
 
 try:   # neural player model is optional: needs torch and ai/models/player_gru.pt
     from ai.player_model import WEIGHTS, predict as neural_predict
@@ -278,8 +282,9 @@ def player_tips(player_id: str):
 def forget_player(player_id: str):
     """Delete everything stored about a player (right to erasure)."""
     deleted = delete_player(connect(), player_id)
-    for d in (bandits, death_streak, history, bands, anon_waves, anon_surveys):
+    for d in (bandits, death_streak, history, bands, anon_waves, anon_surveys, ue_directors):
         d.pop(player_id, None)
+    ue_anon.discard(player_id)
     for sid in [s for s, p in session_player.items() if p == player_id]:
         del session_player[sid]
     return {"player_id": player_id, "deleted": deleted}
@@ -332,3 +337,111 @@ def engine():
 @app.get("/api/levels")
 def levels():
     return LEVELS
+
+
+# ---------------------------------------------------------------- Unreal game (ETERNALS)
+# The game posts its level counters at every 45 s check, on each death and at
+# level end, and applies the tier's settings. If the server does not answer
+# within 1 s the game keeps its own rules director. See ai/ue_director.py.
+
+class UEAmbush(BaseModel):
+    time_s: float = Field(ge=0)      # seconds from the ambush starting to the last enemy down
+    damage: float = Field(ge=0)      # health the player lost during it
+    died: bool = False
+
+
+class UESampleIn(BaseModel):
+    session_id: str
+    kind: Literal["check", "death", "level_end"] = "check"
+    level: int = Field(ge=1, le=20)
+    # cumulative within the level; the server takes the difference from the last sample
+    shots: int = Field(default=0, ge=0)
+    hits: int = Field(default=0, ge=0)
+    damage_taken: float = Field(default=0, ge=0)
+    deaths: int = Field(default=0, ge=0)
+    kills: int = Field(default=0, ge=0)
+    time_s: float = Field(default=0, ge=0)
+    dashes: int = Field(default=0, ge=0)
+    distance_cm: float = Field(default=0, ge=0)
+    cover_s: float = Field(default=0, ge=0)
+    slides: int = Field(default=0, ge=0)
+    low_health_s: float = Field(default=0, ge=0)
+    cover_destroyed: int = Field(default=0, ge=0)
+    # point values
+    avg_reaction_s: float | None = Field(default=None, ge=0)
+    difficulty: float | None = Field(default=None, ge=0)   # what the game was playing at
+    max_health: float = Field(default=100.0, gt=0)
+    health_start: float | None = Field(default=None, ge=0)
+    health_end: float | None = Field(default=None, ge=0)
+    skill: float | None = None                              # rules director's score, logged only
+    ambushes: list[UEAmbush] = []                           # ambushes finished since the last sample
+
+
+def _ue_answer(tier: int) -> dict:
+    t = TIERS[tier]
+    return {"tier": tier, "tier_name": t["name"], "difficulty": t["difficulty"],
+            "settings": {k: v for k, v in t.items() if k not in ("tier", "name")}}
+
+
+@app.post("/api/ue/session")
+def ue_session(body: SessionIn):
+    s = new_session(body)   # same players and sessions tables as the 2D game
+    player_id = s["player_id"]
+    if not body.consent:
+        ue_anon.add(player_id)
+    director = ue_directors.setdefault(player_id, UEDirector())
+    return {"session_id": s["session_id"], "player_id": player_id} | _ue_answer(director.tier)
+
+
+@app.post("/api/ue/sample")
+def ue_sample(body: UESampleIn):
+    if body.hits > body.shots:
+        raise HTTPException(422, "hits cannot exceed shots")
+    player_id = _player_of(body.session_id)
+    director = ue_directors.setdefault(player_id, UEDirector())
+    data = body.model_dump()
+    data["ambushes"] = [a.model_dump() for a in body.ambushes]
+    ans = director.sample(data)
+    if player_id not in ue_anon and not player_id.startswith("anon_"):
+        con = connect()
+        con.execute(
+            "INSERT INTO ue_samples (session_id, player_id, kind, level, body, played_tier, direction,"
+            " learned, next_tier, probs, belief, policy) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (body.session_id, player_id, body.kind, body.level, body.model_dump_json(), ans["played_tier"],
+             ans["direction"], int(ans["learned"]), ans["tier"], json.dumps(ans["probs"]),
+             json.dumps(ans["belief"]), director.bandit.describe(False) + " ue_tiers=5"),
+        )
+        con.commit()
+    return ans | {"source": "model"}
+
+
+@app.get("/api/ue/player/{player_id}")
+def ue_player(player_id: str):
+    """The model's state for one player and their stored samples."""
+    director = ue_directors.get(player_id)
+    rows = connect().execute("SELECT kind, level, played_tier, direction, next_tier FROM ue_samples"
+                             " WHERE player_id = ? ORDER BY id", (player_id,)).fetchall()
+    if director is None and not rows:
+        raise HTTPException(404, "no Unreal samples for this player")
+    return {"player_id": player_id,
+            "tier": director.tier if director else (rows[-1]["next_tier"] if rows else START_TIER),
+            "belief": director.bandit.belief() if director else None,
+            "level_s": round(director.level_s, 1) if director else None,
+            "samples": [dict(r) for r in rows]}
+
+
+_ue_eval_cache: dict = {}
+
+
+@app.get("/api/ue/eval")
+def ue_eval():
+    """Model vs the game's rules director vs fixed difficulty, on simulated players (ai/ue_sim.py)."""
+    if not _ue_eval_cache:
+        from ai.ue_sim import run_eval as ue_run_eval
+        _ue_eval_cache.update(ue_run_eval())
+    return _ue_eval_cache
+
+
+@app.get("/api/ue/tiers")
+def ue_tiers():
+    return TIERS

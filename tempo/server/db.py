@@ -29,6 +29,13 @@ def connect() -> sqlite3.Connection:
                id INTEGER PRIMARY KEY AUTOINCREMENT,
                session_id TEXT, player_id TEXT, wave_no INTEGER, answer TEXT, items TEXT)"""
     )
+    con.execute(   # Unreal game (ai/ue_director.py): one row per check, death or level end
+        """CREATE TABLE IF NOT EXISTS ue_samples (
+               id INTEGER PRIMARY KEY AUTOINCREMENT,
+               session_id TEXT, player_id TEXT, kind TEXT, level INTEGER, body TEXT,
+               played_tier INTEGER, direction TEXT, learned INTEGER, next_tier INTEGER,
+               probs TEXT, belief TEXT, policy TEXT)"""
+    )
     have = {r["name"] for r in con.execute("PRAGMA table_info(waves)")}
     for name, kind in DECISION_COLUMNS.items():   # added later: older databases get them here
         if name not in have:
@@ -47,7 +54,7 @@ DECISION_COLUMNS = {"next_level": "INTEGER", "next_prob": "REAL", "next_probs": 
 def delete_player(con: sqlite3.Connection, player_id: str) -> dict[str, int]:
     """Remove everything stored about one player. Returns rows deleted per table."""
     out = {}
-    for table in ("waves", "surveys", "sessions", "players"):
+    for table in ("waves", "surveys", "ue_samples", "sessions", "players"):
         out[table] = con.execute(f"DELETE FROM {table} WHERE player_id = ?", (player_id,)).rowcount
     con.commit()
     return out

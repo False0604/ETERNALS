@@ -341,9 +341,22 @@ Game, all in the DSL under `tempo/env/unreal/game/dsl/`:
 - Extra telemetry: seconds in cover, slides, seconds below 40 % health, cover pieces destroyed, health at level start and end, one record per ambush.
 - `BP_EternalsGM`: hazard interval and the number of cover pieces placed read the new values. Show "model / rules" on the director panel.
 
+**Server side: done (2026-12-17)**
+
+- `tempo/ai/ue_director.py`: tiers, settings vector (same formulas as `ApplyDifficulty`, plus `hazard_interval` and `cover_share`), stretch differencing, flow judgement, `UEDirector` (one `FlowBandit` per player over the 5 tiers) and `RulesDirector` (Python copy of the game's rules).
+- Change from the design: damage is scaled to the player's own average level length (starts at 240 s, follows each finished level), not a fixed 4 minutes. With the fixed length, players whose levels were much shorter or longer got pushed to the wrong tier.
+- The bandit learns about the tier nearest the `difficulty` the game reports, because the game's 0.12 step makes it lag the tier the server asked for. So the game should send its current `Difficulty` in every sample.
+- Endpoints in `tempo/server/app.py`: `POST /api/ue/session`, `POST /api/ue/sample`, `GET /api/ue/player/{id}`, `GET /api/ue/eval`, `GET /api/ue/tiers`. Table `ue_samples`; erased by `DELETE /api/player/{id}`; nothing stored when `consent` is false. Answers take 15-21 ms locally.
+- `tempo/ai/ue_sim.py` (simulated players, 30 seeds, 10-level campaign): share of levels in flow is model 0.76, rules director 0.45, fixed difficulty 1.0 0.69. The model beats rules for novice, average and glass-cannon players, is close for the tank (0.79 vs 0.78) and loses slightly for the expert (0.70 vs 0.74). Fixed 1.0 beats the model for the tank (0.89). The simulated player model is our own guess, not fitted to real telemetry.
+- Tests: `tempo/ai/test_ue_director.py` (20). One of them fails if the formulas in `BP_EternalsGI.bpdsl` change without `settings_for`. Whole suite: 76 passed, 4 skipped.
+
+Sample body the game should POST to `/api/ue/sample` (counters cumulative within the level; only `session_id` and `level` are required):
+`{"session_id", "kind": "check|death|level_end", "level", "shots", "hits", "damage_taken", "deaths", "kills", "time_s", "dashes", "distance_cm", "avg_reaction_s", "difficulty", "max_health", "cover_s", "slides", "low_health_s", "cover_destroyed", "health_start", "health_end", "ambushes": [{"time_s", "damage", "died"}]}`
+Reply: `{"tier", "tier_name", "difficulty", "settings": {...}, "in_flow", "direction", "belief", "source": "model", ...}`.
+
 **Next, in order**
 
-1. Write `ai/ue_director.py`, `ai/ue_sim.py`, the endpoints and tests (`python -m pytest ai tests` must stay green).
+1. ~~Write `ai/ue_director.py`, `ai/ue_sim.py`, the endpoints and tests.~~ Done, see above.
 2. Enable `HttpBlueprint` + `JsonBlueprintUtilities`, restart the editor, and check the async HTTP node's schema with `BlueprintDslToolset.Schema` before writing the DSL.
 3. Wire the GI and GM, then play a campaign run in PIE with the server on and again with it off.
 4. Update `tempo/env/unreal/game/README.md` and this file, run the credit grep, commit.
