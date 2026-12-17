@@ -1,6 +1,6 @@
 # Adaptive AI methodology (3D city game)
 
-Status: draft for team sign-off. Replaces the arena-shooter sections of HANDOFF.md for the AI, server and telemetry.
+Status: locked and implemented (ai/, server/). Replaces the arena-shooter sections of HANDOFF.md for the AI, server and telemetry.
 
 ## 1. Game changes needed from the game owner
 
@@ -66,9 +66,9 @@ The weights and the band are our own choices, not values from the literature. Th
 - Start value: `theta = 3`.
 
 **Prior from the skill model.** Before each decision, the skill model's flow probability for every tier, `q_d = P(0.4 <= E(d) + noise <= 0.8)`, becomes prior pseudo-counts:
-`alpha0_d = 1 + 2 q_d`, `beta0_d = 1 + 2 (1 - q_d)`
+`alpha0_d = 1 + 4 q_d`, `beta0_d = 1 + 4 (1 - q_d)` (prior strength 4; noise sd 0.15)
 
-**Discounted evidence.** Each tier keeps observed successes `a_d` and failures `b_d`. After every update, all counts are multiplied by `gamma = 0.9`, because player skill drifts and old evidence should fade.
+**Discounted evidence.** Each tier keeps observed successes `a_d` and failures `b_d`. After every update, all counts are multiplied by `gamma = 0.95`, because player skill drifts and old evidence should fade.
 
 **Decision.**
 1. Draw `x_d ~ Beta(alpha0_d + a_d, beta0_d + b_d)` for each candidate tier `d` in {current - 1, current, current + 1}.
@@ -90,13 +90,13 @@ The weights and the band are our own choices, not values from the literature. Th
   - **Lost:** high idle and yaw sweep, timeouts.
 - **Naming:** clusters are named from their centroids by rule.
 - **Quality check:** report the silhouette score for k = 2 to 5. k is fixed at 3 for interpretability.
-- **Coaching tips:** rules rank the player's weakest features, then only the stats JSON is sent to the Anthropic LLM, asking for 3 tips of at most 20 words each. On any error or a 3 s timeout, template tips are used. The response includes `source: "llm" | "template"`.
-- **NPC dialogue:** `POST /api/npc` receives the player's tier, cluster, time left, and the bearing and distance to the nearest shard. The LLM writes one in-world line of at most 25 words. Its hint strength follows `hint_level`, so NPC help is a second, gentler difficulty lever. On failure, a template line with a compass direction is used.
+- **Coaching tips:** rules rank the player's weakest features, then only the stats JSON is sent to the Anthropic LLM, asking for 3 tips of at most 20 words each. On any error, refusal or an 8 s timeout, template tips are used. The response includes `source: "llm" | "template"`.
+- **NPC dialogue:** `POST /api/npc` receives the player's tier, cluster, time left, and the bearing and distance to the nearest shard. The LLM writes one in-world line of at most 25 words. Its hint strength follows `hint_level`, so NPC help is a second, gentler difficulty lever. On failure or a 5 s timeout, a template line with a compass direction is used.
 
 ## 7. Evaluation (simulated players, never called real users)
 
 - **Simulated players:** novice, average and expert with `theta` = 1.5, 3.0 and 4.5, each improving by 0.03 per segment.
-- **Outcome model:** `S = sigmoid(1.2 (theta - d)) + N(0, 0.08)`. Failure probability rises as `S` falls.
+- **Outcome model:** `S = sigmoid(1.6 (theta - d + 0.3)) + N(0, 0.08)`, failure probability `sigmoid(12 (0.3 - S))`. The slope and offset differ from the engine's skill model on purpose, so the engine is not graded on its own assumptions.
 - **Policies compared:**
   - static tier 3
   - Elo-only (pick the tier where `E` is closest to 0.6)
@@ -108,17 +108,35 @@ The weights and the band are our own choices, not values from the literature. Th
 
 ## 8. API contract (replaces the arena endpoints)
 
-- `POST /api/session {player_name}` returns `{session_id, player_id, tier, params, time_limit_s}`.
-- `POST /api/segment {session_id, level, tier, seg_no, ...section 2 fields}` returns `{next_tier, params, in_flow, score, failed, belief[5], skill}`.
-- `GET /api/player/{id}/profile` returns `{flow_rate, segments[], features, cluster, hit_positions[], skill_history[]}`.
-- `GET /api/player/{id}/tips` returns `{tips[3], source}`.
-- `POST /api/npc {player_id, npc_id, shard_bearing_deg, shard_dist_m, time_left_s}` returns `{line, source}`.
+- `POST /api/session {player_name}` returns `{session_id, player_id, tier, params}`. `params` holds the section 4 columns plus `time_base_s`; the game computes `time_limit_s = time_base_s + shards * time_per_shard_s` at level start.
+- `POST /api/segment {session_id, level, tier, seg_no, ...section 2 fields}` returns `{next_tier, params, in_flow, score, components, failed, belief[5], skill}`.
+- `GET /api/player/{id}/profile` returns `{flow_rate, tier, belief, segments[], features, cluster, hit_positions[], skill_history[]}`.
+- `GET /api/player/{id}/tips` returns `{tips[3], source, weakest[]}`.
+- `POST /api/npc {player_id, npc_id, shard_bearing_deg, shard_dist_m, time_left_s}` returns `{line, source, hint_level}`. `shard_bearing_deg` is measured clockwise from north, where north is the -z axis of the three.js scene.
 - `GET /api/eval` returns `{policies, players, flow_rate, settle_segments, regret, note}`.
 
-## 9. Build order
+## 9. Results (simulated players, held-out seeds)
 
-1. Engine (`adaptive.py`) and simulation (`sim.py`), with tests showing a novice moves down and an expert moves up within 8 segments.
-2. Contract, mocks and server endpoints.
-3. Synthetic sessions, features and clustering.
-4. Tips and NPC dialogue through the Anthropic LLM, with fallbacks.
-5. Evaluation chart and a hand-off note for the game owner.
+Defaults were tuned with a small grid (prior strength 2/4/8, gamma 0.8/0.9/0.95) on seed offset 0, then checked on unseen seeds (offset 777):
+
+| Policy | Mean flow rate | Mean regret | Mean settle (segments) |
+|---|---|---|---|
+| Hybrid (shipped) | 0.655 | 6.7 | 6.6 |
+| Skill model only | 0.612 | 8.3 | 2.3 |
+| Bandit only | 0.582 | 9.3 | 16.3 |
+| Fixed tier 3 | 0.244 | 23.1 | 13.7 |
+
+- The hybrid wins on average and in the worst case (expert). It does not win for every player: the skill-model-only policy is 2 to 5 points ahead for novice and average players, and fails the expert (about 35%) because its score curve is misspecified. That failure is the case the bandit evidence corrects.
+- Clustering: silhouette 0.46 at k = 3 (0.47 at k = 2, 0.39 at k = 4). On 300 held-out synthetic sessions, 299 were labelled with their archetype. Real players will be messier than synthetic archetypes.
+
+## 10. Game integration checklist (for the game owner)
+
+1. Call `POST /api/session` at start. Apply `params` (cars, car_speed, hit_penalty_s, hint_level) and compute the level time limit from `time_base_s` and `time_per_shard_s`.
+2. Track per segment: time, start and end position (for `direct_m`), distance walked, car hits and their `{x, z}`, idle time (speed under 0.3 m/s), sprint time, total camera yaw turned (degrees), NPC talks.
+3. End a segment on shard pickup, after 45 s without one (`idle_cap`), at the gate, or on timeout. Then `POST /api/segment` and apply the returned `params` to live hazards straight away. The time limit only changes at the next level start.
+4. On pedestrian click, `POST /api/npc` with the bearing and distance to the nearest uncollected shard. Show "..." until the line arrives (up to about 5 s).
+5. Without the server, use the files in `mocks/` (`segment_request.json` shows the exact request body).
+
+## 11. Running it
+
+From `tempo/`: `pip install -r requirements.txt`, then `python -m pytest ai`, `python -m ai.sim`, `python -m ai.eval_chart` (writes `ai/eval.png`) and `python -m uvicorn server.app:app --reload --port 8000`. Set `ANTHROPIC_API_KEY` in `.env` for live tips and NPC lines (model set by `LLM_MODEL`, default `claude-opus-5-5`); `LLM_DISABLED=1` forces the templates.

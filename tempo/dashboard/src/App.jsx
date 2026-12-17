@@ -29,13 +29,13 @@ export default function App() {
       <p style={{ color: '#666', marginTop: 0 }}>
         Player {profile.player_id} · flow rate {Math.round(profile.flow_rate * 100)}% · {profile.cluster} · source: {source}
       </p>
-      <h2>Level per wave</h2>
-      <LineChart width={700} height={260} data={profile.waves}>
+      <h2>Difficulty tier per segment</h2>
+      <LineChart width={700} height={260} data={profile.segments}>
         <CartesianGrid strokeDasharray="3 3" />
-        <XAxis dataKey="wave_no" />
+        <XAxis dataKey="seg_no" />
         <YAxis domain={[1, 5]} allowDecimals={false} />
         <Tooltip />
-        <Line type="stepAfter" dataKey="level" stroke="#e4002b" strokeWidth={3} />
+        <Line type="stepAfter" dataKey="tier" stroke="#e4002b" strokeWidth={3} />
       </LineChart>
     </main>
   )
