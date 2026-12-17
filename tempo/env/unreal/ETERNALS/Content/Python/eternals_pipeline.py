@@ -19,7 +19,8 @@ import os
 import unreal
 
 PROJECT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
-EXPORTS = os.path.normpath(os.path.join(PROJECT, "..", "..", "blender", "Exports"))
+# ETERNALS_EXPORTS lets another project (for example the game project) import straight from the repo
+EXPORTS = os.environ.get("ETERNALS_EXPORTS") or os.path.normpath(os.path.join(PROJECT, "..", "..", "blender", "Exports"))
 MANIFEST = os.path.join(EXPORTS, "manifest.json")
 LAYOUT = os.path.join(EXPORTS, "layout.json")
 
@@ -208,9 +209,13 @@ def _surface_core(mat, masked=False, decal=False):
     rlerp.set_editor_property("const_b", 0.04)
     mel.connect_material_expressions(rough, "", rlerp, "A")
     mel.connect_material_expressions(wamt, "", rlerp, "Alpha")
-    nflat = _op(mat, unreal.MaterialExpressionFlattenNormal, -450, 300)
-    mel.connect_material_expressions(nrm, "RGB", nflat, "Normal")
-    mel.connect_material_expressions(wamt, "", nflat, "Flatness")
+    # wet surfaces flatten the normal: lerp toward (0,0,1). FlattenNormal is a material function, not an expression
+    up = _op(mat, unreal.MaterialExpressionConstant3Vector, -650, 380)
+    up.set_editor_property("constant", unreal.LinearColor(0, 0, 1, 1))
+    nflat = _op(mat, unreal.MaterialExpressionLinearInterpolate, -450, 300)
+    mel.connect_material_expressions(nrm, "RGB", nflat, "A")
+    mel.connect_material_expressions(up, "", nflat, "B")
+    mel.connect_material_expressions(wamt, "", nflat, "Alpha")
 
     mel.connect_material_property(dark, "", P.MP_BASE_COLOR)
     mel.connect_material_property(rlerp, "", P.MP_ROUGHNESS)
@@ -446,7 +451,7 @@ def build_level():
     fc = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
     fc.set_editor_property("fog_density", 0.015)
     fc.set_editor_property("fog_height_falloff", 0.08)
-    fc.set_editor_property("volumetric_fog", True)
+    fc.set_editor_property("enable_volumetric_fog", True)   # renamed from volumetric_fog in 5.9
     fc.set_editor_property("volumetric_fog_scattering_distribution", 0.4)
     fc.set_editor_property("volumetric_fog_extinction_scale", 1.0)
     fc.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(0.02, 0.025, 0.04, 1))
@@ -507,7 +512,7 @@ def validate():
                 issues.append(f"size {[round(x, 3) for x in size]} m != {a['bounds_m']} (scale or axis wrong)")
             if mesh.get_editor_property("nanite_settings").enabled != a["nanite"]:
                 issues.append("nanite flag")
-            if mesh.get_num_uv_channels(0) < 2:
+            if unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem).get_num_uv_channels(mesh, 0) < 2:
                 issues.append("lightmap UV missing")
             mats = [mesh.get_material(i).get_name() if mesh.get_material(i) else None
                     for i in range(len(a["material_slots"]))]
@@ -541,10 +546,109 @@ def screenshots():
     _log("screenshots queued (Saved/Screenshots)")
 
 
+def fix_collision():
+    """Interchange in UE 5.9 drops the UCX_ hulls from these FBX files, and the road and paving never had
+    hulls. For a walkable level, every mesh except decals uses its render mesh as collision."""
+    m = _manifest()
+    n = 0
+    for name, a in m["assets"].items():
+        mesh = eal.load_asset(f"{MESH_DIRS.get(a['category'], ROOT)}/{name}")
+        if not mesh:
+            continue
+        body = mesh.get_editor_property("body_setup")
+        if a["category"] == "Decals":
+            body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_SIMPLE_AS_COMPLEX)
+        else:
+            body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE)
+            n += 1
+        eal.save_loaded_asset(mesh)
+    _log(f"collision: complex-as-simple on {n} meshes")
+
+
+def night_grade(seed=7):
+    """Lighting pass for the open level (L_StreetKit_Test or the game's L_Eternals).
+
+    The first import looked like a sepia daytime street: every light was 3000-3500 K against a 6500 K
+    white balance, histogram exposure could lift the frame down to EV100 -3, and the shop rooms were
+    lit by 3400 lm rect lights plus a ceiling panel at emissive 32. This fixes exposure at a manual
+    value, sets white balance to 4300 K so tungsten reads warm and LED reads neutral, mixes shop colour
+    temperatures, and adds two accent shops (magenta karaoke, cyan 24h store).
+    """
+    import random
+    rng = random.Random(seed)
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    shop_mix = [("k", 2900)] * 5 + [("k", 4200)] * 4 + [("k", 5600)] * 2 + [("c", (255, 60, 170)), ("c", (40, 220, 255))]
+    shop_lm = 550.0
+    for a in eas.get_all_level_actors():
+        comp = a.get_component_by_class(unreal.LightComponent)
+        folder = str(a.get_folder_path() or "")
+        if not comp:
+            continue
+        if folder == "Lighting/L_Shop":
+            kind, v = rng.choice(shop_mix)
+            if kind == "k":
+                comp.set_editor_property("use_temperature", True)
+                comp.set_editor_property("temperature", float(v))
+                comp.set_editor_property("light_color", unreal.Color(255, 255, 255, 255))
+                comp.set_editor_property("intensity", shop_lm * rng.uniform(0.7, 1.2))
+            else:
+                comp.set_editor_property("use_temperature", False)
+                comp.set_editor_property("light_color", unreal.Color(r=v[0], g=v[1], b=v[2], a=255))
+                comp.set_editor_property("intensity", shop_lm * 0.45)
+        elif folder == "Lighting/L_Street":
+            comp.set_editor_property("temperature", 4000.0)    # LED street heads
+            comp.set_editor_property("intensity", 6000.0)
+        elif folder == "Lighting/L_Moon":
+            comp.set_editor_property("temperature", 9500.0)
+            comp.set_editor_property("intensity", 0.15)
+    for a in eas.get_all_level_actors():
+        if isinstance(a, unreal.SkyLight):
+            sc = a.get_component_by_class(unreal.SkyLightComponent)
+            sc.set_editor_property("intensity", 0.45)
+            sc.set_editor_property("light_color", unreal.Color(r=95, g=120, b=190, a=255))
+            sc.recapture_sky()
+        elif isinstance(a, unreal.ExponentialHeightFog):
+            fc = a.get_component_by_class(unreal.ExponentialHeightFogComponent)
+            fc.set_editor_property("fog_inscattering_luminance", unreal.LinearColor(0.012, 0.02, 0.045, 1))
+        elif isinstance(a, unreal.PostProcessVolume):
+            s = a.get_editor_property("settings")
+            overrides = {
+                "auto_exposure_method": unreal.AutoExposureMethod.AEM_MANUAL,
+                "auto_exposure_apply_physical_camera_exposure": False,
+                "auto_exposure_bias": -1.0,
+                "white_temp": 4300.0,
+                "color_saturation": unreal.Vector4(1.0, 1.0, 1.0, 1.05),
+                "color_contrast": unreal.Vector4(1.0, 1.0, 1.0, 1.08),
+                "color_gamma_shadows": unreal.Vector4(0.97, 0.99, 1.04, 1.0),   # slightly blue shadows
+                "bloom_intensity": 0.35,
+                "vignette_intensity": 0.3,
+            }
+            for k, v in overrides.items():
+                s.set_editor_property("override_" + k, True)
+                s.set_editor_property(k, v)
+            a.set_editor_property("settings", s)
+    for name, param, value in (("MI_LED_Panel", "EmissiveStrength", 10.0),
+                               ("MI_Interior_Lit", "EmissiveStrength", 0.5),
+                               ("MI_Render_Interior", "Tint", unreal.LinearColor(0.34, 0.31, 0.27, 1))):
+        mi = eal.load_asset(f"{MAT_DIR}/{name}")
+        if not mi:
+            continue
+        if isinstance(value, float):
+            mel.set_material_instance_scalar_parameter_value(mi, param, value)
+        else:
+            mel.set_material_instance_vector_parameter_value(mi, param, value)
+        mel.update_material_instance(mi)
+        eal.save_loaded_asset(mi)
+    unreal.get_editor_subsystem(unreal.LevelEditorSubsystem).save_current_level()
+    _log("night grade applied")
+
+
 def run_all():
     import_textures()
     import_meshes()
     build_materials()
     assign_materials()
+    fix_collision()
     build_level()
+    night_grade()
     validate()
