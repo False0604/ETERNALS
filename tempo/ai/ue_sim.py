@@ -10,13 +10,20 @@ better every level (learn). At difficulty d:
   level progress / s  (0.5 + a) / (200 * d^0.6)   so an average player needs about 200 s at d = 1
   hit chance          (0.1 + 0.55 a) / d^0.2
   kills per minute    3 (0.5 + a) / d^0.5
-A death respawns the player with the health the level started with (at least 25), like the game,
-and costs 10 % of level progress.
-Health carries over between levels with +15 at each level end, like the game.
+A death respawns the player with the health the level started with (at least 50), like the game,
+and costs 10 % of level progress. (At least 25 caused a death spiral: a player who started a level
+low kept coming back low, and flow fell for every director.)
+The sim also produces the game's iteration-2 counters (cover time, slides, low-health time, cover
+destroyed, headshots, aim time) so the server sees the same body as from the game.
+Health carries over between levels with a repair at each level end, like the game: 15-45 HP, enough
+to start the next level at 60 or more (ai/ue_director.level_heal, BP_EternalsGM.OnExitReached), for
+every policy.
 
 The game checks every 45 s, on each death and at level end, and sends its
-cumulative level counters. Three policies:
-  model   ai/ue_director.UEDirector picks a tier; the game steps toward it by at most 0.12
+cumulative level counters. Four policies:
+  model   ai/ue_director.UEDirector (contextual choice) picks a tier; the game steps toward it by at
+          most 0.12, or all the way after a death and at level end
+  bandit  the same, with the old choice (FlowBandit over tiers, no player state)
   rules   Python copy of BP_EternalsGI's rules director (ai/ue_director.RulesDirector)
   fixed   difficulty 1.0 all game
 
@@ -33,7 +40,7 @@ import math
 import numpy as np
 
 from ai.adaptive import FLOW_HIGH, FLOW_LOW
-from ai.ue_director import RulesDirector, UEDirector, step_toward
+from ai.ue_director import RESPAWN_MIN, RulesDirector, UEDirector, level_heal, step_toward
 
 ARCHETYPES = {   # aim, evasion, reaction s, learn per level, mobility
     "novice": (0.25, 0.25, 1.3, 0.03, 0.3),
@@ -46,8 +53,9 @@ LEVELS = 10
 CHECK_S = 45.0
 MAX_HEALTH = 100.0
 N_SEEDS = 30
-POLICIES = ("model", "rules", "fixed")
+POLICIES = ("model", "bandit", "rules", "fixed")
 NOTE = "simulated players"
+EVAL_SEED = 300_000   # ai/ue_calibrate.py fits on seeds 1000*i + 0..139; evaluate on players it never saw
 
 
 def _dpm(d: float, e: float) -> float:
@@ -63,8 +71,8 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
     answer is appended to it with the belief the model held before the sample (ai/ue_report.py)."""
     a, e, r, learn, mob = ARCHETYPES[archetype]
     rng = np.random.default_rng(seed)
-    model = UEDirector(seed=seed + 50_000, trace=trace)
-    rules = RulesDirector()
+    model = UEDirector(seed=seed + 50_000, trace=trace, policy="bandit" if policy == "bandit" else "contextual")
+    rules = RulesDirector()   # drives the "rules" policy; for the others it only supplies `skill`, like the game
     d = fixed_d if policy == "fixed" else 1.0
     health = MAX_HEALTH
     out = []
@@ -72,7 +80,8 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
         if shift and level == shift[0]:
             a, e = float(np.clip(a + shift[1], 0.05, 0.95)), float(np.clip(e + shift[1], 0.05, 0.95))
         c = {"shots": 0, "hits": 0, "damage_taken": 0.0, "deaths": 0, "kills": 0, "time_s": 0.0,
-             "dashes": 0, "distance_cm": 0.0, "reactions": 0, "avg_reaction_s": r}
+             "dashes": 0, "distance_cm": 0.0, "reactions": 0, "avg_reaction_s": r, "cover_s": 0.0,
+             "slides": 0, "low_health_s": 0.0, "cover_destroyed": 0, "headshots": 0, "aim_s": 0.0}
         react_sum = 0.0
         progress = 0.0
         level_damage = 0.0
@@ -90,8 +99,17 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
             shots = int(rng.poisson(dt * 1.1))
             hit_p = min(0.95, (0.1 + 0.55 * a) / d ** 0.2)
             n_react = int(rng.poisson(dt / 15.0))
+            hits = int(rng.binomial(shots, hit_p))
             c["shots"] += shots
-            c["hits"] += int(rng.binomial(shots, hit_p))
+            c["hits"] += hits
+            c["headshots"] += int(rng.binomial(hits, 0.1 + 0.3 * a))
+            c["aim_s"] += dt * (0.2 + 0.4 * a)
+            c["cover_s"] += dt * (0.2 + 0.4 * (1 - e)) * min(d, 1.5) / 1.5
+            c["slides"] += int(rng.poisson(dt / 60.0 * 2.0 * mob))
+            c["cover_destroyed"] += int(rng.poisson(dt / 60.0 * 0.5 * d))
+            if health - dmg < 30.0:   # time spent under 30 HP in this stretch, linear health drop
+                lo_t = dt if health <= 30.0 else dt * (1 - (health - 30.0) / max(dmg, 1e-9))
+                c["low_health_s"] += max(0.0, lo_t)
             c["damage_taken"] += dmg
             c["kills"] += int(rng.poisson(dt / 60.0 * 3.0 * (0.5 + a) / d ** 0.5))
             c["time_s"] += dt
@@ -108,23 +126,26 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
                                  "damage": round(dmg * 0.5, 1), "died": died})
             if died:
                 c["deaths"] += 1
-                health = max(start_health, 25.0)   # like the game: the level's start health, at least 25
+                health = max(start_health, RESPAWN_MIN)   # like the game: the level's start health, at least 50
                 progress = max(0.0, progress + rate * dt - 0.1)
             else:
                 health -= dmg
                 progress += rate * dt
             finished = progress >= 1.0
             kind = "death" if died else ("level_end" if finished else "check")
-            if policy == "model":
+            if policy in ("model", "bandit"):
+                rules.read(c, final=finished)   # the game sends the rules director's score as `skill`
                 before = model.flow_belief()
                 ans = model.sample(c | {"kind": kind, "level": level, "difficulty": round(d, 3),
                                         "max_health": MAX_HEALTH, "ambushes": ambushes,
-                                        "health_start": start_health, "health_end": health})
+                                        "health_start": start_health, "health_end": health,
+                                        "skill": round(rules.score, 3)})
                 if checks is not None:
                     checks.append({"level": level, "kind": kind, "played": ans["played_tier"],
                                    "p_flow": before[ans["played_tier"] - 1], "direction": ans["direction"],
-                                   "learned": ans["learned"]})
-                d = step_toward(d, ans["difficulty"])
+                                   "learned": ans["learned"], "next": ans["tier"], "probs": ans["probs"],
+                                   "belief_after": ans["belief"]})
+                d = step_toward(d, ans["difficulty"], snap=ans["snap"])
             elif policy == "rules":
                 d = rules.read(c, final=finished)
         deaths = c["deaths"]
@@ -133,7 +154,7 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
                     "in_flow": deaths == 0 and FLOW_LOW <= ratio <= FLOW_HIGH,
                     "difficulty": round(float(np.mean(diffs)), 3), "time_s": round(c["time_s"], 1),
                     "start_health": round(start_health, 1)})
-        health = min(health + 15.0, MAX_HEALTH)
+        health = min(health + level_heal(health), MAX_HEALTH)
         a, e = a + learn * (1 - a), e + learn * (1 - e)
     return out
 
@@ -142,11 +163,13 @@ def run_eval(n_seeds: int = N_SEEDS, levels: int = LEVELS) -> dict:
     """Flow rate (share of levels in flow) and deaths per level, per player type and policy."""
     result: dict = {"note": NOTE, "seeds": n_seeds, "levels": levels, "archetypes": {}}
     totals = {p: [] for p in POLICIES}
+    campaigns = {p: [] for p in POLICIES}   # flow rate per campaign: levels inside one campaign are correlated
     for i, arch in enumerate(ARCHETYPES):
         row = {}
         for policy in POLICIES:
-            runs = [play_campaign(arch, policy, seed=1000 * i + s, levels=levels) for s in range(n_seeds)]
+            runs = [play_campaign(arch, policy, seed=EVAL_SEED + 1000 * i + s, levels=levels) for s in range(n_seeds)]
             flow = [lv["in_flow"] for run in runs for lv in run]
+            campaigns[policy] += [float(np.mean([lv["in_flow"] for lv in run])) for run in runs]
             deaths = [lv["deaths"] for run in runs for lv in run]
             diff_last = [run[-1]["difficulty"] for run in runs]
             row[policy] = {"flow_rate": round(float(np.mean(flow)), 3),
@@ -155,10 +178,11 @@ def run_eval(n_seeds: int = N_SEEDS, levels: int = LEVELS) -> dict:
             totals[policy] += flow
         result["archetypes"][arch] = row
     result["overall"] = {p: round(float(np.mean(v)), 3) for p, v in totals.items()}
-    n = len(totals["model"])
-    se = math.sqrt(sum(np.var(totals[p]) for p in ("model", "rules")) / n)
-    result["model_minus_rules"] = round(result["overall"]["model"] - result["overall"]["rules"], 3)
-    result["model_minus_rules_se"] = round(se, 3)
+    # standard error with campaigns as clusters (the same seeds play every policy, so pair them)
+    for other in ("rules", "bandit", "fixed"):
+        diff = np.array(campaigns["model"]) - np.array(campaigns[other])
+        result[f"model_minus_{other}"] = round(float(diff.mean()), 3)
+        result[f"model_minus_{other}_se"] = round(float(diff.std(ddof=1) / math.sqrt(len(diff))), 3)
     return result
 
 

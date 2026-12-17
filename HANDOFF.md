@@ -277,7 +277,7 @@ Concept sheets for the characters are in `tempo/env/blender/References/character
 
 - Characters rebuilt from the concepts: operative, Vesper, AXIOM, humanoid heavy and specialist bots, sentry, Bastion, plus a split carbine and first-person gloves (`Scripts/heroes.py`, armour fitted to the UE mannequin bones from `References/mannequin/manny_bones_cm.json`).
 - Four new streets, one per pair of levels: Night Market, Junction and overpass, Back alleys, Tower plaza (`Scripts/streetprops.py`, `Scripts/build_streets.py`, `unreal/game/eternals_streets.py`).
-- Gameplay: +15 HP per cleared level as the only healing, crouch and slide, cover with faster reloads, destructible cover in four stages, procedural gun animation (reload, inspect, recoil, sway), and a low-health screen and HUD glitch effect from 40 % that gets much stronger below 25 %.
+- Gameplay: a repair per cleared level as the only healing (+15 then; 15-45 since the accuracy fixes), crouch and slide, cover with faster reloads, destructible cover in four stages, procedural gun animation (reload, inspect, recoil, sway), and a low-health screen and HUD glitch effect from 40 % that gets much stronger below 25 %.
 - Performance: instanced geometry, fewer shadowed lights, and a graphics preset (F2). About 70 fps standalone on Medium on the RTX 4050 laptop.
 - Fixed along the way: in Blender 5.3 joined meshes lost their material assignments (every character mesh was a single material), and the glow and energy master materials had never been saved to disk.
 
@@ -362,5 +362,43 @@ Reply: `{"tier", "tier_name", "difficulty", "settings": {...}, "in_flow", "direc
    Change found in PIE: after a death the bandit could pick a harder tier (Thompson sampling explores). `ai/ue_director.py` now never moves up after a too-hard stretch or down after a too-easy one (`GUARD`); simulated flow 0.757 without, 0.769 with.
    Accuracy report (`python -m ai.ue_report`, simulated players): the model is within one tier of the best tier 95 % of the time. Its confidence numbers were badly calibrated (Brier 0.217, worse than guessing the average, 0.199), because they came from the bandit's steering counts. The server's `belief` and new `flow_chance` now come from `FlowEstimator` in `ai/ue_director.py`: a three-way logistic model on the player's state (health, last stretch, death streak, per-tier outcomes) with an isotonic correction, fitted by `python -m ai.ue_calibrate` into `ai/models/ue_flow_weights.json`. On players the fit never saw: Brier 0.155, calibration error 1.6 % (was 10.7 %); 3-10 % for a whole player type it never saw. Decisions are unchanged; the old numbers are still in `bandit_belief`.
    Simulator fix found on the way: `ai/ue_sim.py` respawned at full health, the game respawns at the health the level started with (at least 25). With the game's rule, flow in the simulator drops for every director (model 0.77 to 0.52, rules 0.45 to 0.22, fixed 0.69 to 0.41): a player who starts a level low and dies keeps coming back low. Worth a design look.
-3. Play a whole campaign with a real mouse and keyboard, once with the server on and once with it off. The scripted PIE tests covered level 1 to 2 only.
-4. Update `tempo/env/unreal/game/README.md` and this file, run the credit grep, commit.
+3. ~~Accuracy fixes~~ Done, see "Accuracy fixes" below.
+4. Play a whole campaign with a real mouse and keyboard, once with the server on and once with it off, and answer the 1/2/3 question after each level. The scripted PIE tests covered level 1 to 2 only.
+5. After real play: `python -m ai.ue_calibrate --db` (refit the estimator on real players, `--write` to use it) and `python -m ai.ue_ope` (score other choice rules on the logged play).
+
+### Accuracy fixes (2026-12-17)
+
+A review listed 16 problems that kept the model from tuning players accurately. All are fixed. Everything below is measured on SIMULATED players (`ai/ue_sim.py`), on seeds the fit never saw; the simulator itself is still our own guess.
+
+Results (`python -m ai.ue_report`, 60 campaigns per player type, 95 % interval over campaigns):
+
+| | flow | tier accuracy | within one tier | deaths per level |
+|---|---|---|---|---|
+| model (new) | 0.968 (0.962-0.974) | 0.53 | 0.96 | 0.004 |
+| old bandit choice | 0.873 | 0.48 | 0.94 | 0.017 |
+| fixed 1.0 | 0.780 | 0.44 | 0.92 | 0.126 |
+| rules director | 0.533 | 0.09 | 0.76 | 0.459 |
+
+The repair and respawn changes are game rules, so fixed and rules get them too (before them: fixed 0.41, rules 0.22). Stretch label agreement with the whole level's outcome: 0.893 (was 0.508). Estimator on unseen players: Brier 0.077 vs 0.098 for a constant guess, calibration error 1.1 %, 1.9-5.8 % for a player type it never saw (was up to 9.8 %). Skill shift at level 5 (average player, levels 5-10): fatigue 0.97 (bandit 0.88, fixed 0.27), jump 0.90 (rules 1.00, bandit 0.75).
+
+What changed:
+1. Labels (`judge`): a stretch is judged by what it predicts for the rest of the level: damage so far plus the damage rate run to the expected level end, against the band scaled to the part of the level left, and the projected health at level end. At level end the label is the real outcome. The old label scaled one stretch to a full level as if health were full.
+2. Choice: the calibrated `FlowEstimator` (player state: health, damage so far this level, time into the level, last outcome, deaths in a row, hit rate, per-tier history) now picks the tier, with a Thompson draw of weight `CHOICE_N` = 100 (10: 0.91, 30: 0.95, 100: 0.98 in a tuning run). The old rule is `policy="bandit"`.
+3. Health: respawn floor 50 and a level-clear repair up to 60 HP, in the game and the simulator (`level_heal`).
+4. Experts and tanks: they followed from 1-3 (expert 0.95, tank 0.98).
+5. Tiers: six, 0.60 / 0.72 / 0.85 / 1.00 / 1.20 / 1.40; start at tier 4 (1.0). Novice flow 0.98 (was 0.46).
+6. Tier attribution: the game snaps to the answer after a death and at level end; the estimator gets the exact difficulty played. (The GI already sends `Difficulty` before applying the new step, checked.)
+7. Change detection: CUSUM on flow misses in the estimator, and `change=True` on the bandit.
+8. Seeds: report on 200 000+, eval on 300 000+, calibration fits on 1000*type + 0-139.
+9. Calibration: fitted on-policy (3 rounds, players collected with the current fit in place); sigmoid when the calibration set is under 1000 samples, isotonic above; `--db` fits on real logged rows.
+10. Real data: the simulator produces the iteration-2 counters; the server logs the estimator's input per sample (`ue_samples.features`); `ai/ue_ope.py` scores choice rules offline (IPW, SNIPW, DM, DR, bootstrap over players).
+11. Standard errors are per campaign (`model_minus_*_se` in `/api/ue/eval`).
+12. Flow band per player: keys 1/2/3 at level clear, `POST /api/ue/flow_check`, table `ue_answers`, `ai/flow_check.fit_band` after 6 answers.
+13. Persistence: a player's model is rebuilt from `ue_samples` and `ue_answers` after a server restart.
+14. Counter resets: any counter going down resets the whole stretch.
+15. One death counter for the director and the estimator.
+16. Cold start: the first answer uses the rules director's skill score that the game sends (`skill`), within two tiers.
+
+Files: `ai/ue_director.py`, `ai/ue_sim.py`, `ai/ue_calibrate.py`, `ai/ue_report.py`, `ai/ue_ope.py` (new), `ai/models/ue_flow_weights.json`, `ai/models/ue_report.json`, `server/app.py`, `server/db.py`, tests in `ai/test_ue_director.py` (`python -m pytest ai`: 90 passed, 4 skipped), DSL and `eternals_game.py` as in the game README "Iteration 4". For PIE tests, run the server on port 8010 with `TEMPO_DB=tempo/server/pie_test.db` (git-ignored) so test rows stay out of the real database.
+
+Open points: the simulator is the only judge until real play exists, and with the new repair the best fixed tier already gets 0.98-0.99 flow for average players and tanks, so the simulator may now be too forgiving. `CHOICE_N` = 100 explores little: if real players differ from the simulator, lower it or refit from `--db` early.

@@ -214,7 +214,7 @@ def test_delete_removes_a_player(client, tmp_path):
     client.post("/api/wave", json=_wave(s["session_id"], 1))
     client.post("/api/survey", json={"session_id": s["session_id"], "wave_no": 1, "answer": "about_right"})
     r = client.delete(f"/api/player/{s['player_id']}").json()
-    assert r["deleted"] == {"waves": 1, "surveys": 1, "ue_samples": 0, "sessions": 1, "players": 1}
+    assert r["deleted"] == {"waves": 1, "surveys": 1, "ue_samples": 0, "ue_answers": 0, "sessions": 1, "players": 1}
     assert client.get(f"/api/player/{s['player_id']}/profile").json()["waves"] == []
     assert client.post("/api/wave", json=_wave(s["session_id"], 2)).status_code == 404
 

@@ -229,14 +229,19 @@
   (bind op (`self.GetPlayer`))
   (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
   (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op true)
-  ; the only healing in the game: +15 HP for clearing a level, carried into the next one
-  (set `/Game/Eternals/Blueprints/BP_EternalsGI.CarryHealth` gi (`KismetMathLibrary.FMin` (+ (`/Game/Eternals/Blueprints/BP_Operative.Health` op) 15.0) (`/Game/Eternals/Blueprints/BP_Operative.MaxHealth` op)))
-  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "+15 HEALTH  -  suit repairs between streets" 5.0)
+  ; the only healing in the game: suit repairs for clearing a level, carried into the next one.
+  ; 15-45 HP, enough to start the next street at 60 or more (same as tempo/ai/ue_director.level_heal).
+  ; A flat +15 let health drift down to the respawn floor, where the flow band can't be hit.
+  (bind repair (`KismetMathLibrary.FClamp` (- 60.0 (`/Game/Eternals/Blueprints/BP_Operative.Health` op)) 15.0 45.0))
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.CarryHealth` gi (`KismetMathLibrary.FMin` (+ (`/Game/Eternals/Blueprints/BP_Operative.Health` op) repair) (`/Game/Eternals/Blueprints/BP_Operative.MaxHealth` op)))
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "+{H} HEALTH  -  suit repairs between streets.   How was that street?  1 too easy   2 about right   3 too hard" :`H` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` repair)))) 6.0)
   ; stage 2-5 of the AI loop: analyse the finished level, update the profile, adapt the next one
   (`/Game/Eternals/Blueprints/BP_EternalsGI.AnalyzePerformance` gi true)
   (set `/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi (+ (`/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi) (`self.LevelTime`)))
   (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_TELEMETRY] " (`/Game/Eternals/Blueprints/BP_EternalsGI.TelemetryJson` gi)) false true)
   (bind L (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.FlowLevel` gi L)
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.bFlowAsk` gi true)
   (`/Game/Eternals/UI/WBP_HUD.ShowTitle` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "LEVEL {L} CLEAR
 profile: {T}   strength: {S}   work on: {W}" :`L` (`KismetTextLibrary.Conv_IntToText` L) :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.ProfileTier` gi)) :`S` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Strength` gi)) :`W` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Weakness` gi)))) 6.0)
   (`/Game/Eternals/UI/WBP_HUD.SetCoach` hud (`/Game/Eternals/Blueprints/BP_EternalsGI.CoachTip` gi) 8.0)
@@ -296,8 +301,9 @@ strength {S}   weakness {W}" :`M` (`KismetTextLibrary.Conv_StringToText` (`/Game
   (if (> (`self.RespawnTimer`) 0.0)
     (set `self.RespawnTimer` (- (`self.RespawnTimer`) DeltaSeconds))
     (if (<= (`self.RespawnTimer`) 0.0)
-      ; no free heal from dying: back to the health this level started with (at least 25)
-      (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.CheckpointPos`) (/ (`KismetMathLibrary.FMax` (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelStartHealth` (`self.GetGI`)) 25.0) 100.0)))
+      ; no free heal from dying: back to the health this level started with, at least 50. At least 25
+      ; caused a death spiral (a player who started low kept coming back low; tempo/ai/ue_sim.py)
+      (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.CheckpointPos`) (/ (`KismetMathLibrary.FMax` (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelStartHealth` (`self.GetGI`)) 50.0) 100.0)))
     (return))
   (if (or (`self.bLevelDone`) (`self.bEnding`)) (return))
   ; level 2: the first meeting with Vesper

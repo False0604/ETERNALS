@@ -48,6 +48,10 @@ INPUTS = {
     "IA_Inspect": ["F"],
     "IA_Quality": ["F2"],
     "IA_Aim": ["RightMouseButton"],
+    # level-clear question for the server model: 1 too easy, 2 about right, 3 too hard
+    "IA_RateEasy": ["One"],
+    "IA_RateRight": ["Two"],
+    "IA_RateHard": ["Three"],
 }
 
 
@@ -117,6 +121,8 @@ SPECS = {
             # server model (tempo/server, /api/ue/*): see SendToModel
             ("ServerUrl", S), ("bModelEnabled", B), ("ModelSession", S), ("bModelWaiting", B), ("ModelWait", F),
             ("PendingScore", F), ("PendingKind", S), ("ModelTier", I), ("ModelStatus", S), ("ModelFails", I),
+            # snap to the model's answer after a death or at level end; the level-clear flow question
+            ("bSnapDifficulty", B), ("bFlowAsk", B), ("FlowLevel", I),
         ],
         "functions": ["ResetLevelMetrics", "RecordShot", "RecordDamage", "RecordKill", "RecordDeath", "RecordDash",
                       "RecordReaction", "RecordDistance", "AnalyzePerformance", "ApplyDifficulty", "BuildCoachTip",

@@ -79,6 +79,26 @@
     (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
     (`/Game/Eternals/Blueprints/BP_EternalsGM.SkipCutscene` gm)))
 
+; level-clear question: keys 1/2/3 answer "how was that street?" (BP_EternalsGI.SendFlowAnswer ignores
+; them outside the level-clear screen). Works while input is locked.
+(event `EnhancedInput|/Game/Eternals/Input/IA_RateEasy`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_RateEasy.IA_RateEasy"))
+  (:`Started`
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.SendFlowAnswer` gi "too_easy")))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_RateRight`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_RateRight.IA_RateRight"))
+  (:`Started`
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.SendFlowAnswer` gi "about_right")))
+
+(event `EnhancedInput|/Game/Eternals/Input/IA_RateHard`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_RateHard.IA_RateHard"))
+  (:`Started`
+    (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.SendFlowAnswer` gi "too_hard")))
+
 (event `self.ReceiveTick`
   (params (DeltaSeconds))
   (set `self.FireCooldown` (- (`self.FireCooldown`) DeltaSeconds))

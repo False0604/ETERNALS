@@ -24,7 +24,7 @@ Everything is built from these scripts inside the open editor (its MCP server on
 
 Controls: LMB fire, R reload, F inspect, C crouch (hold) or slide (press while running), SHIFT dash, F2 graphics preset.
 
-- Healing: health carries between levels and the only repair is +15 HP when a level is cleared (no regeneration, bots drop ammo only). Dying respawns you at the health the level started with, at least 25.
+- Healing: health carries between levels and the only repair is at level clear (no regeneration, bots drop ammo only). Since iteration 4 the repair is 15-45 HP, enough to start the next street at 60 or more (was a flat +15). Dying respawns you at the health the level started with, at least 50 (was 25).
 - Low health: from 40 % a red edge, colour drain and an RGB split start (`M_PP_LowHealth`, driven by `MPC_Eternals`); below 25 % they ramp hard, and the health bar jitters, flickers, shows a ghost bar and corrupts its text.
 - Crouch, slide, cover: sliding gives 0.4 s of immunity and a 1.3 s cooldown. Crouching with something solid between you and the nearest bot puts you in cover (COVER on the HUD, reloads 25 % faster); bots then lose sight and move to flank.
 - Destructible cover (`BP_Cover`): concrete barriers, crate stacks and steel cabinets with four stages each (intact, chipped, cracked, rubble). Player shots, bot bolts (1.5x) and boss area attacks wear them down; rubble stops nothing.
@@ -57,3 +57,16 @@ Needs the engine plugins `HttpBlueprint` and `JsonBlueprintUtilities`, which are
 **Headshots.** A regular bot (`BP_Enemy`) hit in the top half of its capsule takes `HeadshotMul` (2x) damage, with a higher-pitched hit sound. Bosses keep their own weak points and take no headshot bonus.
 
 Tested in PIE (driven from `eternals_test.py`): session start, checks and death samples stored by the server, a level end with four ambush records and the next level starting on the server's tier, headshot 45 to 5 HP and body shot 20, aiming (FOV, walk speed, gun position, screenshots), server off (rules take over), a server that accepts but never answers (1 s watchdog), and the server coming back (model takes over on the next check with the same session). No Blueprint runtime errors from the new code after the fix to `FireShot`.
+
+## Iteration 4 (2026-12-17): accuracy fixes for the server model
+
+Fixes from the review of the difficulty model (`tempo/ai/ue_director.py` and friends). Numbers are from simulated players (`python -m ai.ue_report`), on seeds the fit never saw.
+
+Game side (DSL rebuilt and compiled in the editor, all three Blueprints clean):
+- `BP_EternalsGM`: respawn at the level's start health, at least 50 (was 25: a player who started a level low kept coming back low). Level-clear repair is `clamp(60 - health, 15, 45)` instead of a flat +15: with +15, health drifted down to the respawn floor and the 20-70 % flow band could not be hit. The level-clear notice asks "How was that street? 1 too easy 2 about right 3 too hard".
+- `BP_EternalsGI`: the model's answer to a death or a level end is applied in full (`bSnapDifficulty`), so the game lands on the tier the model chose; mid-level checks still move at most 0.12. New `SendFlowAnswer` posts the 1/2/3 answer to `POST /api/ue/flow_check`, once per level.
+- `BP_Operative`, `eternals_game.py`: input actions `IA_RateEasy/Right/Hard` on keys 1/2/3; GI variables `bSnapDifficulty`, `bFlowAsk`, `FlowLevel`.
+
+Tested in PIE with the server on a scratch database: respawn at 50 HP from a start health of 10; two deaths in a row forced tier 6 to 5 and the game went 1.4 to 1.2 in one reply (a capped step would give 1.28); a flow answer was stored once, and answers outside the level-clear screen or a second one for the same level were ignored; keys 1/2/3 are mapped in `IMC_Default`. Not yet tested: pressing 1/2/3 by hand on a real level-clear screen.
+
+Server side: see `HANDOFF.md`, "Accuracy fixes".

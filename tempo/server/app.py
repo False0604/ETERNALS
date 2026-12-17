@@ -379,6 +379,32 @@ class UESampleIn(BaseModel):
     ambushes: list[UEAmbush] = []                           # ambushes finished since the last sample
 
 
+def _ue_director(player_id: str) -> UEDirector:
+    """The player's model. After a server restart it is rebuilt by replaying their stored samples
+    and level-end answers in order, so a returning player keeps what the model learned about them
+    (players who declined data collection have nothing stored and start fresh)."""
+    director = ue_directors.get(player_id)
+    if director is not None:
+        return director
+    director = UEDirector()
+    con = connect()
+    rows = con.execute("SELECT body, next_tier FROM ue_samples WHERE player_id = ? ORDER BY id",
+                       (player_id,)).fetchall()
+    answers = con.execute("SELECT level, answer FROM ue_answers WHERE player_id = ? ORDER BY id",
+                          (player_id,)).fetchall()
+    for r in rows:
+        try:
+            director.sample(json.loads(r["body"]))
+        except (ValueError, TypeError):
+            continue
+    for a in answers:
+        director.add_answer(a["level"], a["answer"])
+    if rows:
+        director.tier = rows[-1]["next_tier"]   # replayed draws differ; keep the tier the game was given
+    ue_directors[player_id] = director
+    return director
+
+
 def _ue_answer(tier: int, session_id: str) -> dict:
     """compact is "tier;difficulty;session_id": the Blueprint reads it with two string splits
     instead of JSON nodes. Every other setting is a fixed formula of difficulty that the game
@@ -395,7 +421,7 @@ def ue_session(body: SessionIn):
     player_id = s["player_id"]
     if not body.consent:
         ue_anon.add(player_id)
-    director = ue_directors.setdefault(player_id, UEDirector())
+    director = _ue_director(player_id)
     return _ue_answer(director.tier, s["session_id"]) | {"session_id": s["session_id"], "player_id": player_id}
 
 
@@ -404,7 +430,7 @@ def ue_sample(body: UESampleIn):
     if body.hits > body.shots:
         raise HTTPException(422, "hits cannot exceed shots")
     player_id = _player_of(body.session_id)
-    director = ue_directors.setdefault(player_id, UEDirector())
+    director = _ue_director(player_id)
     data = body.model_dump()
     data["ambushes"] = [a.model_dump() for a in body.ambushes]
     ans = director.sample(data)
@@ -413,13 +439,40 @@ def ue_sample(body: UESampleIn):
         con = connect()
         con.execute(
             "INSERT INTO ue_samples (session_id, player_id, kind, level, body, played_tier, direction,"
-            " learned, next_tier, probs, belief, policy) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            " learned, next_tier, probs, belief, policy, features) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (body.session_id, player_id, body.kind, body.level, body.model_dump_json(), ans["played_tier"],
              ans["direction"], int(ans["learned"]), ans["tier"], json.dumps(ans["probs"]),
-             json.dumps(ans["belief"]), director.bandit.describe(False) + " ue_tiers=5"),
+             json.dumps(ans["belief"]), _ue_policy(director), json.dumps(ans["features"])),
         )
         con.commit()
     return ans | {"source": "model"}
+
+
+def _ue_policy(director: UEDirector) -> str:
+    from ai import ue_director as ud
+    return (f"ue policy={director.policy} choice_n={ud.CHOICE_N} tiers={len(TIERS)} "
+            f"weights={'yes' if ud.WEIGHTS else 'no'}")
+
+
+class UEFlowAnswerIn(BaseModel):
+    session_id: str
+    level: int = Field(ge=1, le=20)
+    answer: Literal["too_easy", "about_right", "too_hard"]
+
+
+@app.post("/api/ue/flow_check")
+def ue_flow_check(body: UEFlowAnswerIn):
+    """The player's own verdict on a level they just finished (keys 1/2/3 on the level-clear screen).
+    After enough answers it moves this player's flow band (ai/flow_check.fit_band)."""
+    player_id = _player_of(body.session_id)
+    director = _ue_director(player_id)
+    band = director.add_answer(body.level, body.answer)
+    if player_id not in ue_anon and not player_id.startswith("anon_"):
+        con = connect()
+        con.execute("INSERT INTO ue_answers (session_id, player_id, level, answer) VALUES (?, ?, ?, ?)",
+                    (body.session_id, player_id, body.level, body.answer))
+        con.commit()
+    return {"band": list(band), "answers": len(director.answers)}
 
 
 @app.get("/api/ue/player/{player_id}")
@@ -428,11 +481,16 @@ def ue_player(player_id: str):
     director = ue_directors.get(player_id)
     rows = connect().execute("SELECT kind, level, played_tier, direction, next_tier FROM ue_samples"
                              " WHERE player_id = ? ORDER BY id", (player_id,)).fetchall()
+    if director is None and rows:
+        director = _ue_director(player_id)
     if director is None and not rows:
         raise HTTPException(404, "no Unreal samples for this player")
     return {"player_id": player_id,
             "tier": director.tier if director else (rows[-1]["next_tier"] if rows else START_TIER),
-            "belief": director.bandit.belief() if director else None,
+            "belief": director.flow_belief() if director else None,
+            "bandit_belief": director.bandit.belief() if director else None,
+            "band": list(director.band) if director else None,
+            "policy": director.policy if director else None,
             "level_s": round(director.level_s, 1) if director else None,
             "samples": [dict(r) for r in rows]}
 

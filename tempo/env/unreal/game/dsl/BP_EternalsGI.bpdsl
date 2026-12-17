@@ -151,6 +151,8 @@
 
 ; Stage 4B. Difficulty moves at most 0.12 per read toward a target set by the score. It changes enemy
 ; aggression, fire rate, aim spread, reaction delay and group size; never enemy health.
+; The server model's answer to a death or a level end is applied in full (bSnapDifficulty): the player
+; is respawning or between levels, so no fight jumps, and the game lands on the tier the model asked for.
 (fn `ApplyDifficulty`
   (params (Score :type Float))
   (locals (Target :type Float))
@@ -158,7 +160,11 @@
   (if (`self.bUseExternalModel`)
     (set `local.Target` (`KismetMathLibrary.FClamp` (`self.ExternalDifficulty`) 0.6 1.5)))
   (if (<= (`self.Difficulty`) 0.01) (set `self.Difficulty` 1.0))
-  (set `self.Difficulty` (+ (`self.Difficulty`) (`KismetMathLibrary.FClamp` (- (`local.Target`) (`self.Difficulty`)) -0.12 0.12)))
+  (if (and (`self.bUseExternalModel`) (`self.bSnapDifficulty`))
+    (set `self.Difficulty` (`local.Target`))
+    (else
+      (set `self.Difficulty` (+ (`self.Difficulty`) (`KismetMathLibrary.FClamp` (- (`local.Target`) (`self.Difficulty`)) -0.12 0.12)))))
+  (set `self.bSnapDifficulty` false)
   (set `self.AggressionMul` (`self.Difficulty`))
   (set `self.FireRateMul` (`self.Difficulty`))
   (set `self.AccuracyMul` (/ 1.0 (`self.Difficulty`)))
@@ -316,12 +322,24 @@
     (`self.StartModelSession`)
     (return))
   (set `self.bModelWaiting` (`self.bUseExternalModel`))
+  (set `self.bSnapDifficulty` (or (== Kind "death") (== Kind "level_end")))
   (set `self.ModelWait` 1.0)
   (bind body (`self.SampleJson` Kind :!pure false))
   (set `self.AmbushJson` "")
   (`|HttpRequest` :`Url` (`KismetStringLibrary.Concat_StrStr` (`self.ServerUrl`) "/api/ue/sample") :`Verb` (enumliteral `EHttpVerbs` "Post") :`Header` (`|MakeRequestHeader` :`Preset` (enumliteral `ERequestPresets` "Json")) :`Body` body
     (:`On Success` (`self.ModelReply` _result_body))
     (:`On Error` (`self.ModelFailed` "request failed"))))
+
+; The player's answer to "how was that street?" on the level-clear screen (keys 1/2/3, BP_Operative).
+; One answer per level; the server fits the player's own flow band from them (POST /api/ue/flow_check).
+(event `SendFlowAnswer`
+  (params (Answer :type String))
+  (if (or (not (`self.bFlowAsk`)) (== (`self.ModelSession`) "")) (return))
+  (set `self.bFlowAsk` false)
+  (bind body (`KismetStringLibrary.JoinStringArray` (`|MakeArray` "{\"session_id\":\"" (`self.ModelSession`) "\",\"level\":" (`KismetStringLibrary.Conv_IntToString` (`self.FlowLevel`)) ",\"answer\":\"" Answer "\"}") ""))
+  (`|HttpRequest` :`Url` (`KismetStringLibrary.Concat_StrStr` (`self.ServerUrl`) "/api/ue/flow_check") :`Verb` (enumliteral `EHttpVerbs` "Post") :`Header` (`|MakeRequestHeader` :`Preset` (enumliteral `ERequestPresets` "Json")) :`Body` body
+    (:`On Success` (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_MODEL] flow answer: " _result_body) false true))
+    (:`On Error` (`KismetSystemLibrary.PrintString` "[ETERNALS_MODEL] flow answer not sent" false true))))
 
 ; Reads "compact":"tier;difficulty;session_id" from the server's JSON answer.
 (fn `ModelReply`
