@@ -90,7 +90,7 @@ The weights and the band are our own choices, not values from the literature. Th
   - **Lost:** high idle and yaw sweep, timeouts.
 - **Naming:** clusters are named from their centroids by rule.
 - **Quality check:** report the silhouette score for k = 2 to 5. k is fixed at 3 for interpretability.
-- **Coaching tips:** rules rank the player's weakest features, then only the stats JSON is sent to Claude, asking for 3 tips of at most 20 words each. On any error or a 3 s timeout, template tips are used. The response includes `source: "llm" | "template"`.
+- **Coaching tips:** rules rank the player's weakest features, then only the stats JSON is sent to the Anthropic LLM, asking for 3 tips of at most 20 words each. On any error or a 3 s timeout, template tips are used. The response includes `source: "llm" | "template"`.
 - **NPC dialogue:** `POST /api/npc` receives the player's tier, cluster, time left, and the bearing and distance to the nearest shard. The LLM writes one in-world line of at most 25 words. Its hint strength follows `hint_level`, so NPC help is a second, gentler difficulty lever. On failure, a template line with a compass direction is used.
 
 ## 7. Evaluation (simulated players, never called real users)
@@ -120,5 +120,5 @@ The weights and the band are our own choices, not values from the literature. Th
 1. Engine (`adaptive.py`) and simulation (`sim.py`), with tests showing a novice moves down and an expert moves up within 8 segments.
 2. Contract, mocks and server endpoints.
 3. Synthetic sessions, features and clustering.
-4. Tips and NPC dialogue through Claude, with fallbacks.
+4. Tips and NPC dialogue through the Anthropic LLM, with fallbacks.
 5. Evaluation chart and a hand-off note for the game owner.
