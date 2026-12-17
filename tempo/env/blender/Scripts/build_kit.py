@@ -139,6 +139,21 @@ SHOP = {"window": "SM_Arch_Shopfront_Window", "door": "SM_Arch_Shopfront_Door", 
 BAYS = {"A": "SM_Arch_Bay_WindowA", "B": "SM_Arch_Bay_WindowB", "S": "SM_Arch_Bay_Solid"}
 
 
+def terrace(xf, rz, ys, floors, wall, g, lit_rng, shops):
+    """A row of bays facing along X (rz = +-pi/2), front face on x = xf."""
+    for k, y in enumerate(ys):
+        place(SHOP[shops[k % len(shops)]], (xf, y, 0), rz, group=g, overrides={"Render_Warm": wall})
+        for f in range(floors):
+            z = GROUND + f * FLOOR
+            kind = "ABAS"[(k + f) % 4]
+            ov = {"Render_Warm": wall}
+            if kind in "AB":
+                ov["Interior_Lit"] = "Interior_Lit" if lit_rng.random() < 0.5 else "Interior_Dark"
+            place(BAYS[kind], (xf, y, z), rz, group=g, overrides=ov)
+            place("SM_Arch_FloorBand_3m", (xf, y, z), rz, group=g)
+        place("SM_Arch_Parapet_3m", (xf, y, GROUND + floors * FLOOR), rz, group=g, overrides={"Render_Warm": wall})
+
+
 def bay_x(i):
     return -22.5 + BAY * i
 
@@ -206,21 +221,20 @@ def street():
     # far end of the street: cross road, then a terrace facing back down the street (front toward -X)
     for k in range(7):
         place("SM_Street_Road_8m", (30.0, -24 + 8 * k, 0), math.pi / 2, group="Road")
-    for k in range(16):
-        y = 22.5 - BAY * k
-        g = "Bldg_End"
-        place(SHOP[["door", "window", "shutter", "window"][k % 4]], (39.9, y, 0), -math.pi / 2, group=g,
-              overrides={"Render_Warm": "Render_Grey"})
-        for f in range(6):
-            z = GROUND + f * FLOOR
-            kind = "ABAS"[(k + f) % 4]
-            ov = {"Render_Warm": "Render_Grey"}
-            if kind in "AB":
-                ov["Interior_Lit"] = "Interior_Lit" if lit_rng.random() < 0.5 else "Interior_Dark"
-            place(BAYS[kind], (39.9, y, z), -math.pi / 2, group=g, overrides=ov)
-            place("SM_Arch_FloorBand_3m", (39.9, y, z), -math.pi / 2, group=g)
-        place("SM_Arch_Parapet_3m", (39.9, y, GROUND + 6 * FLOOR), -math.pi / 2, group=g,
-              overrides={"Render_Warm": "Render_Grey"})
+    terrace(39.9, -math.pi / 2, [22.5 - BAY * k for k in range(16)], 6, "Render_Grey", "Bldg_End", lit_rng,
+            ["door", "window", "shutter", "window"])
+    # west end: the street is a dead end against an older, lower terrace facing back up the street (+X)
+    terrace(-24.0, math.pi / 2, [-9.0 + BAY * k for k in range(7)], 4, "Render_Teal", "Bldg_West", lit_rng,
+            ["window", "shutter", "door", "window", "window", "shutter", "door"])
+    # flank walls where the street buildings meet the cross road (front toward +X)
+    for ys, floors in ((1, 4), (-1, 5)):
+        for k in range(3):
+            y = ys * (FACADE_Y + 1.5 + BAY * k)
+            for z in (0.0, GROUND - FLOOR) + tuple(GROUND + f * FLOOR for f in range(floors)):
+                place("SM_Arch_Bay_Solid", (24.0, y, z), math.pi / 2, group="Bldg_Flank",
+                      overrides={"Render_Warm": "Concrete" if ys > 0 else "Render_Warm"})
+            place("SM_Arch_Parapet_3m", (24.0, y, GROUND + floors * FLOOR), math.pi / 2, group="Bldg_Flank",
+                  overrides={"Render_Warm": "Concrete" if ys > 0 else "Render_Warm"})
     for k in range(10):
         place("SM_Street_Pavement_480x360cm", (36.3, -21.6 + 4.8 * k, 0), -math.pi / 2, group="Pavement")
 

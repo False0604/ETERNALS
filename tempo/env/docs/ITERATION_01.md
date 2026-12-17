@@ -46,3 +46,16 @@ Assumed for Unreal, to be measured on the RTX 4050 Laptop (6 GB):
 - Texture memory: 53 textures at 1024 with mips, about 70 MB in BC formats. Comfortable.
 - Lumen in software mode with mesh distance fields. Try hardware ray tracing later only if reflections in the wet road look wrong.
 - Target: 1080p at 60 fps with TSR at 67 % screen percentage.
+
+## In the three.js game
+
+The kit street is level 1 of the game ("Shophouse Lane"); the three older levels follow it. The street now ends in a lower terrace at the west end, and the street buildings have flank walls where they meet the cross road.
+
+Frame rate in the browser pane (about 800 x 800, RTX 4050 laptop): the first version ran at 35 fps against 48 for the old Market Row level. Turning parts off showed the cost was the local lights (18 point lights plus 5 spots), the lit window glass and the window room boxes. Now:
+
+- only the 5 street lights and the 2 lit signs are real lights; shop rooms fake their bounce with a faint emissive
+- glass, room cards, room boxes, LED lenses and sign faces use unlit materials
+- shaders are compiled and textures uploaded before the level starts
+- resolution drops by itself (down to 60 %) when frames stay slow, and climbs back when they are fast
+
+Result: 60 fps standing still at 0.95 resolution with no frame spikes; 49 fps running and turning next to a shutter, with 3 of 300 frames over 34 ms. Not yet checked in a normal Chrome window, where mouse look works (pointer lock is refused inside the app's browser pane).

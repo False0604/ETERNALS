@@ -39,6 +39,14 @@ $B = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 & $B -b --factory-startup -P Scripts/render_before.py
 ```
 
+For the three.js game (`tempo/game3d`, level 1 "Shophouse Lane"):
+
+```powershell
+& $B -b Scenes/ETERNALS_StreetKit.blend -P Scripts/export_web.py
+```
+
+This writes `tempo/game3d/public/kit/`: one GLB per mesh (geometry and slot names only), the maps at 512 px (JPEG, PNG where there is alpha or a normal map, about 7 MB in total) and `kit.json` with materials, 1327 placements, lights and colliders in three.js space (Blender x, y, z becomes x, z, -y). `src/kit.js` rebuilds the materials from the same maps and parameters as Unreal, including the world-space wetness.
+
 The texture step takes about a minute, the kit build about 8 seconds, the three renders about 2 minutes on the RTX 4050, the export and round-trip check about 30 seconds. `build_kit.py -- --no-render` skips the renders; `build_kit.py -- eye_street` renders one camera.
 
 Then in Unreal (5.4 or later, untested so far): open `unreal/ETERNALS/ETERNALS.uproject`, pick the installed engine version when asked, and run in the Output Log (Python):

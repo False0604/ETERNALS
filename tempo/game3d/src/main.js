@@ -8,6 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { LEVELS, BLOCK, ROAD, rng, cityExtent, blockCenters, roadLines, planLots } from './levels.js'
 import { drawMinimap } from './minimap.js'
+import { loadKit, buildKitStatic } from './kit.js'
 
 const $ = id => document.getElementById(id)
 const EYE = 1.7, RADIUS = 0.45, WALK = 5.5, RUN = 10, REACH = 4.5
@@ -61,6 +62,7 @@ async function loadModels() {
       res()
     }, undefined, rej)
   })))
+  await loadKit((k, n) => { $('ovBody').textContent = `Loading street kit ${k} of ${n}` })
 }
 
 function place(name, x, y, z, rotY = 0) {
@@ -134,6 +136,7 @@ function neonEnv() {
 // ---------------------------------------------------------------- level build
 function buildLevel(index) {
   const L = LEVELS[index]
+  if (L.kit) return buildKitLevel(index)
   const rand = rng(1000 + index * 77)
   $('talk').style.display = 'none'
   talkTimer = 0
@@ -336,6 +339,104 @@ function buildLevel(index) {
   updateHud()
 }
 
+// ---------------------------------------------------------------- kit level
+// One street from the Blender kit: 48 m of shophouses, a dead end to the west and a T-junction to the east.
+function buildKitLevel(index) {
+  const L = LEVELS[index]
+  const rand = rng(1000 + index * 77)
+  $('talk').style.display = 'none'
+  talkTimer = 0
+  scene = new THREE.Scene()
+  scene.background = new THREE.Color(0x0b0d14)
+  scene.fog = new THREE.FogExp2(0x0d1018, 0.016)       // rain haze over an overcast night
+  const env = neonEnv()
+  scene.environment = env
+  scene.add(new THREE.HemisphereLight(0x5a6890, 0x14141a, 0.55))
+  const moon = new THREE.DirectionalLight(0xaab8ff, 0.25)
+  moon.position.set(-60, 120, 40)
+  scene.add(moon)
+
+  Object.assign(state, {
+    level: index, collected: 0, total: L.shards, time: 0, done: false, gateOpen: false,
+    colliders: [], shards: [], people: [], cars: [], flyers: [], interact: [], ext: 80, train: null,
+  })
+  const built = buildKitStatic(scene, env)
+  state.colliders.push(...built.colliders)
+  state.lots = built.colliders.map(c => ({ x: c.x, z: c.z, ex: c.hx * 2, ez: c.hz * 2 }))
+  // keep the player in the street and the junction mouth
+  for (const [x, z, hx, hz] of [[8, -10.4, 34, 0.5], [8, 10.4, 34, 0.5], [-24.6, 0, 0.5, 11], [37, 0, 0.5, 11]])
+    state.colliders.push({ x, z, hx, hz })
+
+  // distant towers past the rooftops, lost in the haze
+  const far = ['megablock', 'arcology', 'glass_tower', 'corp_hq', 'twin_towers'].filter(n => models[n])
+  for (let k = 0; k < 18; k++) {
+    const a = (k / 18) * Math.PI * 2 + rand() * 0.15
+    const r = 110 + rand() * 80
+    stat(far[k % far.length], 8 + Math.cos(a) * r, 0, Math.sin(a) * r, rand() * 6, 1.4 + rand())
+  }
+
+  // shards on the pavements and in the junction
+  const spots = [[-17, -7.6], [-3, 8.2], [9, -8.4], [21, 7.6], [30, -6], [-12, 7.8], [4, -7.4]]
+  for (let i = 0; i < L.shards; i++) {
+    const [x, z] = spots.splice(Math.floor(rand() * spots.length), 1)[0]
+    const sh = place('shard', x, 1.3, z)
+    sh.userData = { type: 'shard', baseY: 1.3, phase: rand() * 6 }
+    state.shards.push(sh)
+    state.interact.push(sh)
+  }
+  // exit gate in the junction, in front of the end terrace, facing back down the street
+  state.gate = place('exit_gate', 33, 0, 0, -Math.PI / 2)
+  state.gate.userData = { type: 'gate' }
+  state.interact.push(state.gate)
+  setGateLit(false)
+
+  // people on both pavements
+  const looks = ['person_a', 'person_b', 'person_c', 'person_d']
+  for (let i = 0; i < L.people; i++) {
+    const z = (i % 2 ? 1 : -1) * (7.2 + rand() * 1.6)
+    const p = place(looks[i % looks.length], 0, 0.15, 0)
+    p.userData = { type: 'person', kit: true, z, xmin: -22, xmax: 22, t: -20 + rand() * 40, dir: rand() < 0.5 ? 1 : -1,
+                   speed: 0.9 + rand() * 0.7, phase: rand() * 6, line: LINES[i % LINES.length] }
+    state.people.push(p)
+    state.interact.push(p)
+  }
+  for (let i = 0; i < L.flyers; i++) {
+    const f = place('flying_car', 0, 0, 0)
+    f.userData = { alongX: rand() < 0.6, line: (rand() - 0.5) * 60, dir: rand() < 0.5 ? 1 : -1,
+                   speed: 14 + rand() * 12, t: (rand() - 0.5) * 80, y: 34 + rand() * 30, phase: rand() * 6 }
+    state.flyers.push(f)
+  }
+
+  const n = L.rain
+  const pos = new Float32Array(n * 6)
+  for (let i = 0; i < n; i++) {
+    const x = (Math.random() - 0.5) * 120, y = Math.random() * 60, z = (Math.random() - 0.5) * 120
+    pos.set([x, y, z, x + 0.05, y - 0.9, z], i * 6)
+  }
+  const rg = new THREE.BufferGeometry()
+  rg.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+  state.rain = new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: 0x5a6680, transparent: true, opacity: 0.3 }))
+  scene.add(state.rain)
+  flushStatic()
+
+  // start where the Blender comparison camera stands, looking down the street
+  const cam = built.cameras.CAM_eye_street
+  camera.position.set(cam.p[0], EYE, cam.p[2])
+  camera.lookAt(cam.p[0] + cam.d[0], EYE, cam.p[2] + cam.d[2])
+
+  composer = new EffectComposer(renderer)
+  composer.addPass(new RenderPass(scene, camera))
+  bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.5, 0.9)
+  composer.addPass(bloom)
+  composer.addPass(new OutputPass())
+  // compile every shader and upload every texture now, not the first time each comes into view
+  renderer.compile(scene, camera)
+  scene.traverse(o => { if (o.material) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap', 'aoMap'])
+    if (o.material[k]) renderer.initTexture(o.material[k]) })
+  $('lvl').textContent = `${index + 1} ${L.name}`
+  updateHud()
+}
+
 const LINES = [
   'Rain again. The drains on this street have been blocked since spring.',
   'If you are after shards, try the alleys by the market. People drop them there.',
@@ -466,8 +567,25 @@ function updateHud() {
 
 // ---------------------------------------------------------------- update loop
 const clock = new THREE.Clock()
+// Adaptive resolution: if frames stay slow for 2 s, render fewer pixels (down to 60 %); recover when fast.
+let pixelRatio = Math.min(devicePixelRatio, 1.25), slowFor = 0, fastFor = 0
+function adaptResolution(dt) {
+  if (!state.running) return
+  if (dt > 1 / 45) { slowFor += dt; fastFor = 0 } else if (dt < 1 / 70) { fastFor += dt; slowFor = 0 }
+  let next = pixelRatio
+  if (slowFor > 2 && pixelRatio > 0.6) next = Math.max(0.6, pixelRatio - 0.15)
+  if (fastFor > 4 && pixelRatio < Math.min(devicePixelRatio, 1.25)) next = Math.min(Math.min(devicePixelRatio, 1.25), pixelRatio + 0.15)
+  if (next !== pixelRatio) {
+    pixelRatio = next
+    slowFor = fastFor = 0
+    renderer.setPixelRatio(pixelRatio)
+    composer?.setPixelRatio?.(pixelRatio)
+    composer?.setSize(innerWidth, innerHeight)
+  }
+}
 function tick() {
   const dt = Math.min(clock.getDelta(), 0.05)
+  adaptResolution(clock.elapsedTime > 1 ? dt : 0)
   const now = clock.elapsedTime
   if (state.running) {
     state.time += dt
@@ -495,6 +613,12 @@ function tick() {
   for (const p of state.people) {
     const u = p.userData
     u.t += u.dir * u.speed * dt
+    if (u.kit) {
+      if (u.t > u.xmax || u.t < u.xmin) { u.dir *= -1; u.t = Math.max(u.xmin, Math.min(u.xmax, u.t)) }
+      p.position.set(u.t, 0.15 + Math.abs(Math.sin(now * 6 + u.phase)) * 0.04, u.z)
+      p.rotation.y = u.dir > 0 ? Math.PI : 0
+      continue
+    }
     const lim = BLOCK / 2 - 3
     if (Math.abs(u.t) > lim) { u.dir *= -1; u.t = Math.sign(u.t) * lim }
     // models face -X in Blender, which stays -X in three.js
@@ -532,7 +656,7 @@ function tick() {
 // ---------------------------------------------------------------- debug
 // Open with ?debug to play without mouse lock (for automated tests and for touch screens).
 if (new URLSearchParams(location.search).has('debug')) {
-  window.game = { state, keys, camera, interact, lookTarget, buildLevel, finishLevel,
+  window.game = { state, keys, camera, renderer, get scene() { return scene }, interact, lookTarget, buildLevel, finishLevel,
                   run() { $('overlay').style.display = 'none'; state.running = true } }
 }
 

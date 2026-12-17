@@ -2,6 +2,8 @@
 // (the bandit can pick these numbers instead of the fixed table).
 
 export const LEVELS = [
+  // built from the Blender street kit (public/kit, made by tempo/env/blender/Scripts/export_web.py)
+  { name: 'Shophouse Lane', kit: true, shards: 4, cars: 0, flyers: 6, people: 10, rain: 1500 },
   { name: 'Market Row',     blocks: 3, shards: 4, cars: 10, flyers: 10, people: 28, rain: 1200 },
   { name: 'Hotel Strip',    blocks: 4, shards: 6, cars: 18, flyers: 18, people: 44, rain: 1800 },
   { name: 'Tower District', blocks: 5, shards: 8, cars: 26, flyers: 28, people: 60, rain: 2400 },
