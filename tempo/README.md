@@ -73,3 +73,7 @@ py -3.12 -m venv .venv
 ```
 
 All numbers come from simulated players. Real players will differ, so collect real waves before trusting it in production.
+
+## Unreal Engine 5 shooter
+
+`unreal/TempoAdaptive/` is a drop-in UE5 C++ plugin: it records wave telemetry, posts it, and applies the difficulty the server picks (enemy speed, aim, damage, count, flanking, elites, challenge). See `unreal/README.md`. Evaluation charts for the slides, all on simulated players, are in `docs/eval/`.

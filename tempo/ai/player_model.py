@@ -65,9 +65,12 @@ def _windows(padded: torch.Tensor, player: torch.Tensor, t: torch.Tensor) -> tor
     return padded[player[:, None], idx]
 
 
-def make_dataset(n_players: int, seed: int, device) -> dict[str, torch.Tensor]:
+TRAIN_WIDEN = 0.1   # train on trait ranges 10% wider than the nominal ones
+
+
+def make_dataset(n_players: int, seed: int, device, widen: float = TRAIN_WIDEN) -> dict[str, torch.Tensor]:
     gen = torch.Generator(device=device).manual_seed(seed)
-    traits = sample_traits(n_players, gen, device)
+    traits = sample_traits(n_players, gen, device, widen=widen)
     r = rollout(traits, WAVES_PER_PLAYER, gen)
     pad = torch.zeros(n_players, HISTORY, FEATURES_PER_WAVE, device=device)
     return {"padded": torch.cat([pad, r["waves"]], 1), "levels": r["levels"],
@@ -75,7 +78,7 @@ def make_dataset(n_players: int, seed: int, device) -> dict[str, torch.Tensor]:
 
 
 @torch.no_grad()
-def evaluate(model: nn.Module, data: dict, batch: int = 65536) -> dict[str, float]:
+def evaluate(model: nn.Module, data: dict, batch: int = 32768) -> dict[str, float]:
     model.eval()
     n, w = data["levels"].shape
     player = torch.arange(n, device=data["levels"].device).repeat_interleave(w)
@@ -101,13 +104,14 @@ def evaluate(model: nn.Module, data: dict, batch: int = 65536) -> dict[str, floa
             "bce_played_level": bce / total}
 
 
-def train(n_players: int = 400_000, steps: int = 6000, batch: int = 8192, seed: int = 0,
+def train(n_players: int = 600_000, steps: int = 9000, batch: int = 8192, seed: int = 0,
           log_every: int = 500) -> dict:
     device = pick_device()
     torch.manual_seed(seed)
     t0 = time.time()
     train_data = make_dataset(n_players, seed, device)
     val_data = make_dataset(20_000, seed + 1, device)   # unseen playstyles
+    ood_data = make_dataset(20_000, seed + 3, device, widen=0.35)   # traits well outside training
     gen_s = time.time() - t0
 
     model = PlayerGRU().to(device)
@@ -137,6 +141,7 @@ def train(n_players: int = 400_000, steps: int = 6000, batch: int = 8192, seed: 
     train_s = time.time() - t1
 
     final = evaluate(model, val_data)
+    ood = evaluate(model, ood_data)
     MODEL_DIR.mkdir(exist_ok=True)
     torch.save({"state_dict": {k: v.cpu() for k, v in model.state_dict().items()},
                 "history": HISTORY, "features": FEATURES_PER_WAVE}, WEIGHTS)
@@ -148,7 +153,10 @@ def train(n_players: int = 400_000, steps: int = 6000, batch: int = 8192, seed: 
         "params": sum(p.numel() for p in model.parameters()),
         "data_gen_seconds": round(gen_s, 1), "train_seconds": round(train_s, 1),
         "peak_gpu_mem_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2) if device.type == "cuda" else None,
+        "telemetry": "per-player random scaling, each stat missing for 20% of players",
+        "train_trait_widen": TRAIN_WIDEN,
         **{k: round(v, 4) for k, v in final.items()},
+        "ood_widen_0.35": {k: round(v, 4) for k, v in ood.items()},
     }
     METRICS.write_text(json.dumps(info, indent=2) + "\n")
     return info
@@ -186,3 +194,9 @@ def predict(encoded_waves: list[list[float]]) -> list[float]:
 
 if __name__ == "__main__":
     print(json.dumps(train(), indent=2))
+
+
+def reload() -> None:
+    """Drop the cached model so the next predict() reads the weights file again."""
+    global _loaded
+    _loaded = None

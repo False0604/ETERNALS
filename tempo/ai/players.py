@@ -32,7 +32,11 @@ import torch
 
 N_LEVELS = 5
 FLOW_LOW, FLOW_HIGH = 0.2, 0.7
-FEATURES_PER_WAVE = 13   # level one-hot (5), survived, damage, accuracy, reaction, speed, wall, in_flow, valid
+# level one-hot (5), survived, damage, accuracy, reaction, speed, wall, in_flow, valid,
+# then 4 flags saying whether accuracy / reaction / speed / wall were reported
+FEATURES_PER_WAVE = 17
+TELEMETRY = ("accuracy", "reaction_ms", "speed", "wall")
+TELEMETRY_SCALE = {"accuracy": 1.0, "reaction_ms": 1000.0, "speed": 300.0, "wall": 1.0}
 
 TRAIT_RANGES = {
     "skill": (1.0, 5.0), "learn": (0.0, 0.06), "aggression": (0.0, 1.0), "caution": (0.0, 1.0),
@@ -41,9 +45,39 @@ TRAIT_RANGES = {
 PLAN_PLAYERS = {"novice": 1.5, "average": 3.0, "expert": 4.5}
 
 
-def sample_traits(n: int, gen: torch.Generator, device="cpu") -> dict[str, torch.Tensor]:
-    return {k: lo + (hi - lo) * torch.rand(n, generator=gen, device=device)
-            for k, (lo, hi) in TRAIT_RANGES.items()}
+def sample_traits(n: int, gen: torch.Generator, device="cpu", widen: float = 0.0) -> dict[str, torch.Tensor]:
+    """widen > 0 stretches every range by that fraction on both sides, to test
+    players outside what the model was trained on (out of distribution)."""
+    out = {}
+    for k, (lo, hi) in TRAIT_RANGES.items():
+        pad = (hi - lo) * widen
+        lo2, hi2 = lo - pad, hi + pad
+        if k != "skill":
+            lo2 = max(lo2, 0.0)
+        if k in ("aggression", "caution"):
+            hi2 = min(hi2, 1.0)
+        out[k] = lo2 + (hi2 - lo2) * torch.rand(n, generator=gen, device=device)
+    return out
+
+
+def sample_distortion(n: int, gen: torch.Generator, device="cpu", p_present: float = 0.8) -> dict[str, torch.Tensor]:
+    """Per-player telemetry distortion, so the model cannot rely on exact units:
+    each channel is scaled by its own random factor, and each channel is
+    reported for this player with probability p_present (a game either sends a
+    stat or it does not)."""
+    r = lambda lo, hi: lo + (hi - lo) * torch.rand(n, generator=gen, device=device)
+    return {
+        "scale": torch.stack([r(0.7, 1.4), torch.exp(r(-0.5, 0.5)), torch.exp(r(-0.5, 0.5)), r(0.5, 2.0)], 1),
+        "present": torch.rand(n, len(TELEMETRY), generator=gen, device=device) < p_present,
+    }
+
+
+def distort(out: dict, d: dict) -> dict:
+    out = dict(out)
+    for i, k in enumerate(TELEMETRY):
+        v = out[k] * d["scale"][:, i]
+        out[k] = v.clamp(0, 0.98) if k in ("accuracy", "wall") else v
+    return out
 
 
 def plan_traits(skill: float, n: int, device="cpu") -> dict[str, torch.Tensor]:
@@ -98,31 +132,41 @@ def play_wave(t: dict, e: torch.Tensor, level: torch.Tensor, gen: torch.Generato
             "speed": speed, "wall": wall, "in_flow": flow}
 
 
-def encode_wave(level: torch.Tensor, out: dict) -> torch.Tensor:
-    """Turn one wave into the 13 numbers the neural model reads."""
+def encode_wave(level: torch.Tensor, out: dict, present: torch.Tensor | None = None) -> torch.Tensor:
+    """Turn one wave into the 17 numbers the neural model reads.
+    present: optional (n, 4) bool, which telemetry channels were reported."""
+    n = level.shape[0]
+    if present is None:
+        present = torch.ones(n, len(TELEMETRY), dtype=torch.bool, device=level.device)
     onehot = torch.nn.functional.one_hot(level.long() - 1, N_LEVELS).float()
-    rest = torch.stack([out["survived"].float(), out["damage"].float(), out["accuracy"].float(),
-                        out["reaction_ms"].float() / 1000, out["speed"].float() / 300,
-                        out["wall"].float(), out["in_flow"].float(),
-                        torch.ones_like(out["damage"], dtype=torch.float)], dim=1)
-    return torch.cat([onehot, rest], dim=1)
+    tel = torch.stack([out[k].float() / TELEMETRY_SCALE[k] for k in TELEMETRY], 1) * present.float()
+    rest = torch.stack([out["survived"].float(), out["damage"].float()], 1)
+    tail = torch.stack([out["in_flow"].float(), torch.ones(n, device=level.device)], 1)
+    return torch.cat([onehot, rest, tel, tail, present.float()], dim=1)
 
 
 def encode_wave_dict(w: dict) -> list[float]:
-    """Same encoding for one wave from the server (POST /api/wave body)."""
+    """Same encoding for one wave from the server (POST /api/wave body).
+    Telemetry fields the game did not send are marked as missing."""
     level = int(w["level"])
-    shots = max(int(w.get("shots", 0)), 1)
-    secs = max(float(w.get("duration_s", 30)), 1.0)
+    secs = max(float(w.get("duration_s") or 30), 1.0)
     onehot = [1.0 if i == level - 1 else 0.0 for i in range(N_LEVELS)]
     dmg = float(w.get("damage_taken_ratio", 0.0))
     survived = bool(w.get("survived", True))
     flow = survived and FLOW_LOW <= dmg <= FLOW_HIGH
-    return onehot + [float(survived), dmg, int(w.get("hits", 0)) / shots,
-                     float(w.get("avg_reaction_ms", 0)) / 1000, float(w.get("distance_px", 0)) / secs / 300,
-                     float(w.get("wall_time_ratio", 0.0)), float(flow), 1.0]
+    shots = w.get("shots")
+    vals = {
+        "accuracy": (int(w.get("hits", 0)) / shots) if shots else None,
+        "reaction_ms": w.get("avg_reaction_ms") or None,
+        "speed": (float(w["distance_px"]) / secs) if w.get("distance_px") is not None else None,
+        "wall": w.get("wall_time_ratio"),
+    }
+    tel = [0.0 if vals[k] is None else float(vals[k]) / TELEMETRY_SCALE[k] for k in TELEMETRY]
+    flags = [0.0 if vals[k] is None else 1.0 for k in TELEMETRY]
+    return onehot + [float(survived), dmg] + tel + [float(flow), 1.0] + flags
 
 
-def rollout(t: dict, waves: int, gen: torch.Generator, policy="explore") -> dict[str, torch.Tensor]:
+def rollout(t: dict, waves: int, gen: torch.Generator, policy="explore", robust: bool = True) -> dict[str, torch.Tensor]:
     """Play `waves` waves for every player with a data-collection policy.
 
     explore: start at a random level, then move -1/0/+1 at random, with a 15%
@@ -133,12 +177,13 @@ def rollout(t: dict, waves: int, gen: torch.Generator, policy="explore") -> dict
     n, dev = t["skill"].shape[0], t["skill"].device
     level = torch.randint(1, N_LEVELS + 1, (n,), generator=gen, device=dev)
     died_last = torch.zeros(n, dtype=torch.bool, device=dev)
+    dist = sample_distortion(n, gen, dev) if robust else None
     enc, levels, truth = [], [], []
     for w in range(waves):
         e = effective_skill(t, w, died_last)
         truth.append(true_flow_prob(t, e))
         out = play_wave(t, e, level, gen)
-        enc.append(encode_wave(level, out))
+        enc.append(encode_wave(level, distort(out, dist), dist["present"]) if robust else encode_wave(level, out))
         levels.append(level.clone())
         died_last = ~out["survived"]
         step = torch.randint(-1, 2, (n,), generator=gen, device=dev)

@@ -1,16 +1,23 @@
 {
   "note": "trained and validated on simulated players",
   "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
-  "train_players": 400000,
-  "train_waves": 12000000,
+  "train_players": 600000,
+  "train_waves": 18000000,
   "val_players_unseen": 20000,
-  "steps": 6000,
+  "steps": 9000,
   "batch": 8192,
-  "params": 217349,
-  "data_gen_seconds": 18.3,
-  "train_seconds": 115.2,
-  "peak_gpu_mem_gb": 4.98,
-  "mae_vs_true_prob": 0.0535,
-  "mae_population_baseline": 0.2242,
-  "bce_played_level": 0.3581
+  "params": 217861,
+  "data_gen_seconds": 3.1,
+  "train_seconds": 151.6,
+  "peak_gpu_mem_gb": 5.1,
+  "telemetry": "per-player random scaling, each stat missing for 20% of players",
+  "train_trait_widen": 0.1,
+  "mae_vs_true_prob": 0.0706,
+  "mae_population_baseline": 0.229,
+  "bce_played_level": 0.3464,
+  "ood_widen_0.35": {
+    "mae_vs_true_prob": 0.0778,
+    "mae_population_baseline": 0.2131,
+    "bce_played_level": 0.3054
+  }
 }

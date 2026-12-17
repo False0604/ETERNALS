@@ -25,8 +25,8 @@ import torch
 
 from ai.adaptive import DEATHS_TO_FORCE_DOWN, DISCOUNT, FLOW_LOW, PRIOR_STRENGTH, SHARE
 from ai.player_model import HISTORY, load, pick_device, predict_batch
-from ai.players import (FEATURES_PER_WAVE, N_LEVELS, PLAN_PLAYERS, effective_skill, encode_wave,
-                        plan_traits, play_wave, sample_traits, true_flow_prob)
+from ai.players import (FEATURES_PER_WAVE, N_LEVELS, PLAN_PLAYERS, distort, effective_skill, encode_wave,
+                        plan_traits, play_wave, sample_distortion, sample_traits, true_flow_prob)
 
 WAVES = 30
 START = 3
@@ -36,7 +36,10 @@ RESULTS = Path(__file__).resolve().parent / "models" / "eval_neural.json"
 
 
 @torch.no_grad()
-def run_policy(traits: dict, policy: str, seed: int, model=None, strength: float = PRIOR_STRENGTH) -> dict:
+def run_policy(traits: dict, policy: str, seed: int, model=None, strength: float = PRIOR_STRENGTH,
+               realistic: bool = True) -> dict:
+    """realistic: telemetry is scaled per player and some stats are missing,
+    as it will be from a real game (outcomes are unaffected)."""
     dev = traits["skill"].device
     n = traits["skill"].shape[0]
     gen = torch.Generator(device=dev).manual_seed(seed)
@@ -49,6 +52,7 @@ def run_policy(traits: dict, policy: str, seed: int, model=None, strength: float
     died_last = torch.zeros(n, dtype=torch.bool, device=dev)
     streak = torch.zeros(n, dtype=torch.long, device=dev)
     flows, levels = [], []
+    dist = sample_distortion(n, torch.Generator(device=dev).manual_seed(seed + 5), dev) if realistic else None
     share, disc = (0.0, 1.0) if policy == "plain" else (SHARE, DISCOUNT)
 
     for w in range(WAVES):
@@ -57,7 +61,8 @@ def run_policy(traits: dict, policy: str, seed: int, model=None, strength: float
         flow = out["in_flow"]
         flows.append(flow.float())
         levels.append(level.float())
-        hist = torch.cat([hist[:, 1:], encode_wave(level, out)[:, None]], 1)
+        enc = encode_wave(level, distort(out, dist), dist["present"]) if realistic else encode_wave(level, out)
+        hist = torch.cat([hist[:, 1:], enc[:, None]], 1)
         died_last = ~out["survived"]
         streak = torch.where(out["survived"], 0, streak + 1)
 
@@ -99,9 +104,12 @@ def evaluate_all(device=None, n_plan: int = 2000, n_unseen: int = 20000, seed: i
     device = device or pick_device()
     model = load(device)
     out = {"note": "simulated players", "waves": WAVES, "device": str(device), "plan_players": {}, "unseen": {}}
+    out["plan_levels"] = {}
     for name, skill in PLAN_PLAYERS.items():
         tr = plan_traits(skill, n_plan, device)
-        out["plan_players"][name] = {p: round(run_policy(tr, p, seed, model)["flow_rate"], 3) for p in POLICIES}
+        runs = {p: run_policy(tr, p, seed, model) for p in POLICIES}
+        out["plan_players"][name] = {p: round(r["flow_rate"], 3) for p, r in runs.items()}
+        out["plan_levels"][name] = {p: [round(v, 3) for v in runs[p]["mean_level"]] for p in ("fixed", "neural")}
     gen = torch.Generator(device=device).manual_seed(seed + 99)   # training used seeds 0 and 1
     tr = sample_traits(n_unseen, gen, device)
     res = {p: run_policy(tr, p, seed, model) for p in POLICIES}
@@ -113,6 +121,10 @@ def evaluate_all(device=None, n_plan: int = 2000, n_unseen: int = 20000, seed: i
         for b, (lo, hi) in bands.items()}
     out["neural_beats_tuned_share_of_unseen_players"] = round(
         (res["neural"]["per_player"] > res["tuned"]["per_player"]).float().mean().item(), 3)
+    # out of distribution: every trait range stretched 35% beyond the nominal one
+    gen = torch.Generator(device=device).manual_seed(seed + 199)
+    tr = sample_traits(n_unseen, gen, device, widen=0.35)
+    out["out_of_range"] = {p: round(run_policy(tr, p, seed, model)["flow_rate"], 3) for p in POLICIES}
     return out
 
 
@@ -121,9 +133,12 @@ def tune_strength(device=None, n: int = 20000, seed: int = 7) -> dict[float, flo
     device = device or pick_device()
     model = load(device)
     gen = torch.Generator(device=device).manual_seed(seed)
-    tr = sample_traits(n, gen, device)
-    return {m: round(run_policy(tr, "neural", seed, model, strength=m)["flow_rate"], 4)
-            for m in (4.0, 16.0, 32.0, 128.0, 10000.0)}
+    out = {}
+    for name, widen in (("in_range", 0.0), ("out_of_range", 0.35)):
+        tr = sample_traits(n, gen, device, widen=widen)
+        out[name] = {m: round(run_policy(tr, "neural", seed, model, strength=m)["flow_rate"], 4)
+                     for m in (4.0, 16.0, 32.0, 64.0, 128.0, 10000.0)}
+    return out
 
 
 def save_chart(r: dict, path: Path = TEMPO / "eval_neural.png") -> Path:
@@ -168,3 +183,4 @@ if __name__ == "__main__":
     RESULTS.write_text(json.dumps(r, indent=2) + "\n")
     print(json.dumps(r, indent=2))
     print("saved", save_chart(r))
+

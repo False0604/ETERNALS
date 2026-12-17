@@ -8,7 +8,7 @@ import uuid
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ai.adaptive import FlowBandit, is_in_flow
 from ai.analytics import predict_cluster, session_features
@@ -45,16 +45,16 @@ class Death(BaseModel):
 
 class WaveIn(BaseModel):
     session_id: str
-    wave_no: int
-    level: int
+    wave_no: int = Field(ge=1)
+    level: int = Field(ge=1, le=len(LEVELS))
     survived: bool
-    damage_taken_ratio: float
-    shots: int
-    hits: int
-    avg_reaction_ms: float
-    distance_px: float
-    wall_time_ratio: float
-    duration_s: float
+    damage_taken_ratio: float = Field(ge=0, le=1)
+    shots: int = Field(ge=0)
+    hits: int = Field(ge=0)
+    avg_reaction_ms: float = Field(ge=0)   # 0 = no enemy engaged this wave (treated as not reported)
+    distance_px: float = Field(ge=0)
+    wall_time_ratio: float = Field(ge=0, le=1)
+    duration_s: float = Field(gt=0)
     deaths: list[Death] = []
 
 
@@ -76,9 +76,14 @@ def new_session(body: SessionIn):
 @app.post("/api/wave")
 def post_wave(w: WaveIn):
     player_id = session_player.get(w.session_id)
-    if player_id is None:
-        raise HTTPException(404, "unknown session_id")
-    bandit = bandits[player_id]
+    if player_id is None:   # server restarted mid-game: recover the session from SQLite
+        row = connect().execute("SELECT player_id FROM sessions WHERE session_id = ?", (w.session_id,)).fetchone()
+        if row is None:
+            raise HTTPException(404, "unknown session_id")
+        player_id = session_player[w.session_id] = row["player_id"]
+    bandit = bandits.setdefault(player_id, FlowBandit(n_levels=len(LEVELS), start=START_LEVEL))
+    if w.hits > w.shots:
+        raise HTTPException(422, "hits cannot exceed shots")
     flow = is_in_flow(w.survived, w.damage_taken_ratio)
     bandit.update(w.level, flow, w.survived, w.damage_taken_ratio)
     death_streak[player_id] = 0 if w.survived else death_streak.get(player_id, 0) + 1
@@ -130,6 +135,16 @@ def profile(player_id: str):
 def player_tips(player_id: str):
     p = profile(player_id)
     return make_tips(p["features"], p["cluster"], p["deaths"])
+
+
+@app.post("/api/admin/reload_model")
+def reload_model():
+    """Load new weights after  python -m ai.finetune  without restarting the server."""
+    if not NEURAL:
+        return {"reloaded": False, "reason": "neural model not available"}
+    from ai.player_model import reload
+    reload()
+    return {"reloaded": True}
 
 
 @app.get("/api/eval")

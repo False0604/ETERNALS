@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Tempo Adaptive Difficulty",
+  "Description": "Sends wave telemetry to the Tempo server and applies the difficulty it chooses (Thompson sampling guided by a neural player model).",
+  "Category": "Gameplay",
+  "CanContainContent": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "TempoAdaptive",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
