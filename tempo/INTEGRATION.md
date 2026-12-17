@@ -57,6 +57,8 @@ Field definitions are in `HANDOFF.md` (API contract), with example responses in 
 
 To keep test data out of the real database, start the server with `$env:TEMPO_DB = "test.db"`.
 
+To watch a session live, run the dashboard: `cd dashboard`, `npm ci`, then `npm run dev`, and open http://localhost:5174. Set `$env:VITE_TEMPO_API` if the server isn't on localhost:8000.
+
 ## 5. After playtests
 
 ```powershell

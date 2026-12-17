@@ -183,6 +183,16 @@ def test_tips_compare_sessions(client):
     assert "accuracy_trend" in {e["id"] for e in out["evidence"]}
 
 
+def test_profile_reports_the_engines_latest_belief(client):
+    s = client.post("/api/session", json={"player_name": "belief"}).json()
+    assert client.get(f"/api/player/{s['player_id']}/profile").json()["belief"] is None
+    r = client.post("/api/wave", json=_wave(s["session_id"], 1)).json()
+    assert client.get(f"/api/player/{s['player_id']}/profile").json()["belief"] == r["belief"]
+    a = client.post("/api/session", json={"player_name": "anon", "consent": False}).json()
+    client.post("/api/wave", json=_wave(a["session_id"], 1))
+    assert len(client.get(f"/api/player/{a['player_id']}/profile").json()["belief"]) == 5
+
+
 # ---- gap 12: privacy -----------------------------------------------------------------------
 def test_no_consent_means_nothing_on_disk(client, tmp_path):
     s = client.post("/api/session", json={"player_name": "private", "consent": False}).json()

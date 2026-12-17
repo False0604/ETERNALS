@@ -245,7 +245,18 @@ def profile(player_id: str):
         "trend": prof["trend"],
         "signals": extra_signals(waves),
         "flow_band": list(_band(player_id)) if waves else [FLOW_LOW, FLOW_HIGH],
+        "belief": _latest_belief(player_id),
     }
+
+
+def _latest_belief(player_id: str) -> list[float] | None:
+    """The engine's chance of flow at levels 1..5 after the player's latest wave
+    (as logged with the decision, so it includes the player model's prior)."""
+    if player_id in anon_waves:   # not on disk: the in-memory bandit, without the prior
+        return bandits[player_id].belief() if anon_waves[player_id] and player_id in bandits else None
+    row = connect().execute("SELECT belief FROM waves WHERE player_id = ? AND belief IS NOT NULL"
+                            " ORDER BY id DESC LIMIT 1", (player_id,)).fetchone()
+    return json.loads(row["belief"]) if row else None
 
 
 @app.get("/api/player/{player_id}/tips")

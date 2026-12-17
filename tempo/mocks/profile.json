@@ -28,9 +28,9 @@
   },
   {
    "wave_no": 5,
-   "level": 2,
+   "level": 1,
    "in_flow": true,
-   "damage_taken_ratio": 0.5618853077372387
+   "damage_taken_ratio": 0.2604586104793006
   },
   {
    "wave_no": 6,
@@ -40,9 +40,9 @@
   }
  ],
  "features": {
-  "accuracy": 0.145,
+  "accuracy": 0.1467,
   "avg_reaction_ms": 532.9,
-  "dmg_per_min": 0.9876,
+  "dmg_per_min": 0.8871,
   "wall_time_ratio": 0.1431,
   "speed_px_s": 160.6
  },
@@ -59,11 +59,11 @@
    "enemy_type": "elite"
   }
  ],
- "cluster_confidence": 0.6082,
+ "cluster_confidence": 0.5628,
  "cluster_probabilities": {
-  "Struggling": 0.6082,
-  "Cautious": 0.157,
-  "Aggressive": 0.2348
+  "Struggling": 0.5628,
+  "Cautious": 0.1813,
+  "Aggressive": 0.2559
  },
  "skill_level": "Intermediate",
  "strengths": [
@@ -122,5 +122,12 @@
  "flow_band": [
   0.2,
   0.7
+ ],
+ "belief": [
+  0.482,
+  0.514,
+  0.112,
+  0.031,
+  0.028
  ]
 }

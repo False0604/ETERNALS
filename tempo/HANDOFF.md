@@ -156,6 +156,16 @@ Server keeps one `FlowBandit` per player in memory and stores every wave in SQLi
 - `GET /api/player/{id}/profile` also has P4's profile layers: `skill_level` (Beginner / Intermediate / Advanced), `strengths`, `weaknesses`, `trend` (improving / steady / declining / insufficient_data), `cluster_confidence` and `cluster_probabilities`. The clusters come from `ai/cluster_model.pkl`; retrain with `python -m ai.analytics`.
 - `GET /api/player/{id}/tips` adds `evidence`, the facts each tip is built from, and `note` when the LLM answer was rejected. With 2 or more sessions it coaches on the latest one and compares it with the one before. The LLM runs when any provider key is in `.env` (`LLM_PROVIDER` picks one if several are set; `LLM_MODEL` overrides the default model). Tips are at most 20 words, and every number in an LLM tip must come from the evidence, or the templates are used.
 - `TEMPO_DB` (environment variable) points the server at another SQLite file, for test runs.
+- `GET /api/player/{id}/profile` also returns `belief`: the engine's chance of flow at levels 1..5 after the latest wave (null before the first wave).
+- **Dashboard** (`tempo/dashboard`, P2): `npm ci`, then `npm run dev` (http://localhost:5174). It has:
+  - a player picker and summary tiles (flow rate, playstyle, skill, trend, current level)
+  - level per wave and health lost per wave against the player's flow band
+  - the engine belief and playstyle probabilities, with strengths and weaknesses
+  - coaching tips with their evidence
+  - a death heatmap and deaths by enemy type
+  - fixed vs adaptive, the accuracy chart and the benchmark
+
+  It polls every 3 s and falls back to `mocks/` when the server is down. Set `VITE_TEMPO_API` to use a server other than http://localhost:8000.
 - **Real data (Kaggle):** `tempo/data/` holds real Call of Duty: Modern Warfare player stats (CC0) and a synthetic engagement dataset (CC BY 4.0, used only as a side check). `python -m ai.real_data` rebuilds `data/processed/`. Real percentiles now drive:
   - synthetic session accuracy
   - the simulated players' accuracy (`ai/players.py`, so the GRU was retrained)

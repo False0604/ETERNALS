@@ -1,6 +1,6 @@
 {
  "tips": [
-  "Accuracy is 14% against a typical 18%. Fire short bursts and lead targets.",
+  "Accuracy is 15% against a typical 18%. Fire short bursts and lead targets.",
   "You take the first hit 6.5 s into a wave. Find cover before engaging.",
   "You react in 533 ms, typical is 455 ms. Pre-aim where enemies appear."
  ],
@@ -8,8 +8,8 @@
  "evidence": [
   {
    "id": "accuracy",
-   "text": "accuracy 14%, typical 18%",
-   "value": 0.145,
+   "text": "accuracy 15%, typical 18%",
+   "value": 0.1467,
    "reference": 0.185
   },
   {
@@ -38,8 +38,8 @@
   },
   {
    "id": "damage_taken",
-   "text": "damage taken 0.99 health per minute, typical 1.02",
-   "value": 0.9876,
+   "text": "damage taken 0.89 health per minute, typical 1.02",
+   "value": 0.8871,
    "reference": 1.017
   },
   {
