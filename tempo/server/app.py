@@ -367,6 +367,8 @@ class UESampleIn(BaseModel):
     slides: int = Field(default=0, ge=0)
     low_health_s: float = Field(default=0, ge=0)
     cover_destroyed: int = Field(default=0, ge=0)
+    headshots: int = Field(default=0, ge=0)
+    aim_s: float = Field(default=0, ge=0)                  # seconds spent aiming down the sights
     # point values
     avg_reaction_s: float | None = Field(default=None, ge=0)
     difficulty: float | None = Field(default=None, ge=0)   # what the game was playing at
@@ -377,9 +379,13 @@ class UESampleIn(BaseModel):
     ambushes: list[UEAmbush] = []                           # ambushes finished since the last sample
 
 
-def _ue_answer(tier: int) -> dict:
+def _ue_answer(tier: int, session_id: str) -> dict:
+    """compact is "tier;difficulty;session_id": the Blueprint reads it with two string splits
+    instead of JSON nodes. Every other setting is a fixed formula of difficulty that the game
+    already has (BP_EternalsGI.ApplyDifficulty), so it needs nothing else."""
     t = TIERS[tier]
-    return {"tier": tier, "tier_name": t["name"], "difficulty": t["difficulty"],
+    return {"compact": f"{tier};{t['difficulty']};{session_id}",
+            "tier": tier, "tier_name": t["name"], "difficulty": t["difficulty"],
             "settings": {k: v for k, v in t.items() if k not in ("tier", "name")}}
 
 
@@ -390,7 +396,7 @@ def ue_session(body: SessionIn):
     if not body.consent:
         ue_anon.add(player_id)
     director = ue_directors.setdefault(player_id, UEDirector())
-    return {"session_id": s["session_id"], "player_id": player_id} | _ue_answer(director.tier)
+    return _ue_answer(director.tier, s["session_id"]) | {"session_id": s["session_id"], "player_id": player_id}
 
 
 @app.post("/api/ue/sample")
@@ -402,6 +408,7 @@ def ue_sample(body: UESampleIn):
     data = body.model_dump()
     data["ambushes"] = [a.model_dump() for a in body.ambushes]
     ans = director.sample(data)
+    ans = {"compact": _ue_answer(ans["tier"], body.session_id)["compact"]} | ans
     if player_id not in ue_anon and not player_id.startswith("anon_"):
         con = connect()
         con.execute(

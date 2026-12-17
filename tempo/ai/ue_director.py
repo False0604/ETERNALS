@@ -50,6 +50,7 @@ MIN_STRETCH_S = 20.0
 AMBUSH_FAST_S = 8.0      # target band to clear an ambush is about 15-60 s
 AMBUSH_FAST_DMG = 0.05
 DIFF_MIN, DIFF_MAX, DIFF_STEP = 0.6, 1.5, 0.12   # the game's own clamps
+GUARD = True             # see UEDirector.sample; found in a PIE run where a death was followed by a harder tier
 HAZARD_BASE_S = 8.0      # BP_EternalsGM HazardTimer at difficulty 1.0
 COUNTERS = ("shots", "hits", "damage_taken", "deaths", "kills", "time_s", "dashes", "distance_cm",
             "cover_s", "slides", "low_health_s", "cover_destroyed")
@@ -163,6 +164,14 @@ class UEDirector:
             self.death_streak = 0
         probs = self.bandit.choice_probs(played, self.death_streak)
         nxt = self.bandit.next_level(played, self.death_streak) if learn or died else self.tier
+        if GUARD and learn:   # never harder right after a too-hard stretch, never easier after a too-easy one
+            cap = {"too_hard": lambda t: min(t, played), "too_easy": lambda t: max(t, played)}.get(direction)
+            if cap:
+                nxt = cap(nxt)
+                guarded: dict[int, float] = {}
+                for t, pr in probs.items():
+                    guarded[cap(t)] = guarded.get(cap(t), 0.0) + pr
+                probs = guarded
         if died and self.death_streak >= 2:
             self.death_streak = 0   # the forced step down used this streak up
         self.tier = nxt

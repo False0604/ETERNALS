@@ -47,6 +47,7 @@ INPUTS = {
     "IA_Crouch": ["C"],
     "IA_Inspect": ["F"],
     "IA_Quality": ["F2"],
+    "IA_Aim": ["RightMouseButton"],
 }
 
 
@@ -107,11 +108,22 @@ SPECS = {
             ("CarryHealth", F), ("LevelStartHealth", F),
             # graphics preset: 0 low, 1 medium (default), 2 high
             ("Quality", I),
+            # settings derived from Difficulty for both directors: hazard interval scale (levels 7-8)
+            # and the share of cover points used
+            ("HazardScale", F), ("CoverShare", F),
+            # iteration-2 telemetry, this level
+            ("LvCoverTime", F), ("LvSlides", I), ("LvLowHealthTime", F), ("LvCoverDestroyed", I),
+            ("LvHeadshots", I), ("LvAimTime", F), ("AmbushJson", S),
+            # server model (tempo/server, /api/ue/*): see SendToModel
+            ("ServerUrl", S), ("bModelEnabled", B), ("ModelSession", S), ("bModelWaiting", B), ("ModelWait", F),
+            ("PendingScore", F), ("PendingKind", S), ("ModelTier", I), ("ModelStatus", S), ("ModelFails", I),
         ],
         "functions": ["ResetLevelMetrics", "RecordShot", "RecordDamage", "RecordKill", "RecordDeath", "RecordDash",
                       "RecordReaction", "RecordDistance", "AnalyzePerformance", "ApplyDifficulty", "BuildCoachTip",
-                      "SaveProgress", "LoadProgress", "NewCampaign", "TelemetryJson", "LevelName", "LevelIntel"],
-        "pure": ["LevelName", "LevelIntel", "TelemetryJson"],
+                      "SaveProgress", "LoadProgress", "NewCampaign", "TelemetryJson", "LevelName", "LevelIntel",
+                      "RecordTick", "RecordSlide", "RecordHeadshot", "RecordCoverDestroyed", "RecordAmbush",
+                      "SampleJson", "ModelReply", "ModelFailed", "TickModel"],
+        "pure": ["LevelName", "LevelIntel", "TelemetryJson", "SampleJson"],
     },
     "SG_Eternals": {
         "parent": "/Script/Engine.SaveGame",
@@ -317,7 +329,9 @@ SPECS = {
                  ("SwayPitch", F), ("LastYaw", F), ("LastPitch", F), ("GunKick", F), ("GunLoc", V),
                  ("GunRot", "Rotator Structure"),
                  # low-health effect
-                 ("LowHpTime", F), ("LowHp", F)],
+                 ("LowHpTime", F), ("LowHp", F),
+                 # aim down the sights (right mouse) and headshots
+                 ("bAimHeld", B), ("AimAlpha", F), ("HeadshotMul", F), ("AimLoc", V)],
         "functions": ["FireShot", "StartReload", "Dash", "AddAmmo", "Heal", "SetInputLocked", "Die", "RespawnAt",
                       "RefreshHUD", "Notify", "AttachParts", "SetBodyVisible", "StartSlide", "EndSlide", "UpdateCover",
                       "UpdateGunPose", "StartInspect", "UpdateLowHealth", "ApplyQuality"],
@@ -333,7 +347,9 @@ SPECS = {
                  ("RespawnTimer", F), ("AnalyzeTimer", F), ("HazardTimer", F), ("bBastionSpawned", B),
                  ("AliveEnemies", I), ("CoreSet", "Array of Integer"), ("bSkipRequested", B), ("bEnding", B),
                  ("bVesperTriggered", B), ("ReinforceTimer", F), ("CoverKinds", "Array of Integer"),
-                 ("SpirePoint", V), ("bHasSpire", B), ("ProfileTimer", F)],
+                 ("SpirePoint", V), ("bHasSpire", B), ("ProfileTimer", F),
+                 # one record per ambush for the server model
+                 ("bAmbushActive", B), ("AmbushStart", F), ("AmbushDmg0", F), ("AmbushDeaths0", I)],
         "functions": ["StartLevel", "SpawnCores", "SpawnEnemy", "SpawnWave", "OnCoreCollected", "OnEnemyKilled",
                       "OnPlayerDied", "OnExitReached", "OnBossDefeated", "OpenExit", "StartVesperIntro",
                       "TickCutscene", "SkipCutscene", "ApplyLevelLook", "PlaceCover", "WaveFor", "SpawnPointNear",
@@ -899,3 +915,17 @@ def set_v2_defaults():
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         eal.save_loaded_asset(bp)
     return "v2 defaults set"
+
+
+def set_v3_defaults():
+    """Server model hookup, aim down the sights and headshots (after build_shells/build_graphs)."""
+    gi, gibp = _cdo("BP_EternalsGI")
+    for k, v in {"ServerUrl": "http://127.0.0.1:8010", "bModelEnabled": True, "ModelStatus": "rules",
+                 "PendingKind": "check", "HazardScale": 1.0, "CoverShare": 0.8, "ModelTier": 3}.items():
+        gi.set_editor_property(k, v)
+    op, opbp = _cdo("BP_Operative")
+    op.set_editor_property("HeadshotMul", 2.0)
+    op.set_editor_property("AimLoc", unreal.Vector(23, 0, -12.4))   # carbine position when aiming: optic top just under the crosshair
+    for bp in (gibp, opbp):
+        eal.save_loaded_asset(bp)
+    _log("v3 defaults set")

@@ -39,4 +39,21 @@ Tested in PIE with the test helpers: gun poses, low-health ramp, cover detection
 - Real mouse-and-keyboard play for balance and feel (the tests drive the game from scripts).
 - `CAM_wide` from the Blender layout sits behind a facade, so it renders a wall.
 - With fixed exposure, standing inside the extraction beacon floods the view cyan/green. Fine from a distance.
-- External model hook: telemetry is printed as `[ETERNALS_TELEMETRY] {json}` in the log; `ExternalDifficulty`/`bUseExternalModel` on the game instance can drive difficulty. No bridge script written yet.
+- The aim position puts the carbine's optic just under the crosshair. The optic is a solid box, so it can't be looked through; a see-through sight needs a new mesh in Blender.
+- Mouse sensitivity does not drop while aiming (look input is handled by the template parent Blueprint).
+
+## Iteration 3 (2026-12-17): server model, aiming, headshots
+
+Needs the engine plugins `HttpBlueprint` and `JsonBlueprintUtilities`, which are now enabled in `MyProject.uproject` (that file is outside this repo; the old one is kept next to it as `MyProject.uproject.bak`). Rebuild order after `build_shells`/`build_graphs`: `set_v3_defaults()`, then `expose_vars` for the test scripts.
+
+**Server model.** Start the Tempo server from `tempo/` with `python -m uvicorn server.app:app --port 8010` (port 8000 belongs to the editor's MCP server). The game instance opens a session at start (`StartModelSession`) and sends a sample at every 45 s check, on each death and at level end (`SendToModel`, body from `SampleJson`). The server answers with `"compact":"tier;difficulty;session_id"`, which `ModelReply` splits; every other setting is a formula of difficulty in `ApplyDifficulty`, including the two new ones: `HazardScale` (levels 7-8) and `CoverShare` (how many cover points `PlaceCover` uses, at least 2).
+- While the model is in use, a read waits for its answer. `TickModel` (called from the GM tick) gives it 1 s; after that, or on any error, `ModelFailed` lets the rules decide that read and switches the model off until the server answers again.
+- New telemetry: seconds in cover, slides, seconds below 40 % health, cover pieces destroyed, headshots, seconds aiming, health at level start and end, and one record per ambush (time to clear, damage, died). Ambushes start with each core's wave and end when no bots are left.
+- The director panel shows `model T<n>` or `rules (<reason>)`. The log gets `[ETERNALS_MODEL]` lines.
+- Checks no longer run after `bLevelDone`: one fired during a level transition with the finished level's counters.
+
+**Aim down the sights (right mouse, hold).** FOV 90 to 55 (arms 70 to 50), carbine moves to `AimLoc` (23, 0, -12.4), spread x0.25, recoil and sway reduced, walk speed 600 to 380, crosshair shrinks (`WBP_HUD.SetAim`). Off while sliding, reloading, inspecting or equipping.
+
+**Headshots.** A regular bot (`BP_Enemy`) hit in the top half of its capsule takes `HeadshotMul` (2x) damage, with a higher-pitched hit sound. Bosses keep their own weak points and take no headshot bonus.
+
+Tested in PIE (driven from `eternals_test.py`): session start, checks and death samples stored by the server, a level end with four ambush records and the next level starting on the server's tier, headshot 45 to 5 HP and body shot 20, aiming (FOV, walk speed, gun position, screenshots), server off (rules take over), a server that accepts but never answers (1 s watchdog), and the server coming back (model takes over on the next check with the same session). No Blueprint runtime errors from the new code after the fix to `FireShot`.

@@ -121,7 +121,7 @@ async def build(call_tool):
                                      ("VignetteAlpha", "float"), ("LowHp", "float"), ("GlitchTimer", "float")])
     await K.add_functions(call_tool, bp, ["SetHealth", "SetAmmo", "SetCores", "SetLevel", "SetObjective", "ShowBoss",
                                           "SetBossHealth", "Notify", "SetCoach", "SetCutscene", "DamageFlash",
-                                          "ShowTitle", "SetProfile", "SetLowHealth", "SetCover"])
+                                          "ShowTitle", "SetProfile", "SetLowHealth", "SetCover", "SetAim"])
     with open(os.path.join(HERE, "dsl", "WBP_HUD.bpdsl"), encoding="utf-8") as f:
         r = await K.write_dsl(call_tool, bp, f.read())
     c = await call_tool(W + "CompileWidgetBlueprint", widgetBlueprint=ref)

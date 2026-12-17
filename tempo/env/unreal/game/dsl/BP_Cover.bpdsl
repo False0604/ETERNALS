@@ -30,7 +30,8 @@
     (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_Explosion.S_Explosion" (`Actor.K2_GetActorLocation` self) :`VolumeMultiplier` (select `bool` (== NewStage 3) :`true` 0.7 :`false` 0.35)))
   ; rubble no longer stops anything
   (if (== NewStage 3)
-    (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Mesh`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))))
+    (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Mesh`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordCoverDestroyed` (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))))
 
 (event `self.ReceiveAnyDamage`
   (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))

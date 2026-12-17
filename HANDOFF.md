@@ -357,6 +357,8 @@ Reply: `{"tier", "tier_name", "difficulty", "settings": {...}, "in_flow", "direc
 **Next, in order**
 
 1. ~~Write `ai/ue_director.py`, `ai/ue_sim.py`, the endpoints and tests.~~ Done, see above.
-2. Enable `HttpBlueprint` + `JsonBlueprintUtilities`, restart the editor, and check the async HTTP node's schema with `BlueprintDslToolset.Schema` before writing the DSL.
-3. Wire the GI and GM, then play a campaign run in PIE with the server on and again with it off.
+2. ~~Enable `HttpBlueprint` + `JsonBlueprintUtilities`, restart the editor, check the HTTP node schema.~~ Done.
+   ~~Wire the GI and GM.~~ Done, plus aim down the sights and 2x headshots. Details and test results: `tempo/env/unreal/game/README.md`, "Iteration 3".
+   Change found in PIE: after a death the bandit could pick a harder tier (Thompson sampling explores). `ai/ue_director.py` now never moves up after a too-hard stretch or down after a too-easy one (`GUARD`); simulated flow 0.757 without, 0.769 with.
+3. Play a whole campaign with a real mouse and keyboard, once with the server on and once with it off. The scripted PIE tests covered level 1 to 2 only.
 4. Update `tempo/env/unreal/game/README.md` and this file, run the credit grep, commit.

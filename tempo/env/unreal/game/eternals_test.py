@@ -147,3 +147,32 @@ def snap(name):
 
 def set_health(v):
     player().set_editor_property("Health", float(v))
+
+
+def model_state():
+    """Server model hookup and the new telemetry, as the game instance sees it."""
+    i = gi()
+    return {k: g(i, k) for k in ("ModelSession", "ModelStatus", "bUseExternalModel", "bModelWaiting", "ModelTier",
+                                 "ExternalDifficulty", "Difficulty", "ModelFails", "HazardScale", "CoverShare",
+                                 "LvHeadshots", "LvAimTime", "LvCoverTime", "LvSlides", "LvLowHealthTime",
+                                 "LvCoverDestroyed", "AmbushJson")}
+
+
+def force_check():
+    """Run the 45 s check on the next frame."""
+    gm().set_editor_property("AnalyzeTimer", 0.0)
+
+
+def aim_at_head(index=0):
+    """Point the view at the top of the nearest enemy's body (headshot zone). Returns its type and health."""
+    p = player()
+    es = sorted(actors("BP_Enemy"), key=lambda e: (e.get_actor_location() - p.get_actor_location()).length())
+    if len(es) <= index:
+        return None
+    e = es[index]
+    half = e.get_editor_property("capsule_component").get_scaled_capsule_half_height()
+    cam = p.get_editor_property("FirstPersonCamera").get_world_location()
+    target = e.get_actor_location() + unreal.Vector(0, 0, half * 0.75)
+    rot = unreal.MathLibrary.find_look_at_rotation(cam, target)
+    unreal.GameplayStatics.get_player_controller(world(), 0).set_control_rotation(rot)
+    return [g(e, "EnemyType"), g(e, "Health"), round((e.get_actor_location() - p.get_actor_location()).length())]

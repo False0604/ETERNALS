@@ -2,11 +2,14 @@
 ; Stage 1 collects gameplay data (Record* functions), stage 2 analyses it (AnalyzePerformance),
 ; stage 3 keeps the player profile (SkillScore, ProfileTier, Strength, Weakness), stage 4A coaches
 ; (BuildCoachTip), stage 4B adapts the game (ApplyDifficulty), stage 5 repeats every level and mid-level.
-; This is an explainable rules-based director, not a trained model. TelemetryJson writes the same data to
-; the log for an external model (tempo/ai/ue_bridge.py), and ExternalDifficulty lets one drive stage 4B.
+; The rules director here is explainable, not a trained model. When the Tempo server is running
+; (tempo/server, /api/ue/*, model in tempo/ai/ue_director.py) each read is also sent to it as JSON
+; (SendToModel) and its answer drives stage 4B through ExternalDifficulty. If it does not answer within
+; 1 s, the rules decide that read and the game keeps going (TickModel, ModelFailed).
 
 (event `self.ReceiveInit`
-  (`self.LoadProgress`))
+  (`self.LoadProgress`)
+  (`self.StartModelSession`))
 
 (fn `NewCampaign`
   (set `self.CurrentLevel` 1)
@@ -39,7 +42,14 @@
   (set `self.LvReactionCount` 0)
   (set `self.LvKillTimeSum` 0.0)
   (set `self.LvDistance` 0.0)
-  (set `self.LvCores` 0))
+  (set `self.LvCores` 0)
+  (set `self.LvCoverTime` 0.0)
+  (set `self.LvSlides` 0)
+  (set `self.LvLowHealthTime` 0.0)
+  (set `self.LvCoverDestroyed` 0)
+  (set `self.LvHeadshots` 0)
+  (set `self.LvAimTime` 0.0)
+  (set `self.AmbushJson` ""))
 
 (fn `RecordShot`
   (params (bHit :type Boolean))
@@ -62,6 +72,7 @@
 (fn `RecordDeath`
   (set `self.LvDeaths` (+ (`self.LvDeaths`) 1))
   (set `self.TotDeaths` (+ (`self.TotDeaths`) 1))
+  (set `self.PendingKind` "death")
   (`self.AnalyzePerformance` false))
 
 (fn `RecordDash`
@@ -129,7 +140,13 @@
           (set `self.ProfileTier` "Advanced")
           (else
             (set `self.ProfileTier` "Expert"))))))
-  (`self.ApplyDifficulty` (`local.Score`))
+  ; the server model, when it is up, decides this read (ModelReply); otherwise the rules do
+  (set `self.PendingScore` (`local.Score`))
+  (if (`self.bModelEnabled`)
+    (`self.SendToModel` (select `bool` bFinal :`true` "level_end" :`false` (`self.PendingKind`))))
+  (set `self.PendingKind` "check")
+  (if (not (and (`self.bModelEnabled`) (`self.bUseExternalModel`)))
+    (`self.ApplyDifficulty` (`local.Score`)))
   (`self.BuildCoachTip`))
 
 ; Stage 4B. Difficulty moves at most 0.12 per read toward a target set by the score. It changes enemy
@@ -148,7 +165,11 @@
   (set `self.ReactionDelay` (/ 0.9 (`self.Difficulty`)))
   (set `self.ExtraEnemies` (`KismetMathLibrary.Clamp` (`KismetMathLibrary.FFloor` (* (- (`self.Difficulty`) 0.95) 5.0)) 0 3))
   (set `self.AmbushSize` (`KismetMathLibrary.Clamp` (`KismetMathLibrary.Round` (* (`self.Difficulty`) 2.0)) 1 4))
-  (set `self.DirectorLog` (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "score {S}  difficulty {D}  tier {T}" :`S` (`KismetTextLibrary.Conv_DoubleToText` Score :`MaximumFractionalDigits` 2) :`D` (`KismetTextLibrary.Conv_DoubleToText` (`self.Difficulty`) :`MaximumFractionalDigits` 2) :`T` (`KismetTextLibrary.Conv_StringToText` (`self.ProfileTier`)))))
+  ; same formulas as tempo/ai/ue_director.settings_for
+  (set `self.HazardScale` (/ (`KismetMathLibrary.FClamp` (/ 8.0 (`self.Difficulty`)) 5.0 12.0) 8.0))
+  (set `self.CoverShare` (`KismetMathLibrary.FClamp` (- 1.3 (* 0.5 (`self.Difficulty`))) 0.55 1.0))
+  (set `self.ModelStatus` (select `bool` (`self.bUseExternalModel`) :`true` (`KismetStringLibrary.Concat_StrStr` "model T" (`KismetStringLibrary.Conv_IntToString` (`self.ModelTier`))) :`false` "rules"))
+  (set `self.DirectorLog` (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "{M}  score {S}  difficulty {D}  tier {T}" :`M` (`KismetTextLibrary.Conv_StringToText` (`self.ModelStatus`)) :`S` (`KismetTextLibrary.Conv_DoubleToText` Score :`MaximumFractionalDigits` 2) :`D` (`KismetTextLibrary.Conv_DoubleToText` (`self.Difficulty`) :`MaximumFractionalDigits` 2) :`T` (`KismetTextLibrary.Conv_StringToText` (`self.ProfileTier`)))))
   (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_DIRECTOR] " (`self.DirectorLog`)) false true))
 
 ; Stage 4A. One tip about the weakest area, shown between fights (level start and after a death).
@@ -223,3 +244,126 @@
   (params (Level :type Integer))
   (returns (Text :type String))
   (return (select `int` Level :`0` "" :`1` "Street bots went hostile at midnight. Five Resonance Cores fell in this lane. Recover them." :`2` "Core signatures near the laundry. Something else is moving with the bots tonight." :`3` "You survived Vesper. The bots now move in mixed squads, as if someone briefs them." :`4` "Heavy units on the corner. Their firmware carries a signature: AXIOM." :`5` "Every squad you beat comes back smarter. The network is studying you." :`6` "A siege walker guards the crossing. AXIOM sent it after your last fight." :`7` "AXIOM is overloading the grid. Watch the ground: the street itself will strike." :`8` "Last cores before the court. Vesper waits at the junction tomorrow." :`9` "Vesper. Last time you woke up in a doorway. Not tonight." :`10` "AXIOM: the intelligence behind every bot, every ambush, every adjustment. End it.")))
+
+
+; ---------------------------------------------------------------- iteration-2 telemetry
+(fn `RecordTick`
+  (params (Dt :type Float) (bCover :type Boolean) (bLow :type Boolean) (bAim :type Boolean))
+  (if bCover (set `self.LvCoverTime` (+ (`self.LvCoverTime`) Dt)))
+  (if bLow (set `self.LvLowHealthTime` (+ (`self.LvLowHealthTime`) Dt)))
+  (if bAim (set `self.LvAimTime` (+ (`self.LvAimTime`) Dt))))
+
+(fn `RecordSlide`
+  (set `self.LvSlides` (+ (`self.LvSlides`) 1)))
+
+(fn `RecordHeadshot`
+  (set `self.LvHeadshots` (+ (`self.LvHeadshots`) 1)))
+
+(fn `RecordCoverDestroyed`
+  (set `self.LvCoverDestroyed` (+ (`self.LvCoverDestroyed`) 1)))
+
+; one finished ambush; the list goes out with the next sample and is then cleared
+(fn `RecordAmbush`
+  (params (Seconds :type Float) (Damage :type Float) (bDied :type Boolean))
+  (bind rec (`KismetStringLibrary.JoinStringArray` (`|MakeArray` "{\"time_s\":" (`KismetStringLibrary.Conv_DoubleToString` Seconds) ",\"damage\":" (`KismetStringLibrary.Conv_DoubleToString` Damage) ",\"died\":" (select `bool` bDied :`true` "true" :`false` "false") "}") ""))
+  (set `self.AmbushJson` (select `bool` (== (`self.AmbushJson`) "") :`true` rec :`false` (`KismetStringLibrary.Concat_StrStr` (`KismetStringLibrary.Concat_StrStr` (`self.AmbushJson`) ",") rec))))
+
+; ---------------------------------------------------------------- server model
+; Body for POST /api/ue/sample. Counters are this level's running totals; the server takes differences.
+(fn `SampleJson`
+  (params (Kind :type String))
+  (returns (Json :type String))
+  (bind (op _ok) (cast `/Game/Eternals/Blueprints/BP_Operative` (`GameplayStatics.GetPlayerPawn` 0) :!pure true))
+  (bind hp (select `bool` (`KismetSystemLibrary.IsValid` op) :`true` (`/Game/Eternals/Blueprints/BP_Operative.Health` op) :`false` 0.0))
+  (bind maxhp (select `bool` (`KismetSystemLibrary.IsValid` op) :`true` (`/Game/Eternals/Blueprints/BP_Operative.MaxHealth` op) :`false` 100.0))
+  (return (`KismetStringLibrary.JoinStringArray` (`|MakeArray`
+    "{\"session_id\":\"" (`self.ModelSession`)
+    "\",\"kind\":\"" Kind
+    "\",\"level\":" (`KismetStringLibrary.Conv_IntToString` (`self.CurrentLevel`))
+    ",\"shots\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvShots`))
+    ",\"hits\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvHits`))
+    ",\"damage_taken\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvDamageTaken`))
+    ",\"deaths\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvDeaths`))
+    ",\"kills\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvKills`))
+    ",\"time_s\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvTime`))
+    ",\"dashes\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvDashes`))
+    ",\"distance_cm\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvDistance`))
+    ",\"cover_s\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvCoverTime`))
+    ",\"slides\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvSlides`))
+    ",\"low_health_s\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvLowHealthTime`))
+    ",\"cover_destroyed\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvCoverDestroyed`))
+    ",\"headshots\":" (`KismetStringLibrary.Conv_IntToString` (`self.LvHeadshots`))
+    ",\"aim_s\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LvAimTime`))
+    ",\"avg_reaction_s\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.ReactionTime`))
+    ",\"difficulty\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.Difficulty`))
+    ",\"max_health\":" (`KismetStringLibrary.Conv_DoubleToString` maxhp)
+    ",\"health_start\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.LevelStartHealth`))
+    ",\"health_end\":" (`KismetStringLibrary.Conv_DoubleToString` hp)
+    ",\"skill\":" (`KismetStringLibrary.Conv_DoubleToString` (`self.SkillScore`))
+    ",\"ambushes\":[" (`self.AmbushJson`) "]}") "")))
+
+(event `StartModelSession`
+  (if (not (`self.bModelEnabled`)) (return))
+  (bind body (`KismetStringLibrary.JoinStringArray` (`|MakeArray` "{\"player_name\":\"" (`KismetSystemLibrary.GetPlatformUserName`) "\",\"consent\":true}") ""))
+  (`|HttpRequest` :`Url` (`KismetStringLibrary.Concat_StrStr` (`self.ServerUrl`) "/api/ue/session") :`Verb` (enumliteral `EHttpVerbs` "Post") :`Header` (`|MakeRequestHeader` :`Preset` (enumliteral `ERequestPresets` "Json")) :`Body` body
+    (:`On Success` (`self.ModelReply` _result_body))
+    (:`On Error` (`self.ModelFailed` "no server"))))
+
+; Sends one read. While the model is in use the read waits for its answer (at most 1 s, see TickModel).
+(event `SendToModel`
+  (params (Kind :type String))
+  (if (== (`self.ModelSession`) "")
+    (`self.StartModelSession`)
+    (return))
+  (set `self.bModelWaiting` (`self.bUseExternalModel`))
+  (set `self.ModelWait` 1.0)
+  (bind body (`self.SampleJson` Kind :!pure false))
+  (set `self.AmbushJson` "")
+  (`|HttpRequest` :`Url` (`KismetStringLibrary.Concat_StrStr` (`self.ServerUrl`) "/api/ue/sample") :`Verb` (enumliteral `EHttpVerbs` "Post") :`Header` (`|MakeRequestHeader` :`Preset` (enumliteral `ERequestPresets` "Json")) :`Body` body
+    (:`On Success` (`self.ModelReply` _result_body))
+    (:`On Error` (`self.ModelFailed` "request failed"))))
+
+; Reads "compact":"tier;difficulty;session_id" from the server's JSON answer.
+(fn `ModelReply`
+  (params (Body :type String))
+  (bind (_l r found) (`KismetStringLibrary.Split` Body "\"compact\":\"" (enumliteral `ESearchCase` "IgnoreCase") (enumliteral `ESearchDir` "FromStart")))
+  (if (not found)
+    (`self.ModelFailed` "bad answer")
+    (return))
+  (bind (v _r2 _f2) (`KismetStringLibrary.Split` r "\"" (enumliteral `ESearchCase` "IgnoreCase") (enumliteral `ESearchDir` "FromStart")))
+  (bind parts (`KismetStringLibrary.ParseIntoArray` v ";" true))
+  (if (< (`KismetArrayLibrary.Array_Length` parts) 3)
+    (`self.ModelFailed` "bad answer")
+    (return))
+  (set `self.ModelTier` (`KismetStringLibrary.Conv_StringToInt` (`KismetArrayLibrary.Array_Get` parts 0)))
+  (set `self.ExternalDifficulty` (`KismetStringLibrary.Conv_StringToDouble` (`KismetArrayLibrary.Array_Get` parts 1)))
+  (set `self.ModelSession` (`KismetArrayLibrary.Array_Get` parts 2))
+  (set `self.ModelFails` 0)
+  (if (`self.bModelWaiting`)
+    (set `self.bModelWaiting` false)
+    (`self.ApplyDifficulty` (`self.PendingScore`))
+    (else
+      ; first answer (or the server came back): the model takes over from the next read
+      (set `self.bUseExternalModel` true)
+      (set `self.ModelStatus` (`KismetStringLibrary.Concat_StrStr` "model T" (`KismetStringLibrary.Conv_IntToString` (`self.ModelTier`))))))
+  (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_MODEL] " v) false true))
+
+; No answer, an error or a broken answer: the rules decide this read, the model is off until it answers again.
+(fn `ModelFailed`
+  (params (Reason :type String))
+  (set `self.ModelFails` (+ (`self.ModelFails`) 1))
+  (bind wasWaiting (`self.bModelWaiting`))
+  (set `self.bModelWaiting` false)
+  (set `self.bUseExternalModel` false)
+  (set `self.ModelStatus` (`KismetStringLibrary.Concat_StrStr` "rules (" (`KismetStringLibrary.Concat_StrStr` Reason ")")))
+  (if wasWaiting
+    (`self.ApplyDifficulty` (`self.PendingScore`)))
+  (`KismetSystemLibrary.PrintString` (`KismetStringLibrary.Concat_StrStr` "[ETERNALS_MODEL] fallback to rules: " Reason) false true))
+
+; Called every frame by the game mode: the 1 s watchdog on a pending read.
+(fn `TickModel`
+  (params (Dt :type Float))
+  (if (`self.bModelWaiting`)
+    (set `self.ModelWait` (- (`self.ModelWait`) Dt))
+    (if (<= (`self.ModelWait`) 0.0)
+      (`self.ModelFailed` "timeout"))))

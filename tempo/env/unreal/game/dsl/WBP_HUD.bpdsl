@@ -105,3 +105,10 @@
       (`Widget.SetRenderOpacity` :`self` (`self.HealthBar`) :`InOpacity` 1.0)
       (`Widget.SetRenderOpacity` :`self` (`self.HealthGhost`) :`InOpacity` 0.0)
       (`Widget.SetRenderTranslation` :`self` (`self.HealthText`) :`Translation` (`KismetMathLibrary.MakeVector2D` 0.0 0.0)))))
+
+
+; aiming down the sights: the crosshair tightens to a small dot
+(fn `SetAim`
+  (params (Alpha :type Float))
+  (`Widget.SetRenderScale` :`self` (`self.Crosshair`) :`Scale` (`KismetMathLibrary.MakeVector2D` (`KismetMathLibrary.Lerp` 1.0 0.45 Alpha) (`KismetMathLibrary.Lerp` 1.0 0.45 Alpha)))
+  (`Widget.SetRenderOpacity` :`self` (`self.Crosshair`) :`InOpacity` (`KismetMathLibrary.Lerp` 0.9 1.0 Alpha)))

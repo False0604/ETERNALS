@@ -173,9 +173,11 @@ def _sample(sid, **kw):
 def test_ue_session_and_sample_roundtrip(client):
     s = client.post("/api/ue/session", json={"player_name": "Op"}).json()
     assert s["tier"] == 3 and s["difficulty"] == 1.0 and "hazard_interval" in s["settings"]
+    assert s["compact"] == f"3;1.0;{s['session_id']}"
     r = client.post("/api/ue/sample", json=_sample(s["session_id"]))
     assert r.status_code == 200
     body = r.json()
+    assert body["compact"] == f"{body['tier']};{body['difficulty']};{s['session_id']}"
     assert body["source"] == "model" and body["direction"] == "in_flow" and len(body["belief"]) == 5
     r2 = client.post("/api/ue/sample", json=_sample(s["session_id"], kind="level_end", time_s=200.0,
                                                     damage_taken=40.0, shots=120, hits=50,
@@ -218,3 +220,14 @@ def test_ue_forget_player_removes_samples(client):
 def test_ue_tiers_endpoint(client):
     t = client.get("/api/ue/tiers").json()
     assert sorted(t) == ["1", "2", "3", "4", "5"]
+
+
+def test_guard_never_harder_after_too_hard_or_easier_after_too_easy():
+    for seed in range(40):
+        d = UEDirector(seed=seed)
+        hard = d.sample(_counters(time_s=45.0, damage_taken=30.0) | {"kind": "check", "level": 1, "difficulty": 1.0})
+        assert hard["direction"] == "too_hard" and hard["tier"] <= 3
+        assert all(int(t) <= 3 for t in hard["probs"])
+        d2 = UEDirector(seed=seed)
+        easy = d2.sample(_counters(time_s=45.0, damage_taken=0.5) | {"kind": "check", "level": 1, "difficulty": 1.0})
+        assert easy["direction"] == "too_easy" and easy["tier"] >= 3

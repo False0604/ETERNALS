@@ -53,6 +53,12 @@
     (if (not (`self.bSliding`))
       (`Character.UnCrouch` self))))
 
+; right mouse (hold): aim down the sights. Zooms in, centres the carbine, tightens the spread and slows walking.
+(event `EnhancedInput|/Game/Eternals/Input/IA_Aim`
+  (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Aim.IA_Aim"))
+  (:`Started` (set `self.bAimHeld` true) (set `self.InspectTimer` 0.0))
+  (:`Completed` (set `self.bAimHeld` false)))
+
 ; F2: graphics preset (low / medium / high)
 (event `EnhancedInput|/Game/Eternals/Input/IA_Quality`
   (params (ActionValue :type Boolean) (ElapsedSeconds :type "Float (double-precision)") (TriggeredSeconds :type "Float (double-precision)") (InputAction :type "InputAction Object Reference" :default "/Game/Eternals/Input/IA_Quality.IA_Quality"))
@@ -113,12 +119,14 @@
     (bind here (`Actor.K2_GetActorLocation` self))
     (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
     (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordDistance` gi (`KismetMathLibrary.Vector_Distance2D` here (`self.LastPos`)))
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordTick` gi DeltaSeconds (`self.bInCover`) (< (/ (`self.Health`) (`KismetMathLibrary.FMax` (`self.MaxHealth`) 1.0)) 0.4) (> (`self.AimAlpha`) 0.5))
     (set `self.LastPos` here))
   (`self.UpdateGunPose` DeltaSeconds)
   (`self.UpdateLowHealth` DeltaSeconds)
   (`self.RefreshHUD`))
 
 (fn `FireShot`
+  (locals (bHead :type Boolean))
   (set `self.Mag` (- (`self.Mag`) 1))
   (set `self.FireCooldown` 0.11)
   (set `self.MuzzleTimer` 0.05)
@@ -126,21 +134,31 @@
   (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_PlayerShot.S_PlayerShot" 0.55)
   (bind cam (`self.FirstPersonCamera`))
   (bind start (`SceneComponent.K2_GetComponentLocation` cam))
-  (bind dir (`KismetMathLibrary.RandomUnitVectorInConeInDegrees` (`SceneComponent.GetForwardVector` cam) (+ 0.4 (* 2.0 (`self.Recoil`)))))
+  (bind dir (`KismetMathLibrary.RandomUnitVectorInConeInDegrees` (`SceneComponent.GetForwardVector` cam) (* (+ 0.4 (* 2.0 (`self.Recoil`))) (- 1.0 (* 0.75 (`self.AimAlpha`))))))
   (bind finish (+ start (* dir 9000.0)))
   (bind (hit ok) (`KismetSystemLibrary.LineTraceSingle` :`Start` start :`End` finish :`TraceChannel` (enumliteral `ETraceTypeQuery` "TraceTypeQuery1") :`bTraceComplex` false :`DrawDebugType` (enumliteral `EDrawDebugTrace` "None") :`bIgnoreSelf` true))
   (bind (_b _io _t _d _loc impact _n _in _pm hitActor) (`GameplayStatics.BreakHitResult` hit))
   (bind isEnemy (and ok (`KismetSystemLibrary.IsValid` hitActor) (`Actor.ActorHasTag` hitActor "Enemy")))
   (bind gi (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
   (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordShot` gi isEnemy)
+  ; headshot: a regular bot hit in the top part of its body takes HeadshotMul (2x) damage. Bosses keep their
+  ; own weak points (vents, phases) and never take headshot damage.
+  (bind (bot isBot) (cast `/Game/Eternals/Blueprints/BP_Enemy` hitActor :!pure true))
+  (set `local.bHead` false)
+  (if (and isEnemy isBot)
+    (set `local.bHead` (> (- (.z impact) (.z (`Actor.K2_GetActorLocation` bot))) (* 0.5 (`CapsuleComponent.GetScaledCapsuleHalfHeight` (`Character.CapsuleComponent` bot))))))
+  (bind head (`local.bHead`))
   (if (and ok (`KismetSystemLibrary.IsValid` hitActor))
-    (`GameplayStatics.ApplyDamage` hitActor (`self.ShotDamage`) (`Pawn.GetController` self) self null))
-  (if isEnemy
-    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_HitMarker.S_HitMarker" 0.7))
+    (`GameplayStatics.ApplyDamage` hitActor (* (`self.ShotDamage`) (select `bool` head :`true` (`self.HeadshotMul`) :`false` 1.0)) (`Pawn.GetController` self) self null))
+  (if head
+    (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordHeadshot` gi)
+    (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_HitMarker.S_HitMarker" 1.0 1.7)
+    (elif isEnemy
+      (`GameplayStatics.PlaySound2D` "/Game/Eternals/Audio/S_HitMarker.S_HitMarker" 0.7)))
   (bind tracer (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Tracer.BP_Tracer_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`SceneComponent.K2_GetComponentLocation` (`self.GunMuzzle`)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
   (`/Game/Eternals/Blueprints/BP_Tracer.Setup` tracer (`SceneComponent.K2_GetComponentLocation` (`self.GunMuzzle`)) (select `bool` ok :`true` impact :`false` finish))
-  (`Pawn.AddControllerPitchInput` self -0.22)
-  (`Pawn.AddControllerYawInput` self (`KismetMathLibrary.RandomFloatInRange` -0.08 0.08))
+  (`Pawn.AddControllerPitchInput` self (* -0.22 (- 1.0 (* 0.4 (`self.AimAlpha`)))))
+  (`Pawn.AddControllerYawInput` self (* (`KismetMathLibrary.RandomFloatInRange` -0.08 0.08) (- 1.0 (* 0.6 (`self.AimAlpha`)))))
   (set `self.Recoil` (`KismetMathLibrary.FMin` (+ (`self.Recoil`) 0.12) 1.0)))
 
 (fn `StartReload`
@@ -220,6 +238,7 @@
   (bind v (`Actor.GetVelocity` self))
   (bind dir (`KismetMathLibrary.Normal` (`KismetMathLibrary.MakeVector` (.x v) (.y v) 0.0)))
   (`Character.Crouch` self)
+  (`/Game/Eternals/Blueprints/BP_EternalsGI.RecordSlide` (cast `/Game/Eternals/Blueprints/BP_EternalsGI` (`GameplayStatics.GetGameInstance`)))
   (set `self.bSliding` true)
   (set `self.SlideTimer` 0.65)
   (set `self.SlideCooldown` 1.3)
@@ -332,10 +351,21 @@
   (if (> (`self.EquipTimer`) 0.0)
     (set `local.TL` (+ (`local.TL`) (0.0 0.0 -28.0)))
     (set `local.TR` (`KismetMathLibrary.MakeRotator` :`Pitch` -50.0 :`Roll` 15.0)))
+  ; aim down the sights: carbine to the centre line, zoom in, less sway and bob, slower walk
+  (bind wantAim (and (`self.bAimHeld`) (not (`self.bSliding`)) (not (`self.bReloading`)) (not (`self.bDead`)) (<= (`self.EquipTimer`) 0.0) (<= (`self.InspectTimer`) 0.0)))
+  (set `self.AimAlpha` (`KismetMathLibrary.FInterpTo` (`self.AimAlpha`) (select `bool` wantAim :`true` 1.0 :`false` 0.0) Dt 14.0))
+  (set `local.TL` (`KismetMathLibrary.VLerp` (`local.TL`) (`self.AimLoc`) (`self.AimAlpha`)))
+  (set `local.TR` (`KismetMathLibrary.RLerp` (`local.TR`) (`KismetMathLibrary.MakeRotator`) (`self.AimAlpha`) true))
+  (`CameraComponent.SetFieldOfView` :`self` (`self.FirstPersonCamera`) :`InFieldOfView` (`KismetMathLibrary.Lerp` 90.0 55.0 (`self.AimAlpha`)))
+  (`CameraComponent.SetFirstPersonFieldOfView` :`self` (`self.FirstPersonCamera`) :`InFirstPersonFieldOfView` (`KismetMathLibrary.Lerp` 70.0 50.0 (`self.AimAlpha`)))
+  (set `CharacterMovementComponent.MaxWalkSpeed` (`self.CharacterMovement`) (`KismetMathLibrary.Lerp` 600.0 380.0 (`self.AimAlpha`)))
+  (if (`KismetSystemLibrary.IsValid` (`self.HUD`))
+    (`/Game/Eternals/UI/WBP_HUD.SetAim` (`self.HUD`) (`self.AimAlpha`)))
   (set `self.GunLoc` (`KismetMathLibrary.VInterpTo` (`self.GunLoc`) (`local.TL`) Dt 13.0))
   (set `self.GunRot` (`KismetMathLibrary.RInterpTo` (`self.GunRot`) (`local.TR`) Dt 11.0))
   ; bob and recoil ride on top without easing
-  (bind bob (`KismetMathLibrary.MakeVector` (* -3.5 (`self.GunKick`)) (* 1.1 s (`KismetMathLibrary.Sin` (`self.BobPhase`))) (* -1.3 s (`KismetMathLibrary.Abs` (`KismetMathLibrary.Sin` (`self.BobPhase`))))))
+  (bind steady (- 1.0 (* 0.8 (`self.AimAlpha`))))
+  (bind bob (`KismetMathLibrary.MakeVector` (* -3.5 (`self.GunKick`) steady) (* 1.1 s steady (`KismetMathLibrary.Sin` (`self.BobPhase`))) (* -1.3 s steady (`KismetMathLibrary.Abs` (`KismetMathLibrary.Sin` (`self.BobPhase`))))))
   (bind kickRot (`KismetMathLibrary.MakeRotator` :`Pitch` (* 5.0 (`self.GunKick`))))
   (`SceneComponent.K2_SetRelativeLocationAndRotation` :`self` (`self.Gun`) :`NewLocation` (+ (`self.GunLoc`) bob) :`NewRotation` (`KismetMathLibrary.ComposeRotators` (`self.GunRot`) kickRot) :`bSweep` false :`bTeleport` true)
   (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.GunMag`) :`NewLocation` (`KismetMathLibrary.MakeVector` 0.0 0.0 (`local.MagZ`)) :`bSweep` false :`bTeleport` true)
