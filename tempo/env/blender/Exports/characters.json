@@ -161,6 +161,224 @@
     1.0
    ],
    "emit": 8.0
+  },
+  "M_Char_Satin": {
+   "kind": "surface",
+   "color": [
+    0.03,
+    0.031,
+    0.034
+   ],
+   "rough": 0.38,
+   "metal": 0.35
+  },
+  "M_Char_Visor": {
+   "kind": "surface",
+   "color": [
+    0.008,
+    0.009,
+    0.012
+   ],
+   "rough": 0.08,
+   "metal": 0.6
+  },
+  "M_Char_Hex": {
+   "kind": "surface",
+   "color": [
+    0.09,
+    0.095,
+    0.1
+   ],
+   "rough": 0.55,
+   "metal": 0.7
+  },
+  "M_Char_Gold": {
+   "kind": "surface",
+   "color": [
+    0.78,
+    0.58,
+    0.24
+   ],
+   "rough": 0.28,
+   "metal": 1.0
+  },
+  "M_Char_Chrome": {
+   "kind": "surface",
+   "color": [
+    0.62,
+    0.63,
+    0.66
+   ],
+   "rough": 0.12,
+   "metal": 1.0
+  },
+  "M_Char_Suit": {
+   "kind": "surface",
+   "color": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "rough": 0.42,
+   "metal": 0.0
+  },
+  "M_Char_SuitSilk": {
+   "kind": "surface",
+   "color": [
+    0.022,
+    0.022,
+    0.026
+   ],
+   "rough": 0.18,
+   "metal": 0.0
+  },
+  "M_Char_Shirt": {
+   "kind": "surface",
+   "color": [
+    0.16,
+    0.16,
+    0.17
+   ],
+   "rough": 0.7,
+   "metal": 0.0
+  },
+  "M_Char_Patch": {
+   "kind": "surface",
+   "color": [
+    0.035,
+    0.03,
+    0.026
+   ],
+   "rough": 0.6,
+   "metal": 0.25
+  },
+  "M_Char_Slate": {
+   "kind": "surface",
+   "color": [
+    0.11,
+    0.12,
+    0.13
+   ],
+   "rough": 0.45,
+   "metal": 0.5
+  },
+  "M_Char_Concrete": {
+   "kind": "surface",
+   "color": [
+    0.36,
+    0.35,
+    0.33
+   ],
+   "rough": 0.85,
+   "metal": 0.0
+  },
+  "M_Char_Wood": {
+   "kind": "surface",
+   "color": [
+    0.32,
+    0.22,
+    0.12
+   ],
+   "rough": 0.75,
+   "metal": 0.0
+  },
+  "M_Char_Steel": {
+   "kind": "surface",
+   "color": [
+    0.2,
+    0.24,
+    0.26
+   ],
+   "rough": 0.45,
+   "metal": 0.8
+  },
+  "M_Char_FabricRed": {
+   "kind": "surface",
+   "color": [
+    0.42,
+    0.04,
+    0.035
+   ],
+   "rough": 0.85,
+   "metal": 0.0
+  },
+  "M_Char_FabricTeal": {
+   "kind": "surface",
+   "color": [
+    0.02,
+    0.22,
+    0.24
+   ],
+   "rough": 0.85,
+   "metal": 0.0
+  },
+  "M_Char_FabricYellow": {
+   "kind": "surface",
+   "color": [
+    0.5,
+    0.36,
+    0.05
+   ],
+   "rough": 0.85,
+   "metal": 0.0
+  },
+  "M_Char_PaintRed": {
+   "kind": "surface",
+   "color": [
+    0.25,
+    0.03,
+    0.03
+   ],
+   "rough": 0.35,
+   "metal": 0.6
+  },
+  "M_Char_Glass": {
+   "kind": "surface",
+   "color": [
+    0.025,
+    0.03,
+    0.04
+   ],
+   "rough": 0.14,
+   "metal": 0.45
+  },
+  "M_Char_Leaf": {
+   "kind": "surface",
+   "color": [
+    0.03,
+    0.08,
+    0.04
+   ],
+   "rough": 0.8,
+   "metal": 0.0
+  },
+  "M_Char_Paving": {
+   "kind": "surface",
+   "color": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "rough": 0.7,
+   "metal": 0.0
+  },
+  "M_Glow_Warm": {
+   "kind": "emissive",
+   "color": [
+    1.0,
+    0.55,
+    0.22
+   ],
+   "emit": 6.0
+  },
+  "M_Glow_Window": {
+   "kind": "emissive",
+   "color": [
+    0.85,
+    0.82,
+    0.7
+   ],
+   "emit": 1.6
   }
  },
  "assets": {
@@ -201,14 +419,15 @@
     "M_Char_Black",
     "M_Char_Gunmetal",
     "M_Char_Rubber",
+    "M_Char_Visor",
     "M_Glow_Yellow"
    ],
    "bounds_m": [
-    0.875,
-    0.095,
-    0.292
+    0.991,
+    0.074,
+    0.306
    ],
-   "triangles": 1436,
+   "triangles": 2188,
    "group": "carbine",
    "mount_z_m": 0.0
   },
@@ -216,14 +435,15 @@
    "fbx": "Characters/SM_Sentry_Legs.fbx",
    "material_slots": [
     "M_Char_Gunmetal",
-    "M_Char_ArmorLight"
+    "M_Char_ArmorLight",
+    "M_Char_Rust"
    ],
    "bounds_m": [
-    1.013,
-    1.013,
-    0.787
+    1.03,
+    0.726,
+    0.756
    ],
-   "triangles": 3516,
+   "triangles": 4004,
    "group": "sentry",
    "mount_z_m": 0.0
   },
@@ -233,16 +453,17 @@
     "M_Char_Rust",
     "M_Char_ArmorLight",
     "M_Char_Gunmetal",
-    "M_Glow_Amber",
     "M_Char_Black",
+    "M_Glow_Yellow",
+    "M_Glow_Amber",
     "M_Char_Rubber"
    ],
    "bounds_m": [
-    1.16,
-    1.12,
-    0.775
+    1.13,
+    0.991,
+    1.17
    ],
-   "triangles": 4724,
+   "triangles": 8772,
    "group": "sentry",
    "mount_z_m": 0.62
   },
@@ -401,11 +622,11 @@
     "M_Char_Rubber"
    ],
    "bounds_m": [
-    3.7,
-    3.85,
-    2.0
+    4.42,
+    3.92,
+    2.086
    ],
-   "triangles": 4588,
+   "triangles": 20300,
    "group": "bastion",
    "mount_z_m": 0.0
   },
@@ -414,17 +635,17 @@
    "material_slots": [
     "M_Char_Olive",
     "M_Glow_Blue",
+    "M_Char_Gunmetal",
     "M_Char_Black",
     "M_Char_Rubber",
-    "M_Char_Gunmetal",
     "M_Glow_Amber"
    ],
    "bounds_m": [
-    3.85,
-    2.55,
-    1.823
+    3.915,
+    2.59,
+    1.979
    ],
-   "triangles": 4132,
+   "triangles": 9960,
    "group": "bastion",
    "mount_z_m": 1.8
   },
@@ -432,32 +653,37 @@
    "fbx": "Characters/SM_Operative_Helmet.fbx",
    "material_slots": [
     "M_Char_Black",
+    "M_Char_Visor",
     "M_Char_Gunmetal",
-    "M_Glow_Yellow",
-    "M_Char_Fabric"
+    "M_Glow_Yellow"
    ],
    "bounds_m": [
-    0.345,
-    0.299,
-    0.315
+    0.264,
+    0.281,
+    0.267
    ],
-   "triangles": 2456,
+   "triangles": 4236,
    "group": "operative",
+   "bone": "head",
    "mount_z_m": 0.0
   },
   "SM_Operative_Chest": {
    "fbx": "Characters/SM_Operative_Chest.fbx",
    "material_slots": [
+    "M_Char_Satin",
     "M_Char_Gunmetal",
-    "M_Glow_Yellow"
+    "M_Glow_Yellow",
+    "M_Glow_Amber",
+    "M_Char_Black"
    ],
    "bounds_m": [
-    0.05,
-    0.3,
-    0.236
+    0.275,
+    0.318,
+    0.389
    ],
-   "triangles": 604,
+   "triangles": 2952,
    "group": "operative",
+   "bone": "spine_05",
    "mount_z_m": 0.0
   },
   "SM_Operative_Belt": {
@@ -494,110 +720,119 @@
   "SM_Vesper_Head": {
    "fbx": "Characters/SM_Vesper_Head.fbx",
    "material_slots": [
-    "M_Char_Ceramic",
+    "M_Char_Gold",
     "M_Char_Black",
-    "M_Char_Gunmetal",
+    "M_Char_Chrome",
     "M_Glow_Magenta"
    ],
    "bounds_m": [
-    0.176,
-    0.19,
-    0.588
+    0.34,
+    0.268,
+    0.214
    ],
-   "triangles": 2720,
+   "triangles": 4700,
    "group": "vesper",
+   "bone": "head",
    "mount_z_m": 0.0
   },
   "SM_Vesper_Collar": {
    "fbx": "Characters/SM_Vesper_Collar.fbx",
    "material_slots": [
-    "M_Char_Black",
-    "M_Glow_Magenta"
+    "M_Char_Chrome",
+    "M_Glow_Magenta",
+    "M_Char_Black"
    ],
    "bounds_m": [
-    0.217,
-    0.343,
-    0.26
+    0.161,
+    0.113,
+    0.09
    ],
-   "triangles": 240,
+   "triangles": 744,
    "group": "vesper",
+   "bone": "neck_01",
    "mount_z_m": 0.0
   },
   "SM_Vesper_Blade": {
    "fbx": "Characters/SM_Vesper_Blade.fbx",
    "material_slots": [
-    "M_Char_Gunmetal",
+    "M_Char_Chrome",
     "M_Glow_Magenta",
     "M_Char_Black"
    ],
    "bounds_m": [
-    1.16,
-    0.04,
+    1.08,
+    0.03,
     0.05
    ],
-   "triangles": 404,
+   "triangles": 324,
    "group": "vesper",
+   "bone": "hand_r",
    "mount_z_m": 0.0
   },
   "SM_Axiom_Helm": {
    "fbx": "Characters/SM_Axiom_Helm.fbx",
    "material_slots": [
-    "M_Char_Black",
-    "M_Char_Gunmetal",
+    "M_Char_Visor",
+    "M_Char_Satin",
     "M_Glow_Red"
    ],
    "bounds_m": [
-    0.283,
-    0.281,
-    0.27
+    0.272,
+    0.248,
+    0.234
    ],
-   "triangles": 444,
+   "triangles": 3260,
    "group": "axiom",
+   "bone": "head",
    "mount_z_m": 0.0
   },
   "SM_Axiom_Chest": {
    "fbx": "Characters/SM_Axiom_Chest.fbx",
    "material_slots": [
-    "M_Char_Black",
-    "M_Glow_Red"
+    "M_Char_Visor",
+    "M_Glow_Red",
+    "M_Char_Satin"
    ],
    "bounds_m": [
-    0.365,
-    0.871,
-    0.467
+    0.314,
+    0.358,
+    0.425
    ],
-   "triangles": 372,
+   "triangles": 3988,
    "group": "axiom",
+   "bone": "spine_05",
    "mount_z_m": 0.0
   },
   "SM_Axiom_Halo": {
    "fbx": "Characters/SM_Axiom_Halo.fbx",
    "material_slots": [
     "M_Glow_Red",
-    "M_Char_Black"
+    "M_Char_Visor"
    ],
    "bounds_m": [
-    1.28,
-    1.28,
-    0.03
+    0.59,
+    0.59,
+    0.012
    ],
-   "triangles": 2400,
+   "triangles": 1632,
    "group": "axiom",
+   "bone": "",
    "mount_z_m": 0.0
   },
   "SM_Axiom_Tail": {
    "fbx": "Characters/SM_Axiom_Tail.fbx",
    "material_slots": [
-    "M_Char_Black",
+    "M_Char_Visor",
     "M_Glow_Red"
    ],
    "bounds_m": [
-    0.26,
-    0.26,
-    1.73
+    0.16,
+    0.16,
+    0.085
    ],
-   "triangles": 4238,
+   "triangles": 888,
    "group": "axiom",
+   "bone": "",
    "mount_z_m": 0.0
   },
   "SM_AmmoCell": {
@@ -705,6 +940,1960 @@
    ],
    "triangles": 120,
    "group": "pickups",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Neck": {
+   "fbx": "Characters/SM_Operative_Neck.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.141,
+    0.167,
+    0.151
+   ],
+   "triangles": 1848,
+   "group": "operative",
+   "bone": "neck_01",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Midriff": {
+   "fbx": "Characters/SM_Operative_Midriff.fbx",
+   "material_slots": [
+    "M_Char_Hex",
+    "M_Char_Satin",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.21,
+    0.141,
+    0.321
+   ],
+   "triangles": 1804,
+   "group": "operative",
+   "bone": "spine_02",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Waist": {
+   "fbx": "Characters/SM_Operative_Waist.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.166,
+    0.283,
+    0.363
+   ],
+   "triangles": 2024,
+   "group": "operative",
+   "bone": "pelvis",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Shoulder_L": {
+   "fbx": "Characters/SM_Operative_Shoulder_L.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.128,
+    0.16,
+    0.139
+   ],
+   "triangles": 636,
+   "group": "operative",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_UpperArm_L": {
+   "fbx": "Characters/SM_Operative_UpperArm_L.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.231,
+    0.126,
+    0.14
+   ],
+   "triangles": 1352,
+   "group": "operative",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Forearm_L": {
+   "fbx": "Characters/SM_Operative_Forearm_L.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.229,
+    0.137,
+    0.137
+   ],
+   "triangles": 1736,
+   "group": "operative",
+   "bone": "lowerarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Thigh_L": {
+   "fbx": "Characters/SM_Operative_Thigh_L.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.377,
+    0.192,
+    0.199
+   ],
+   "triangles": 1352,
+   "group": "operative",
+   "bone": "thigh_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Shin_L": {
+   "fbx": "Characters/SM_Operative_Shin_L.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.429,
+    0.152,
+    0.144
+   ],
+   "triangles": 1712,
+   "group": "operative",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Boot_L": {
+   "fbx": "Characters/SM_Operative_Boot_L.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "operative",
+   "bone": "foot_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Glove_L": {
+   "fbx": "Characters/SM_Operative_Glove_L.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.08,
+    0.084,
+    0.016
+   ],
+   "triangles": 120,
+   "group": "operative",
+   "bone": "hand_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Shoulder_R": {
+   "fbx": "Characters/SM_Operative_Shoulder_R.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.128,
+    0.16,
+    0.139
+   ],
+   "triangles": 636,
+   "group": "operative",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_UpperArm_R": {
+   "fbx": "Characters/SM_Operative_UpperArm_R.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.231,
+    0.126,
+    0.14
+   ],
+   "triangles": 1352,
+   "group": "operative",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Forearm_R": {
+   "fbx": "Characters/SM_Operative_Forearm_R.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.229,
+    0.122,
+    0.124
+   ],
+   "triangles": 1736,
+   "group": "operative",
+   "bone": "lowerarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Thigh_R": {
+   "fbx": "Characters/SM_Operative_Thigh_R.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.377,
+    0.192,
+    0.199
+   ],
+   "triangles": 1352,
+   "group": "operative",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Shin_R": {
+   "fbx": "Characters/SM_Operative_Shin_R.fbx",
+   "material_slots": [
+    "M_Char_Satin",
+    "M_Glow_Yellow",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.429,
+    0.152,
+    0.144
+   ],
+   "triangles": 1712,
+   "group": "operative",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Boot_R": {
+   "fbx": "Characters/SM_Operative_Boot_R.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "operative",
+   "bone": "foot_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_Glove_R": {
+   "fbx": "Characters/SM_Operative_Glove_R.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.08,
+    0.084,
+    0.016
+   ],
+   "triangles": 120,
+   "group": "operative",
+   "bone": "hand_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Operative_ThighRing_R": {
+   "fbx": "Characters/SM_Operative_ThighRing_R.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Yellow",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.068,
+    0.048,
+    0.068
+   ],
+   "triangles": 888,
+   "group": "operative",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Jacket": {
+   "fbx": "Characters/SM_Vesper_Jacket.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Shirt",
+    "M_Char_Black",
+    "M_Char_SuitSilk"
+   ],
+   "bounds_m": [
+    0.344,
+    0.353,
+    0.46
+   ],
+   "triangles": 3268,
+   "group": "vesper",
+   "bone": "spine_05",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_JacketLower": {
+   "fbx": "Characters/SM_Vesper_JacketLower.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.308,
+    0.318,
+    0.372
+   ],
+   "triangles": 2172,
+   "group": "vesper",
+   "bone": "spine_02",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_JacketSkirt": {
+   "fbx": "Characters/SM_Vesper_JacketSkirt.fbx",
+   "material_slots": [
+    "M_Char_Suit"
+   ],
+   "bounds_m": [
+    0.221,
+    0.305,
+    0.424
+   ],
+   "triangles": 1008,
+   "group": "vesper",
+   "bone": "pelvis",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Sleeve_L": {
+   "fbx": "Characters/SM_Vesper_Sleeve_L.fbx",
+   "material_slots": [
+    "M_Char_Suit"
+   ],
+   "bounds_m": [
+    0.278,
+    0.14,
+    0.14
+   ],
+   "triangles": 1080,
+   "group": "vesper",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Cuff_L": {
+   "fbx": "Characters/SM_Vesper_Cuff_L.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Shirt"
+   ],
+   "bounds_m": [
+    0.259,
+    0.124,
+    0.124
+   ],
+   "triangles": 1800,
+   "group": "vesper",
+   "bone": "lowerarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Trouser_L": {
+   "fbx": "Characters/SM_Vesper_Trouser_L.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.434,
+    0.219,
+    0.215
+   ],
+   "triangles": 1232,
+   "group": "vesper",
+   "bone": "thigh_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_TrouserLow_L": {
+   "fbx": "Characters/SM_Vesper_TrouserLow_L.fbx",
+   "material_slots": [
+    "M_Char_Suit"
+   ],
+   "bounds_m": [
+    0.388,
+    0.16,
+    0.16
+   ],
+   "triangles": 1200,
+   "group": "vesper",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Boot_L": {
+   "fbx": "Characters/SM_Vesper_Boot_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "vesper",
+   "bone": "foot_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Sleeve_R": {
+   "fbx": "Characters/SM_Vesper_Sleeve_R.fbx",
+   "material_slots": [
+    "M_Char_Suit"
+   ],
+   "bounds_m": [
+    0.278,
+    0.14,
+    0.14
+   ],
+   "triangles": 1080,
+   "group": "vesper",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Cuff_R": {
+   "fbx": "Characters/SM_Vesper_Cuff_R.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Shirt"
+   ],
+   "bounds_m": [
+    0.259,
+    0.124,
+    0.124
+   ],
+   "triangles": 1800,
+   "group": "vesper",
+   "bone": "lowerarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Trouser_R": {
+   "fbx": "Characters/SM_Vesper_Trouser_R.fbx",
+   "material_slots": [
+    "M_Char_Suit",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.434,
+    0.219,
+    0.215
+   ],
+   "triangles": 1232,
+   "group": "vesper",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_TrouserLow_R": {
+   "fbx": "Characters/SM_Vesper_TrouserLow_R.fbx",
+   "material_slots": [
+    "M_Char_Suit"
+   ],
+   "bounds_m": [
+    0.388,
+    0.16,
+    0.16
+   ],
+   "triangles": 1200,
+   "group": "vesper",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Vesper_Boot_R": {
+   "fbx": "Characters/SM_Vesper_Boot_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "vesper",
+   "bone": "foot_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Neck": {
+   "fbx": "Characters/SM_Axiom_Neck.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Satin"
+   ],
+   "bounds_m": [
+    0.13,
+    0.16,
+    0.155
+   ],
+   "triangles": 1968,
+   "group": "axiom",
+   "bone": "neck_01",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Abdomen": {
+   "fbx": "Characters/SM_Axiom_Abdomen.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Satin",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.266,
+    0.297,
+    0.336
+   ],
+   "triangles": 2184,
+   "group": "axiom",
+   "bone": "spine_02",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Pelvis": {
+   "fbx": "Characters/SM_Axiom_Pelvis.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.159,
+    0.296,
+    0.385
+   ],
+   "triangles": 1176,
+   "group": "axiom",
+   "bone": "pelvis",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Pauldron_L": {
+   "fbx": "Characters/SM_Axiom_Pauldron_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.177,
+    0.2,
+    0.177
+   ],
+   "triangles": 960,
+   "group": "axiom",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_UpperArm_L": {
+   "fbx": "Characters/SM_Axiom_UpperArm_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.231,
+    0.133,
+    0.148
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Forearm_L": {
+   "fbx": "Characters/SM_Axiom_Forearm_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.229,
+    0.127,
+    0.133
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "lowerarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Thigh_L": {
+   "fbx": "Characters/SM_Axiom_Thigh_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.377,
+    0.216,
+    0.223
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "thigh_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Shin_L": {
+   "fbx": "Characters/SM_Axiom_Shin_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red",
+    "M_Char_Satin"
+   ],
+   "bounds_m": [
+    0.429,
+    0.16,
+    0.167
+   ],
+   "triangles": 1712,
+   "group": "axiom",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Boot_L": {
+   "fbx": "Characters/SM_Axiom_Boot_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 1104,
+   "group": "axiom",
+   "bone": "foot_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Glove_L": {
+   "fbx": "Characters/SM_Axiom_Glove_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.08,
+    0.084,
+    0.016
+   ],
+   "triangles": 120,
+   "group": "axiom",
+   "bone": "hand_l",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Pauldron_R": {
+   "fbx": "Characters/SM_Axiom_Pauldron_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.177,
+    0.2,
+    0.177
+   ],
+   "triangles": 960,
+   "group": "axiom",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_UpperArm_R": {
+   "fbx": "Characters/SM_Axiom_UpperArm_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.231,
+    0.133,
+    0.148
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Forearm_R": {
+   "fbx": "Characters/SM_Axiom_Forearm_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.229,
+    0.127,
+    0.133
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "lowerarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Thigh_R": {
+   "fbx": "Characters/SM_Axiom_Thigh_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.377,
+    0.216,
+    0.223
+   ],
+   "triangles": 1352,
+   "group": "axiom",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Shin_R": {
+   "fbx": "Characters/SM_Axiom_Shin_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red",
+    "M_Char_Satin"
+   ],
+   "bounds_m": [
+    0.429,
+    0.16,
+    0.167
+   ],
+   "triangles": 1712,
+   "group": "axiom",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Boot_R": {
+   "fbx": "Characters/SM_Axiom_Boot_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 1104,
+   "group": "axiom",
+   "bone": "foot_r",
+   "mount_z_m": 0.0
+  },
+  "SM_Axiom_Glove_R": {
+   "fbx": "Characters/SM_Axiom_Glove_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.08,
+    0.084,
+    0.016
+   ],
+   "triangles": 120,
+   "group": "axiom",
+   "bone": "hand_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Head": {
+   "fbx": "Characters/SM_BotHeavy_Head.fbx",
+   "material_slots": [
+    "M_Char_Patch",
+    "M_Char_Visor",
+    "M_Glow_Red",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.26,
+    0.252,
+    0.228
+   ],
+   "triangles": 1156,
+   "group": "bot_heavy",
+   "bone": "head",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Neck": {
+   "fbx": "Characters/SM_BotHeavy_Neck.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.137,
+    0.152,
+    0.144
+   ],
+   "triangles": 1440,
+   "group": "bot_heavy",
+   "bone": "neck_01",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Jacket": {
+   "fbx": "Characters/SM_BotHeavy_Jacket.fbx",
+   "material_slots": [
+    "M_Char_Patch",
+    "M_Char_Gunmetal",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.344,
+    0.353,
+    0.46
+   ],
+   "triangles": 3268,
+   "group": "bot_heavy",
+   "bone": "spine_05",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_JacketLower": {
+   "fbx": "Characters/SM_BotHeavy_JacketLower.fbx",
+   "material_slots": [
+    "M_Char_Patch",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.308,
+    0.318,
+    0.372
+   ],
+   "triangles": 2172,
+   "group": "bot_heavy",
+   "bone": "spine_02",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_JacketSkirt": {
+   "fbx": "Characters/SM_BotHeavy_JacketSkirt.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.221,
+    0.305,
+    0.424
+   ],
+   "triangles": 1008,
+   "group": "bot_heavy",
+   "bone": "pelvis",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Sleeve_L": {
+   "fbx": "Characters/SM_BotHeavy_Sleeve_L.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.278,
+    0.14,
+    0.14
+   ],
+   "triangles": 1080,
+   "group": "bot_heavy",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Cuff_L": {
+   "fbx": "Characters/SM_BotHeavy_Cuff_L.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.243,
+    0.124,
+    0.124
+   ],
+   "triangles": 1080,
+   "group": "bot_heavy",
+   "bone": "lowerarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Trouser_L": {
+   "fbx": "Characters/SM_BotHeavy_Trouser_L.fbx",
+   "material_slots": [
+    "M_Char_Patch",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.434,
+    0.219,
+    0.215
+   ],
+   "triangles": 1232,
+   "group": "bot_heavy",
+   "bone": "thigh_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_TrouserLow_L": {
+   "fbx": "Characters/SM_BotHeavy_TrouserLow_L.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.388,
+    0.16,
+    0.16
+   ],
+   "triangles": 1200,
+   "group": "bot_heavy",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Boot_L": {
+   "fbx": "Characters/SM_BotHeavy_Boot_L.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "bot_heavy",
+   "bone": "foot_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Sleeve_R": {
+   "fbx": "Characters/SM_BotHeavy_Sleeve_R.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.278,
+    0.14,
+    0.14
+   ],
+   "triangles": 1080,
+   "group": "bot_heavy",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Cuff_R": {
+   "fbx": "Characters/SM_BotHeavy_Cuff_R.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.243,
+    0.124,
+    0.124
+   ],
+   "triangles": 1080,
+   "group": "bot_heavy",
+   "bone": "lowerarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Trouser_R": {
+   "fbx": "Characters/SM_BotHeavy_Trouser_R.fbx",
+   "material_slots": [
+    "M_Char_Patch",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    0.434,
+    0.219,
+    0.215
+   ],
+   "triangles": 1232,
+   "group": "bot_heavy",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_TrouserLow_R": {
+   "fbx": "Characters/SM_BotHeavy_TrouserLow_R.fbx",
+   "material_slots": [
+    "M_Char_Patch"
+   ],
+   "bounds_m": [
+    0.388,
+    0.16,
+    0.16
+   ],
+   "triangles": 1200,
+   "group": "bot_heavy",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Boot_R": {
+   "fbx": "Characters/SM_BotHeavy_Boot_R.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "bot_heavy",
+   "bone": "foot_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotHeavy_Cannon": {
+   "fbx": "Characters/SM_BotHeavy_Cannon.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.11,
+    0.11,
+    0.117
+   ],
+   "triangles": 236,
+   "group": "bot_heavy",
+   "bone": "hand_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Head": {
+   "fbx": "Characters/SM_BotSpec_Head.fbx",
+   "material_slots": [
+    "M_Char_Visor",
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.27,
+    0.248,
+    0.208
+   ],
+   "triangles": 1068,
+   "group": "bot_spec",
+   "bone": "head",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Neck": {
+   "fbx": "Characters/SM_BotSpec_Neck.fbx",
+   "material_slots": [
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.131,
+    0.074,
+    0.066
+   ],
+   "triangles": 972,
+   "group": "bot_spec",
+   "bone": "neck_01",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Chest": {
+   "fbx": "Characters/SM_BotSpec_Chest.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.298,
+    0.34,
+    0.619
+   ],
+   "triangles": 1488,
+   "group": "bot_spec",
+   "bone": "spine_05",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Abdomen": {
+   "fbx": "Characters/SM_BotSpec_Abdomen.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.211,
+    0.224,
+    0.216
+   ],
+   "triangles": 1536,
+   "group": "bot_spec",
+   "bone": "spine_02",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Pelvis": {
+   "fbx": "Characters/SM_BotSpec_Pelvis.fbx",
+   "material_slots": [
+    "M_Char_Slate"
+   ],
+   "bounds_m": [
+    0.158,
+    0.303,
+    0.399
+   ],
+   "triangles": 544,
+   "group": "bot_spec",
+   "bone": "pelvis",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Shoulder_L": {
+   "fbx": "Characters/SM_BotSpec_Shoulder_L.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.417,
+    0.169,
+    0.139
+   ],
+   "triangles": 232,
+   "group": "bot_spec",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_UpperArm_L": {
+   "fbx": "Characters/SM_BotSpec_UpperArm_L.fbx",
+   "material_slots": [
+    "M_Char_Slate"
+   ],
+   "bounds_m": [
+    0.231,
+    0.13,
+    0.136
+   ],
+   "triangles": 1320,
+   "group": "bot_spec",
+   "bone": "upperarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Forearm_L": {
+   "fbx": "Characters/SM_BotSpec_Forearm_L.fbx",
+   "material_slots": [
+    "M_Char_Slate"
+   ],
+   "bounds_m": [
+    0.229,
+    0.127,
+    0.128
+   ],
+   "triangles": 1320,
+   "group": "bot_spec",
+   "bone": "lowerarm_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Thigh_L": {
+   "fbx": "Characters/SM_BotSpec_Thigh_L.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.377,
+    0.216,
+    0.223
+   ],
+   "triangles": 1352,
+   "group": "bot_spec",
+   "bone": "thigh_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Shin_L": {
+   "fbx": "Characters/SM_BotSpec_Shin_L.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.308,
+    0.155,
+    0.163
+   ],
+   "triangles": 1352,
+   "group": "bot_spec",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Knee_L": {
+   "fbx": "Characters/SM_BotSpec_Knee_L.fbx",
+   "material_slots": [
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.033,
+    0.017,
+    0.033
+   ],
+   "triangles": 124,
+   "group": "bot_spec",
+   "bone": "calf_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Boot_L": {
+   "fbx": "Characters/SM_BotSpec_Boot_L.fbx",
+   "material_slots": [
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "bot_spec",
+   "bone": "foot_l",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Shoulder_R": {
+   "fbx": "Characters/SM_BotSpec_Shoulder_R.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.414,
+    0.171,
+    0.154
+   ],
+   "triangles": 232,
+   "group": "bot_spec",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_UpperArm_R": {
+   "fbx": "Characters/SM_BotSpec_UpperArm_R.fbx",
+   "material_slots": [
+    "M_Char_Slate"
+   ],
+   "bounds_m": [
+    0.231,
+    0.13,
+    0.136
+   ],
+   "triangles": 1320,
+   "group": "bot_spec",
+   "bone": "upperarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Forearm_R": {
+   "fbx": "Characters/SM_BotSpec_Forearm_R.fbx",
+   "material_slots": [
+    "M_Char_Slate"
+   ],
+   "bounds_m": [
+    0.229,
+    0.127,
+    0.128
+   ],
+   "triangles": 1320,
+   "group": "bot_spec",
+   "bone": "lowerarm_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Thigh_R": {
+   "fbx": "Characters/SM_BotSpec_Thigh_R.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.377,
+    0.216,
+    0.223
+   ],
+   "triangles": 1352,
+   "group": "bot_spec",
+   "bone": "thigh_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Shin_R": {
+   "fbx": "Characters/SM_BotSpec_Shin_R.fbx",
+   "material_slots": [
+    "M_Char_Slate",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.308,
+    0.155,
+    0.163
+   ],
+   "triangles": 1352,
+   "group": "bot_spec",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Knee_R": {
+   "fbx": "Characters/SM_BotSpec_Knee_R.fbx",
+   "material_slots": [
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.033,
+    0.017,
+    0.033
+   ],
+   "triangles": 124,
+   "group": "bot_spec",
+   "bone": "calf_r",
+   "mount_z_m": 0.0
+  },
+  "SM_BotSpec_Boot_R": {
+   "fbx": "Characters/SM_BotSpec_Boot_R.fbx",
+   "material_slots": [
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.176,
+    0.274,
+    0.119
+   ],
+   "triangles": 996,
+   "group": "bot_spec",
+   "bone": "foot_r",
+   "mount_z_m": 0.0
+  },
+  "SM_ArcCarbine_Mag": {
+   "fbx": "Characters/SM_ArcCarbine_Mag.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_Black",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.101,
+    0.054,
+    0.156
+   ],
+   "triangles": 228,
+   "group": "carbine",
+   "mount_z_m": 0.0
+  },
+  "SM_ArcCarbine_Bolt": {
+   "fbx": "Characters/SM_ArcCarbine_Bolt.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_Black"
+   ],
+   "bounds_m": [
+    0.042,
+    0.031,
+    0.016
+   ],
+   "triangles": 328,
+   "group": "carbine",
+   "mount_z_m": 0.0
+  },
+  "SM_FP_Glove_R": {
+   "fbx": "Characters/SM_FP_Glove_R.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.268,
+    0.204,
+    0.418
+   ],
+   "triangles": 5212,
+   "group": "gloves",
+   "mount_z_m": 0.0
+  },
+  "SM_FP_Glove_L": {
+   "fbx": "Characters/SM_FP_Glove_L.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Char_Satin",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.268,
+    0.233,
+    0.445
+   ],
+   "triangles": 4676,
+   "group": "gloves",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Barrier_S0": {
+   "fbx": "Characters/SM_Cover_Barrier_S0.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    2.0,
+    0.6,
+    1.15
+   ],
+   "triangles": 240,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Barrier_S1": {
+   "fbx": "Characters/SM_Cover_Barrier_S1.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    2.0,
+    0.6,
+    0.96
+   ],
+   "triangles": 160,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Barrier_S2": {
+   "fbx": "Characters/SM_Cover_Barrier_S2.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    2.0,
+    0.6,
+    0.517
+   ],
+   "triangles": 200,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Barrier_S3": {
+   "fbx": "Characters/SM_Cover_Barrier_S3.fbx",
+   "material_slots": [
+    "M_Char_Concrete"
+   ],
+   "bounds_m": [
+    2.153,
+    0.762,
+    0.335
+   ],
+   "triangles": 1512,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Crates_S0": {
+   "fbx": "Characters/SM_Cover_Crates_S0.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    1.821,
+    0.912,
+    1.2
+   ],
+   "triangles": 756,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Crates_S1": {
+   "fbx": "Characters/SM_Cover_Crates_S1.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    1.821,
+    1.009,
+    1.2
+   ],
+   "triangles": 688,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Crates_S2": {
+   "fbx": "Characters/SM_Cover_Crates_S2.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    2.008,
+    0.892,
+    0.904
+   ],
+   "triangles": 392,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Crates_S3": {
+   "fbx": "Characters/SM_Cover_Crates_S3.fbx",
+   "material_slots": [
+    "M_Char_Wood"
+   ],
+   "bounds_m": [
+    1.95,
+    0.994,
+    0.304
+   ],
+   "triangles": 1512,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Cabinet_S0": {
+   "fbx": "Characters/SM_Cover_Cabinet_S0.fbx",
+   "material_slots": [
+    "M_Char_Steel",
+    "M_Char_Gunmetal",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    1.632,
+    0.734,
+    1.217
+   ],
+   "triangles": 336,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Cabinet_S1": {
+   "fbx": "Characters/SM_Cover_Cabinet_S1.fbx",
+   "material_slots": [
+    "M_Char_Steel",
+    "M_Char_Gunmetal",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    1.632,
+    0.734,
+    1.217
+   ],
+   "triangles": 464,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Cabinet_S2": {
+   "fbx": "Characters/SM_Cover_Cabinet_S2.fbx",
+   "material_slots": [
+    "M_Char_Steel",
+    "M_Char_Gunmetal",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    0.475,
+    0.734,
+    0.247
+   ],
+   "triangles": 64,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Cover_Cabinet_S3": {
+   "fbx": "Characters/SM_Cover_Cabinet_S3.fbx",
+   "material_slots": [
+    "M_Char_Steel"
+   ],
+   "bounds_m": [
+    1.776,
+    0.879,
+    0.315
+   ],
+   "triangles": 1512,
+   "group": "cover",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_Stall": {
+   "fbx": "Characters/SM_Market_Stall.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_Gunmetal",
+    "M_Char_FabricTeal",
+    "M_Char_FabricYellow",
+    "M_Glow_Warm"
+   ],
+   "bounds_m": [
+    2.5,
+    1.609,
+    2.4
+   ],
+   "triangles": 1972,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_Awning_Red": {
+   "fbx": "Characters/SM_Market_Awning_Red.fbx",
+   "material_slots": [
+    "M_Char_FabricRed"
+   ],
+   "bounds_m": [
+    2.7,
+    1.891,
+    0.591
+   ],
+   "triangles": 1080,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_Awning_Teal": {
+   "fbx": "Characters/SM_Market_Awning_Teal.fbx",
+   "material_slots": [
+    "M_Char_FabricTeal"
+   ],
+   "bounds_m": [
+    2.7,
+    1.891,
+    0.591
+   ],
+   "triangles": 1080,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_Awning_Yellow": {
+   "fbx": "Characters/SM_Market_Awning_Yellow.fbx",
+   "material_slots": [
+    "M_Char_FabricYellow"
+   ],
+   "bounds_m": [
+    2.7,
+    1.891,
+    0.591
+   ],
+   "triangles": 1080,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_LanternString": {
+   "fbx": "Characters/SM_Market_LanternString.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Warm",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    10.0,
+    0.24,
+    0.935
+   ],
+   "triangles": 4400,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_CrateStack": {
+   "fbx": "Characters/SM_Market_CrateStack.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_FabricRed"
+   ],
+   "bounds_m": [
+    1.65,
+    0.612,
+    0.8
+   ],
+   "triangles": 432,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Market_BladeSign": {
+   "fbx": "Characters/SM_Market_BladeSign.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Red",
+    "M_Glow_Yellow"
+   ],
+   "bounds_m": [
+    0.11,
+    1.2,
+    2.6
+   ],
+   "triangles": 132,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Overpass_Deck": {
+   "fbx": "Characters/SM_Overpass_Deck.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Glow_Amber",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    10.0,
+    12.0,
+    2.75
+   ],
+   "triangles": 564,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Overpass_Pillar": {
+   "fbx": "Characters/SM_Overpass_Pillar.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Char_Gunmetal",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    2.0,
+    2.0,
+    6.6
+   ],
+   "triangles": 336,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_TrafficLight": {
+   "fbx": "Characters/SM_TrafficLight.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_Black",
+    "M_Glow_Red"
+   ],
+   "bounds_m": [
+    0.38,
+    3.64,
+    5.56
+   ],
+   "triangles": 1000,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_CarWreck": {
+   "fbx": "Characters/SM_CarWreck.fbx",
+   "material_slots": [
+    "M_Char_PaintRed",
+    "M_Char_Visor",
+    "M_Glow_White",
+    "M_Glow_Red",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    4.37,
+    1.95,
+    1.5
+   ],
+   "triangles": 1100,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_JerseyRow": {
+   "fbx": "Characters/SM_JerseyRow.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    3.0,
+    0.6,
+    0.875
+   ],
+   "triangles": 228,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Alley_Dumpster": {
+   "fbx": "Characters/SM_Alley_Dumpster.fbx",
+   "material_slots": [
+    "M_Char_Olive",
+    "M_Char_Rust",
+    "M_Char_Rubber"
+   ],
+   "bounds_m": [
+    2.0,
+    1.2,
+    1.441
+   ],
+   "triangles": 784,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Alley_FireEscape": {
+   "fbx": "Characters/SM_Alley_FireEscape.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    3.03,
+    1.215,
+    4.125
+   ],
+   "triangles": 476,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Alley_WallLamp": {
+   "fbx": "Characters/SM_Alley_WallLamp.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Warm"
+   ],
+   "bounds_m": [
+    0.3,
+    0.17,
+    0.2
+   ],
+   "triangles": 120,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Alley_PipeRun": {
+   "fbx": "Characters/SM_Alley_PipeRun.fbx",
+   "material_slots": [
+    "M_Char_Rust",
+    "M_Char_Steel",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    3.0,
+    0.34,
+    0.6
+   ],
+   "triangles": 444,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Alley_SteamVent": {
+   "fbx": "Characters/SM_Alley_SteamVent.fbx",
+   "material_slots": [
+    "M_Char_Gunmetal",
+    "M_Char_Black",
+    "M_Glow_Amber"
+   ],
+   "bounds_m": [
+    0.54,
+    0.54,
+    0.46
+   ],
+   "triangles": 420,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Tower_CurtainBay": {
+   "fbx": "Characters/SM_Tower_CurtainBay.fbx",
+   "material_slots": [
+    "M_Char_Glass",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    3.08,
+    0.3,
+    4.0
+   ],
+   "triangles": 444,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Tower_CurtainBayLit": {
+   "fbx": "Characters/SM_Tower_CurtainBayLit.fbx",
+   "material_slots": [
+    "M_Glow_Window",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    3.08,
+    0.3,
+    4.0
+   ],
+   "triangles": 444,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Tower_Podium": {
+   "fbx": "Characters/SM_Tower_Podium.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Char_Visor",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    3.0,
+    0.575,
+    6.0
+   ],
+   "triangles": 132,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Plaza_Planter": {
+   "fbx": "Characters/SM_Plaza_Planter.fbx",
+   "material_slots": [
+    "M_Char_Concrete",
+    "M_Char_Rubber",
+    "M_Char_Wood",
+    "M_Char_Leaf"
+   ],
+   "bounds_m": [
+    3.0,
+    3.0,
+    3.825
+   ],
+   "triangles": 1092,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Plaza_Bench": {
+   "fbx": "Characters/SM_Plaza_Bench.fbx",
+   "material_slots": [
+    "M_Char_Wood",
+    "M_Char_Gunmetal"
+   ],
+   "bounds_m": [
+    2.0,
+    0.5,
+    0.495
+   ],
+   "triangles": 324,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Plaza_AdScreen": {
+   "fbx": "Characters/SM_Plaza_AdScreen.fbx",
+   "material_slots": [
+    "M_Char_Black",
+    "M_Glow_Magenta",
+    "M_Glow_Cyan"
+   ],
+   "bounds_m": [
+    7.0,
+    0.46,
+    4.0
+   ],
+   "triangles": 132,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Plaza_Steps": {
+   "fbx": "Characters/SM_Plaza_Steps.fbx",
+   "material_slots": [
+    "M_Char_Concrete"
+   ],
+   "bounds_m": [
+    10.0,
+    1.5,
+    0.54
+   ],
+   "triangles": 324,
+   "group": "streetprops",
+   "mount_z_m": 0.0
+  },
+  "SM_Plaza_Paving": {
+   "fbx": "Characters/SM_Plaza_Paving.fbx",
+   "material_slots": [
+    "M_Char_Paving",
+    "M_Char_Concrete"
+   ],
+   "bounds_m": [
+    10.0,
+    10.0,
+    0.205
+   ],
+   "triangles": 180,
+   "group": "streetprops",
    "mount_z_m": 0.0
   }
  }

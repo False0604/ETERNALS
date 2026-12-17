@@ -45,6 +45,30 @@ MATS = {
     "M_Glow_Blue":       {"kind": "emissive", "color": (0.15, 0.45, 1.0), "emit": 10.0},
     "M_Glow_Core":       {"kind": "emissive", "color": (0.35, 1.0, 0.85), "emit": 25.0},
     "M_Glow_White":      {"kind": "emissive", "color": (1.0, 1.0, 1.0), "emit": 8.0},
+    # iteration 2 (concept sheets in References/characters)
+    "M_Char_Satin":      {"kind": "surface", "color": (0.03, 0.031, 0.034), "rough": 0.38, "metal": 0.35},
+    "M_Char_Visor":      {"kind": "surface", "color": (0.008, 0.009, 0.012), "rough": 0.08, "metal": 0.6},
+    "M_Char_Hex":        {"kind": "surface", "color": (0.09, 0.095, 0.1), "rough": 0.55, "metal": 0.7},
+    "M_Char_Gold":       {"kind": "surface", "color": (0.78, 0.58, 0.24), "rough": 0.28, "metal": 1.0},
+    "M_Char_Chrome":     {"kind": "surface", "color": (0.62, 0.63, 0.66), "rough": 0.12, "metal": 1.0},
+    "M_Char_Suit":       {"kind": "surface", "color": (0.018, 0.018, 0.02), "rough": 0.42, "metal": 0.0},
+    "M_Char_SuitSilk":   {"kind": "surface", "color": (0.022, 0.022, 0.026), "rough": 0.18, "metal": 0.0},
+    "M_Char_Shirt":      {"kind": "surface", "color": (0.16, 0.16, 0.17), "rough": 0.7, "metal": 0.0},
+    "M_Char_Patch":      {"kind": "surface", "color": (0.035, 0.03, 0.026), "rough": 0.6, "metal": 0.25},
+    "M_Char_Slate":      {"kind": "surface", "color": (0.11, 0.12, 0.13), "rough": 0.45, "metal": 0.5},
+    "M_Char_Concrete":   {"kind": "surface", "color": (0.36, 0.35, 0.33), "rough": 0.85, "metal": 0.0},
+    "M_Char_Wood":       {"kind": "surface", "color": (0.32, 0.22, 0.12), "rough": 0.75, "metal": 0.0},
+    "M_Char_Steel":      {"kind": "surface", "color": (0.2, 0.24, 0.26), "rough": 0.45, "metal": 0.8},
+    # street props (iteration 2)
+    "M_Char_FabricRed":    {"kind": "surface", "color": (0.42, 0.04, 0.035), "rough": 0.85, "metal": 0.0},
+    "M_Char_FabricTeal":   {"kind": "surface", "color": (0.02, 0.22, 0.24), "rough": 0.85, "metal": 0.0},
+    "M_Char_FabricYellow": {"kind": "surface", "color": (0.5, 0.36, 0.05), "rough": 0.85, "metal": 0.0},
+    "M_Char_PaintRed":     {"kind": "surface", "color": (0.25, 0.03, 0.03), "rough": 0.35, "metal": 0.6},
+    "M_Char_Glass":        {"kind": "surface", "color": (0.025, 0.03, 0.04), "rough": 0.14, "metal": 0.45},
+    "M_Char_Leaf":         {"kind": "surface", "color": (0.03, 0.08, 0.04), "rough": 0.8, "metal": 0.0},
+    "M_Char_Paving":       {"kind": "surface", "color": (0.12, 0.12, 0.13), "rough": 0.7, "metal": 0.0},
+    "M_Glow_Warm":         {"kind": "emissive", "color": (1.0, 0.55, 0.22), "emit": 6.0},
+    "M_Glow_Window":       {"kind": "emissive", "color": (0.85, 0.82, 0.7), "emit": 1.6},
 }
 
 
@@ -165,11 +189,12 @@ def join(objs, name):
         n = s.material.name
         remap[i] = seen.setdefault(n, len(seen))
     mats = list(seen.keys())
-    for p in o.data.polygons:
-        p.material_index = remap[p.material_index]
-    o.data.materials.clear()
+    idx = [remap[p.material_index] for p in o.data.polygons]
+    o.data.materials.clear()            # Blender 5 resets face material indices here, so restore them after
     for n in mats:
         o.data.materials.append(bpy.data.materials[n])
+    for p, i in zip(o.data.polygons, idx):
+        p.material_index = i
     return o
 
 
@@ -499,6 +524,29 @@ def build_pickups():
             join(barricade, "SM_Barricade")]
 
 
+# ------------------------------------------------------------------ iteration 2 (heroes.py)
+sys.path.insert(0, HERE)
+import body_parts  # noqa: E402
+import heroes  # noqa: E402
+
+heroes.setup(join, box, cyl, sphere, torus, limb, mirror_y)
+HUMANOIDS = {"operative": heroes.build_operative, "vesper": heroes.build_vesper, "axiom": heroes.build_axiom,
+             "bot_heavy": heroes.build_heavy_bot, "bot_spec": heroes.build_specialist_bot}
+for _g, _fn in HUMANOIDS.items():
+    ASSETS[_g] = _fn
+ASSETS["sentry"] = heroes.build_sentry2
+ASSETS["bastion"] = heroes.build_bastion2
+ASSETS["carbine"] = heroes.build_carbine2
+ASSETS["gloves"] = heroes.build_gloves
+ASSETS["cover"] = heroes.build_cover
+import streetprops  # noqa: E402
+
+streetprops.setup(join, box, cyl, sphere, torus, limb)
+ASSETS["streetprops"] = streetprops.build_all
+ASSETS.pop("heavy", None)      # the heavy and specialist are humanoid bots now (bot_heavy, bot_spec);
+                               # the specialist group stays for SM_ShieldDome
+
+
 # ------------------------------------------------------------------ export and preview
 def export(o, info):
     os.makedirs(OUT, exist_ok=True)
@@ -555,6 +603,80 @@ def render(objs, name):
         bpy.data.objects.remove(o)
 
 
+def _bake(o):
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+
+
+def run_humanoid(g, info):
+    body_parts.PARTS.clear()
+    extra = ASSETS[g]() or []
+    parts = list(body_parts.PARTS)
+    for o in parts:
+        _bake(o)
+        body_parts.to_bone_space(o)
+        export(o, info)
+        info[o.name]["group"] = g
+        info[o.name]["bone"] = o["bone"]
+        info[o.name]["mount_z_m"] = 0.0
+        body_parts.to_body_space(o)
+    for o in extra:
+        export(o, info)
+        info[o.name]["group"] = g
+        info[o.name]["bone"] = ""
+        info[o.name]["mount_z_m"] = 0.0
+        o.location = (0.6, 0.6, 1.0 if o.name.endswith("Tail") else 1.5)
+    man = body_parts.import_mannequin("M_Char_Suit" if g in ("vesper", "bot_heavy") else "M_Char_Satin")
+    keep = []
+    if man:
+        body, new = man
+        for o in new:
+            if o.type == "MESH" and not o.name.endswith("LOD0") and "LOD" in o.name:
+                o.hide_render = True
+            elif o.type == "MESH":
+                keep.append(o)
+    render_figure(g)
+    print(f"[chars] {g}: {[o.name for o in parts + extra]}")
+
+
+def render_figure(name):
+    """Full-body 3/4 view of a humanoid on the mannequin, with the light lines visible."""
+    scn = bpy.context.scene
+    try:
+        scn.render.engine = "BLENDER_EEVEE"
+    except TypeError:
+        scn.render.engine = "BLENDER_EEVEE_NEXT"
+    scn.render.resolution_x, scn.render.resolution_y = 900, 1300
+    world = bpy.data.worlds.new("w")
+    world.use_nodes = True
+    world.node_tree.nodes["Background"].inputs[0].default_value = (0.03, 0.04, 0.05, 1)
+    scn.world = world
+    try:
+        scn.view_settings.view_transform = "AgX"
+    except TypeError:
+        pass
+    for m in bpy.data.materials:
+        if m.name.startswith("M_Glow") and m.use_nodes:
+            b = m.node_tree.nodes.get("Principled BSDF")
+            if b:
+                b.inputs["Emission Strength"].default_value = MATS[m.name]["emit"] * 0.5
+    bpy.ops.object.camera_add(location=(1.15, -2.75, 1.25))
+    cam = bpy.context.object
+    cam.data.lens = 50
+    cam.rotation_euler = (Vector((0, 0, 0.95)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    scn.camera = cam
+    for loc, e in (((-2.0, -2.5, 3.0), 350), ((2.5, 1.5, 2.0), 250), ((0, 2.5, 1.5), 300)):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        L = bpy.context.object
+        L.data.energy = e
+        L.data.size = 2.0
+        L.rotation_euler = (Vector((0, 0, 1.0)) - L.location).to_track_quat("-Z", "Y").to_euler()
+    scn.render.filepath = os.path.join(RENDERS, name + ".png")
+    bpy.ops.render.render(write_still=True)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     groups = argv or list(ASSETS)
@@ -562,6 +684,9 @@ def main():
     info = json.load(open(info_path)).get("assets", {}) if os.path.exists(info_path) else {}
     for g in groups:
         reset()
+        if g in HUMANOIDS:
+            run_humanoid(g, info)
+            continue
         objs = ASSETS[g]()
         # preview with parts placed where Unreal mounts them
         offsets = {"SM_Sentry_Torso": 0.62, "SM_Scout_Torso": 0.42, "SM_Striker_Torso": 0.0,
@@ -572,7 +697,17 @@ def main():
             info[o.name]["mount_z_m"] = offsets.get(o.name, 0.0)
         for o in objs:
             o.location.z += offsets.get(o.name, 0.0)
-        if g in ("operative", "vesper", "axiom", "pickups"):
+        if g == "streetprops":
+            for i, o in enumerate(objs):
+                o.location.x += (i % 6) * 12.0
+                o.location.y += (i // 6) * 14.0
+        if g == "cover":
+            for i, o in enumerate(objs):
+                o.location.x += (i % 4 - 1.5) * 2.6
+                o.location.y += (i // 4) * 2.0
+        if g == "gloves":
+            pass
+        if g in ("pickups",):
             for i, o in enumerate(objs):
                 o.location.x += 0 if g != "pickups" else 0
                 o.location.y += (i - len(objs) / 2) * (0.5 if g != "pickups" else 1.6)
