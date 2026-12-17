@@ -10,7 +10,8 @@ better every level (learn). At difficulty d:
   level progress / s  (0.5 + a) / (200 * d^0.6)   so an average player needs about 200 s at d = 1
   hit chance          (0.1 + 0.55 a) / d^0.2
   kills per minute    3 (0.5 + a) / d^0.5
-A death respawns the player with full health and costs 10 % of level progress.
+A death respawns the player with the health the level started with (at least 25), like the game,
+and costs 10 % of level progress.
 Health carries over between levels with +15 at each level end, like the game.
 
 The game checks every 45 s, on each death and at level end, and sends its
@@ -54,14 +55,15 @@ def _dpm(d: float, e: float) -> float:
 
 
 def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, fixed_d: float = 1.0,
-                  shift: tuple[int, float] | None = None, checks: list | None = None) -> list[dict]:
+                  shift: tuple[int, float] | None = None, checks: list | None = None,
+                  trace: list | None = None) -> list[dict]:
     """One simulated campaign. Returns one record per level.
     fixed_d: difficulty for the "fixed" policy. shift: (level, delta) adds delta to aim and evasion
     from that level on (fatigue or a sudden jump in skill). checks: if a list is given, every model
     answer is appended to it with the belief the model held before the sample (ai/ue_report.py)."""
     a, e, r, learn, mob = ARCHETYPES[archetype]
     rng = np.random.default_rng(seed)
-    model = UEDirector(seed=seed + 50_000)
+    model = UEDirector(seed=seed + 50_000, trace=trace)
     rules = RulesDirector()
     d = fixed_d if policy == "fixed" else 1.0
     health = MAX_HEALTH
@@ -106,7 +108,7 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
                                  "damage": round(dmg * 0.5, 1), "died": died})
             if died:
                 c["deaths"] += 1
-                health = MAX_HEALTH
+                health = max(start_health, 25.0)   # like the game: the level's start health, at least 25
                 progress = max(0.0, progress + rate * dt - 0.1)
             else:
                 health -= dmg
@@ -114,9 +116,10 @@ def play_campaign(archetype: str, policy: str, seed: int, levels: int = LEVELS, 
             finished = progress >= 1.0
             kind = "death" if died else ("level_end" if finished else "check")
             if policy == "model":
-                before = model.bandit.belief()
+                before = model.flow_belief()
                 ans = model.sample(c | {"kind": kind, "level": level, "difficulty": round(d, 3),
-                                        "max_health": MAX_HEALTH, "ambushes": ambushes})
+                                        "max_health": MAX_HEALTH, "ambushes": ambushes,
+                                        "health_start": start_health, "health_end": health})
                 if checks is not None:
                     checks.append({"level": level, "kind": kind, "played": ans["played_tier"],
                                    "p_flow": before[ans["played_tier"] - 1], "direction": ans["direction"],

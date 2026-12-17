@@ -11,10 +11,10 @@
     1,
     1,
     1,
-    2,
-    2,
-    2,
-    2
+    1,
+    1,
+    1,
+    1
    ],
    "oracle_difficulty": [
     0.7,
@@ -23,68 +23,68 @@
     0.7,
     0.7,
     0.7,
-    0.85,
-    0.85,
-    0.85,
-    0.85
+    0.7,
+    0.7,
+    0.7,
+    0.7
    ],
-   "oracle_flow": 0.863,
+   "oracle_flow": 0.727,
    "model": {
     "flow": [
-     0.762,
-     0.728,
-     0.796
+     0.457,
+     0.417,
+     0.497
     ],
-    "tier_accuracy": 0.538,
-    "within_one_tier": 0.943,
-    "regret": 0.116,
-    "deaths_per_level": 0.2,
+    "tier_accuracy": 0.487,
+    "within_one_tier": 0.948,
+    "regret": 0.189,
+    "deaths_per_level": 0.542,
     "difficulty_by_level": [
      0.924,
-     0.811,
-     0.776,
-     0.765,
-     0.765,
-     0.782,
-     0.789,
-     0.798,
-     0.821,
-     0.834
+     0.81,
+     0.775,
+     0.756,
+     0.752,
+     0.749,
+     0.751,
+     0.777,
+     0.785,
+     0.792
     ]
    },
    "rules": {
     "flow": [
-     0.173,
-     0.143,
-     0.204
+     0.008,
+     0.001,
+     0.016
     ],
     "tier_accuracy": 0.0,
-    "within_one_tier": 0.35,
-    "regret": 0.498,
-    "deaths_per_level": 0.613,
+    "within_one_tier": 0.0,
+    "regret": 0.68,
+    "deaths_per_level": 1.935,
     "difficulty_by_level": [
      1.024,
-     1.073,
-     1.063,
-     1.063,
-     1.067,
-     1.07,
-     1.076,
-     1.083,
-     1.088,
-     1.093
+     1.066,
+     1.034,
+     1.019,
+     1.015,
+     1.018,
+     1.022,
+     1.028,
+     1.036,
+     1.043
     ]
    },
    "fixed": {
     "flow": [
-     0.385,
-     0.346,
-     0.424
+     0.028,
+     0.015,
+     0.042
     ],
     "tier_accuracy": 0.0,
-    "within_one_tier": 0.4,
-    "regret": 0.47,
-    "deaths_per_level": 0.482,
+    "within_one_tier": 0.0,
+    "regret": 0.68,
+    "deaths_per_level": 1.642,
     "difficulty_by_level": [
      1.0,
      1.0,
@@ -105,82 +105,82 @@
     2,
     2,
     2,
-    3,
-    3,
     2,
-    3,
-    3,
-    3
+    2,
+    2,
+    2,
+    2,
+    2
    ],
    "oracle_difficulty": [
     1.0,
     0.85,
     0.85,
     0.85,
-    1.0,
-    1.0,
     0.85,
-    1.0,
-    1.0,
-    1.0
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
    ],
-   "oracle_flow": 0.873,
+   "oracle_flow": 0.753,
    "model": {
     "flow": [
-     0.792,
-     0.759,
-     0.824
+     0.538,
+     0.498,
+     0.578
     ],
-    "tier_accuracy": 0.572,
+    "tier_accuracy": 0.488,
     "within_one_tier": 0.988,
-    "regret": 0.089,
-    "deaths_per_level": 0.19,
+    "regret": 0.207,
+    "deaths_per_level": 0.473,
     "difficulty_by_level": [
      0.979,
      0.934,
-     0.924,
-     0.927,
-     0.936,
-     0.946,
-     0.963,
-     0.967,
-     0.976,
-     0.994
+     0.923,
+     0.922,
+     0.92,
+     0.917,
+     0.925,
+     0.921,
+     0.918,
+     0.92
     ]
    },
    "rules": {
     "flow": [
-     0.438,
-     0.399,
-     0.478
+     0.17,
+     0.14,
+     0.2
     ],
     "tier_accuracy": 0.1,
-    "within_one_tier": 0.6,
-    "regret": 0.423,
-    "deaths_per_level": 0.475,
+    "within_one_tier": 0.1,
+    "regret": 0.633,
+    "deaths_per_level": 1.352,
     "difficulty_by_level": [
      1.049,
      1.203,
-     1.196,
      1.191,
-     1.186,
-     1.189,
-     1.188,
-     1.192,
-     1.195,
-     1.199
+     1.17,
+     1.161,
+     1.153,
+     1.151,
+     1.152,
+     1.152,
+     1.157
     ]
    },
    "fixed": {
     "flow": [
-     0.77,
-     0.736,
-     0.804
+     0.382,
+     0.343,
+     0.421
     ],
-    "tier_accuracy": 0.6,
+    "tier_accuracy": 0.1,
     "within_one_tier": 1.0,
-    "regret": 0.103,
-    "deaths_per_level": 0.23,
+    "regret": 0.362,
+    "deaths_per_level": 0.718,
     "difficulty_by_level": [
      1.0,
      1.0,
@@ -200,71 +200,71 @@
     4,
     4,
     4,
-    5,
+    4,
     3,
-    4,
-    4,
-    4,
-    4,
-    4
+    3,
+    3,
+    3,
+    3,
+    3
    ],
    "oracle_difficulty": [
     1.2,
     1.2,
     1.2,
-    1.4,
+    1.2,
     1.0,
-    1.2,
-    1.2,
-    1.2,
-    1.2,
-    1.2
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
    ],
-   "oracle_flow": 0.853,
+   "oracle_flow": 0.722,
    "model": {
     "flow": [
-     0.76,
-     0.726,
-     0.794
+     0.568,
+     0.529,
+     0.608
     ],
-    "tier_accuracy": 0.457,
-    "within_one_tier": 0.912,
-    "regret": 0.149,
-    "deaths_per_level": 0.143,
+    "tier_accuracy": 0.193,
+    "within_one_tier": 0.887,
+    "regret": 0.264,
+    "deaths_per_level": 0.357,
     "difficulty_by_level": [
      1.003,
      1.044,
      1.089,
      1.132,
      1.197,
-     1.226,
-     1.228,
-     1.236,
-     1.231,
-     1.235
+     1.223,
+     1.214,
+     1.206,
+     1.185,
+     1.175
     ]
    },
    "rules": {
     "flow": [
-     0.742,
-     0.707,
-     0.777
+     0.4,
+     0.361,
+     0.439
     ],
-    "tier_accuracy": 0.108,
-    "within_one_tier": 0.902,
-    "regret": 0.236,
-    "deaths_per_level": 0.253,
+    "tier_accuracy": 0.017,
+    "within_one_tier": 0.553,
+    "regret": 0.467,
+    "deaths_per_level": 0.708,
     "difficulty_by_level": [
      1.072,
      1.32,
      1.344,
-     1.334,
-     1.326,
-     1.328,
-     1.329,
-     1.327,
-     1.33,
-     1.332
+     1.333,
+     1.32,
+     1.31,
+     1.305,
+     1.305,
+     1.306,
+     1.306
     ]
    },
    "fixed": {
@@ -273,9 +273,9 @@
      0.561,
      0.639
     ],
-    "tier_accuracy": 0.1,
-    "within_one_tier": 0.9,
-    "regret": 0.247,
+    "tier_accuracy": 0.6,
+    "within_one_tier": 1.0,
+    "regret": 0.117,
     "deaths_per_level": 0.007,
     "difficulty_by_level": [
      1.0,
@@ -297,10 +297,10 @@
     3,
     2,
     2,
-    3,
     2,
     2,
-    3,
+    2,
+    2,
     2,
     2
    ],
@@ -309,70 +309,70 @@
     1.0,
     0.85,
     0.85,
-    1.0,
     0.85,
     0.85,
-    1.0,
+    0.85,
+    0.85,
     0.85,
     0.85
    ],
-   "oracle_flow": 0.882,
+   "oracle_flow": 0.71,
    "model": {
     "flow": [
-     0.778,
-     0.745,
-     0.812
+     0.553,
+     0.514,
+     0.593
     ],
-    "tier_accuracy": 0.495,
-    "within_one_tier": 0.962,
-    "regret": 0.122,
-    "deaths_per_level": 0.163,
+    "tier_accuracy": 0.59,
+    "within_one_tier": 0.975,
+    "regret": 0.158,
+    "deaths_per_level": 0.413,
     "difficulty_by_level": [
      0.945,
      0.87,
      0.859,
      0.878,
+     0.882,
      0.886,
-     0.891,
-     0.908,
-     0.92,
-     0.923,
-     0.918
+     0.889,
+     0.884,
+     0.883,
+     0.894
     ]
    },
    "rules": {
     "flow": [
-     0.142,
-     0.114,
-     0.17
+     0.092,
+     0.069,
+     0.115
     ],
     "tier_accuracy": 0.0,
-    "within_one_tier": 0.282,
-    "regret": 0.622,
-    "deaths_per_level": 0.668,
+    "within_one_tier": 0.13,
+    "regret": 0.609,
+    "deaths_per_level": 1.9,
     "difficulty_by_level": [
      1.069,
      1.305,
-     1.311,
-     1.301,
-     1.294,
-     1.289,
-     1.288,
-     1.287,
-     1.288,
-     1.291
+     1.303,
+     1.278,
+     1.26,
+     1.247,
+     1.24,
+     1.235,
+     1.234,
+     1.232
     ]
    },
    "fixed": {
     "flow": [
-     0.73,
-     0.694,
-     0.766
+     0.33,
+     0.292,
+     0.368
     ],
-    "tier_accuracy": 0.3,
+    "tier_accuracy": 0.1,
     "within_one_tier": 1.0,
-    "regret": 0.157,
-    "deaths_per_level": 0.267,
+    "regret": 0.367,
+    "deaths_per_level": 0.813,
     "difficulty_by_level": [
      1.0,
      1.0,
@@ -395,7 +395,7 @@
     3,
     3,
     2,
-    3,
+    2,
     3,
     3,
     3
@@ -407,68 +407,68 @@
     1.0,
     1.0,
     0.85,
-    1.0,
+    0.85,
     1.0,
     1.0,
     1.0
    ],
-   "oracle_flow": 0.888,
+   "oracle_flow": 0.695,
    "model": {
     "flow": [
-     0.763,
-     0.729,
-     0.797
+     0.47,
+     0.43,
+     0.51
     ],
-    "tier_accuracy": 0.368,
-    "within_one_tier": 0.932,
-    "regret": 0.135,
-    "deaths_per_level": 0.237,
+    "tier_accuracy": 0.445,
+    "within_one_tier": 0.925,
+    "regret": 0.225,
+    "deaths_per_level": 0.595,
     "difficulty_by_level": [
      1.047,
      1.109,
-     1.135,
-     1.123,
+     1.134,
      1.113,
-     1.124,
-     1.121,
-     1.103,
-     1.111,
-     1.116
+     1.09,
+     1.076,
+     1.058,
+     1.053,
+     1.047,
+     1.053
     ]
    },
    "rules": {
     "flow": [
-     0.782,
-     0.749,
-     0.815
+     0.42,
+     0.38,
+     0.46
     ],
-    "tier_accuracy": 0.14,
-    "within_one_tier": 0.903,
-    "regret": 0.195,
-    "deaths_per_level": 0.218,
+    "tier_accuracy": 0.27,
+    "within_one_tier": 0.908,
+    "regret": 0.337,
+    "deaths_per_level": 0.655,
     "difficulty_by_level": [
      1.033,
      1.123,
      1.119,
-     1.113,
-     1.11,
-     1.118,
-     1.122,
-     1.12,
-     1.122,
-     1.13
+     1.112,
+     1.103,
+     1.099,
+     1.098,
+     1.098,
+     1.102,
+     1.105
     ]
    },
    "fixed": {
     "flow": [
-     0.89,
-     0.865,
-     0.915
+     0.657,
+     0.619,
+     0.695
     ],
-    "tier_accuracy": 0.9,
+    "tier_accuracy": 0.8,
     "within_one_tier": 1.0,
-    "regret": 0.002,
-    "deaths_per_level": 0.102,
+    "regret": 0.017,
+    "deaths_per_level": 0.338,
     "difficulty_by_level": [
      1.0,
      1.0,
@@ -487,134 +487,143 @@
  "overall": {
   "model": {
    "flow": [
-    0.771,
-    0.756,
-    0.786
+    0.517,
+    0.499,
+    0.535
    ],
-   "tier_accuracy": 0.486,
-   "within_one_tier": 0.947,
-   "regret": 0.122,
-   "deaths_per_level": 0.187
+   "tier_accuracy": 0.441,
+   "within_one_tier": 0.945,
+   "regret": 0.209,
+   "deaths_per_level": 0.476
   },
   "rules": {
    "flow": [
-    0.455,
-    0.438,
-    0.473
+    0.218,
+    0.203,
+    0.233
    ],
-   "tier_accuracy": 0.07,
-   "within_one_tier": 0.607,
-   "regret": 0.395,
-   "deaths_per_level": 0.446
+   "tier_accuracy": 0.077,
+   "within_one_tier": 0.338,
+   "regret": 0.545,
+   "deaths_per_level": 1.31
   },
   "fixed": {
    "flow": [
-    0.675,
-    0.658,
-    0.692
+    0.399,
+    0.382,
+    0.417
    ],
-   "tier_accuracy": 0.38,
-   "within_one_tier": 0.86,
-   "regret": 0.196,
-   "deaths_per_level": 0.217
+   "tier_accuracy": 0.32,
+   "within_one_tier": 0.8,
+   "regret": 0.308,
+   "deaths_per_level": 0.704
   }
  },
  "calibration": {
   "bins": [
    {
     "bin": [
-     0.2,
-     0.3
+     0.0,
+     0.1
     ],
-    "predicted": 0.262,
-    "observed": 0.649,
-    "n": 114
+    "predicted": 0.036,
+    "observed": 0.033,
+    "n": 705
+   },
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "predicted": 0.158,
+    "observed": 0.156,
+    "n": 377
    },
    {
     "bin": [
      0.3,
      0.4
     ],
-    "predicted": 0.354,
-    "observed": 0.703,
-    "n": 407
+    "predicted": 0.306,
+    "observed": 0.339,
+    "n": 301
    },
    {
     "bin": [
      0.4,
      0.5
     ],
-    "predicted": 0.46,
-    "observed": 0.737,
-    "n": 579
+    "predicted": 0.438,
+    "observed": 0.445,
+    "n": 238
    },
    {
     "bin": [
      0.5,
      0.6
     ],
-    "predicted": 0.532,
-    "observed": 0.747,
-    "n": 2054
+    "predicted": 0.572,
+    "observed": 0.574,
+    "n": 559
    },
    {
     "bin": [
      0.6,
      0.7
     ],
-    "predicted": 0.658,
-    "observed": 0.773,
-    "n": 3068
+    "predicted": 0.676,
+    "observed": 0.655,
+    "n": 1053
    },
    {
     "bin": [
      0.7,
      0.8
     ],
-    "predicted": 0.753,
-    "observed": 0.79,
-    "n": 5130
+    "predicted": 0.763,
+    "observed": 0.762,
+    "n": 4903
    },
    {
     "bin": [
      0.8,
      0.9
     ],
-    "predicted": 0.839,
-    "observed": 0.781,
-    "n": 3286
+    "predicted": 0.852,
+    "observed": 0.84,
+    "n": 6412
    },
    {
     "bin": [
      0.9,
      1.0
     ],
-    "predicted": 0.91,
-    "observed": 0.718,
-    "n": 131
+    "predicted": 0.918,
+    "observed": 0.889,
+    "n": 723
    }
   ],
-  "brier": 0.1946,
-  "brier_constant": 0.1758,
-  "samples": 14772
+  "brier": 0.1566,
+  "brier_constant": 0.1996,
+  "samples": 15272
  },
  "labels": {
-  "agreement": 0.671,
+  "agreement": 0.508,
   "confusion_level_by_stretch": {
    "too_easy": {
-    "too_easy": 196,
-    "in_flow": 202,
+    "too_easy": 256,
+    "in_flow": 267,
     "too_hard": 0
    },
    "in_flow": {
-    "too_easy": 1503,
-    "in_flow": 8931,
-    "too_hard": 587
+    "too_easy": 1070,
+    "in_flow": 5782,
+    "too_hard": 397
    },
    "too_hard": {
-    "too_easy": 283,
-    "in_flow": 2278,
-    "too_hard": 792
+    "too_easy": 765,
+    "in_flow": 5015,
+    "too_hard": 1720
    }
   }
  },
@@ -625,51 +634,51 @@
      1.0,
      0.917,
      0.767,
-     0.6,
-     0.517,
-     0.55,
-     0.717,
-     0.617,
-     0.617,
-     0.867
+     0.467,
+     0.067,
+     0.217,
+     0.25,
+     0.25,
+     0.333,
+     0.3
     ],
     "difficulty_by_level": [
      0.972,
      0.943,
-     0.926,
-     0.913,
-     0.906,
-     0.889,
-     0.866,
-     0.852,
-     0.837,
-     0.843
+     0.925,
+     0.911,
+     0.89,
+     0.841,
+     0.803,
+     0.792,
+     0.784,
+     0.768
     ]
    },
    "rules": {
     "flow_by_level": [
      0.983,
      0.35,
-     0.317,
-     0.217,
+     0.15,
+     0.133,
      0.0,
      0.0,
      0.0,
-     0.033,
-     0.083,
-     0.067
+     0.0,
+     0.0,
+     0.0
     ],
     "difficulty_by_level": [
      1.05,
      1.207,
-     1.195,
-     1.191,
-     1.169,
-     1.142,
-     1.131,
-     1.126,
-     1.128,
-     1.128
+     1.19,
+     1.173,
+     1.134,
+     1.085,
+     1.064,
+     1.058,
+     1.057,
+     1.06
     ]
    },
    "fixed": {
@@ -677,13 +686,13 @@
      1.0,
      0.983,
      0.533,
-     0.517,
-     0.3,
-     0.267,
-     0.317,
-     0.35,
-     0.35,
-     0.55
+     0.183,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
     ],
     "difficulty_by_level": [
      1.0,
@@ -705,51 +714,51 @@
      1.0,
      0.917,
      0.767,
-     0.6,
-     0.367,
-     0.55,
-     0.633,
-     0.7,
-     0.817,
-     0.783
+     0.467,
+     0.3,
+     0.317,
+     0.383,
+     0.4,
+     0.4,
+     0.333
     ],
     "difficulty_by_level": [
      0.972,
      0.943,
-     0.926,
-     0.913,
-     0.941,
-     0.994,
-     1.041,
-     1.074,
-     1.122,
-     1.156
+     0.925,
+     0.911,
+     0.938,
+     0.984,
+     1.029,
+     1.07,
+     1.106,
+     1.123
     ]
    },
    "rules": {
     "flow_by_level": [
      0.983,
      0.35,
-     0.317,
+     0.15,
+     0.133,
+     0.233,
      0.217,
-     0.783,
-     0.883,
-     0.667,
-     0.65,
-     0.817,
-     0.75
+     0.25,
+     0.183,
+     0.283,
+     0.25
     ],
     "difficulty_by_level": [
      1.05,
      1.207,
-     1.195,
-     1.191,
-     1.202,
-     1.23,
-     1.248,
-     1.254,
-     1.257,
-     1.264
+     1.19,
+     1.173,
+     1.18,
+     1.207,
+     1.225,
+     1.232,
+     1.237,
+     1.241
     ]
    },
    "fixed": {
@@ -757,13 +766,13 @@
      1.0,
      0.983,
      0.533,
-     0.517,
-     0.7,
-     0.583,
-     0.633,
-     0.633,
-     0.683,
-     0.517
+     0.183,
+     0.367,
+     0.5,
+     0.383,
+     0.417,
+     0.35,
+     0.283
     ],
     "difficulty_by_level": [
      1.0,

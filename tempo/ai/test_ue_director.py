@@ -231,3 +231,31 @@ def test_guard_never_harder_after_too_hard_or_easier_after_too_easy():
         d2 = UEDirector(seed=seed)
         easy = d2.sample(_counters(time_s=45.0, damage_taken=0.5) | {"kind": "check", "level": 1, "difficulty": 1.0})
         assert easy["direction"] == "too_easy" and easy["tier"] >= 3
+
+
+def test_flow_estimator_is_a_probability_and_tracks_health():
+    from ai import ue_director
+    from ai.ue_director import FlowEstimator
+    assert ue_director.WEIGHTS is not None, "run python -m ai.ue_calibrate"
+    est = FlowEstimator()
+    est.health = 0.05
+    low = est.predict(3)
+    est.health = 0.6
+    mid = est.predict(3)
+    assert 0.0 < low < mid < 1.0   # near-dead players rarely stay in flow
+
+
+def test_flow_estimator_falls_back_without_weights(monkeypatch):
+    from ai import ue_director
+    monkeypatch.setattr(ue_director, "WEIGHTS", None)
+    est = ue_director.FlowEstimator()
+    assert est.predict(3) == pytest.approx(ue_director.EST_PRIOR_MEAN)
+
+
+def test_answer_reports_calibrated_belief_and_flow_chance():
+    d = UEDirector(seed=4)
+    ans = d.sample(_counters(time_s=45.0, damage_taken=8.0) | {"kind": "check", "level": 1, "difficulty": 1.0,
+                                                              "health_end": 60.0})
+    assert len(ans["belief"]) == 5 and all(0 < p < 1 for p in ans["belief"])
+    assert ans["flow_chance"] == ans["belief"][ans["tier"] - 1]
+    assert len(ans["bandit_belief"]) == 5

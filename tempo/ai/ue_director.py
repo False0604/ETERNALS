@@ -36,8 +36,10 @@ learns about the tier nearest the difficulty the game actually played (the
 """
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from ai.adaptive import FLOW_HIGH, FLOW_LOW, FlowBandit
 
@@ -121,6 +123,92 @@ def judge(stretch: dict, max_health: float, ambushes: list[dict], kind: str,
     return "in_flow", round(ratio, 3), learn
 
 
+# ------------------------------------------------------------------ flow estimate (what the model reports)
+# The bandit's own posterior steers choices: it adds a failure to every harder tier after a too-hard
+# stretch and shrinks old evidence, so its means are not probabilities (ai/ue_report.py before this
+# estimator: Brier 0.195, worse than always guessing the average, 0.176).
+# FlowEstimator is a separate estimate of P(the next stretch is in flow) at a given tier, from:
+#   - real outcomes at that tier only (Beta counts, discounted like the bandit)
+#   - the player's state: health at the start of the stretch (smooth terms and bands, because very
+#     low health means a near-certain death), how the last stretch went, deaths in a row
+# "In flow" is a band, missed from both sides (too hard at low health, too easy at full health), so
+# a three-way logistic model predicts too_easy / in_flow / too_hard and the in_flow share is used.
+# An isotonic map, fitted on other players, corrects what is left. ai/ue_calibrate.py fits both on
+# simulated players; without its file the estimate falls back to the per-tier counts.
+WEIGHTS_FILE = Path(__file__).resolve().parent / "models" / "ue_flow_weights.json"
+EST_PRIOR_MEAN, EST_PRIOR_N, EST_DISCOUNT = 0.7, 4.0, 0.95
+HEALTH_BANDS = (0.1, 0.2, 0.3, 0.5, 0.75)
+FEATURES = ("bias", "tier_logit", "difficulty", "health", "low_health", "prev_ratio", "prev_easy", "prev_hard",
+            "death_streak", "health_sq", "prev_ratio_sq", "health_x_ratio") + tuple(f"health_ge_{b}" for b in HEALTH_BANDS)
+
+
+def _load_weights() -> dict | None:
+    try:
+        w = json.loads(WEIGHTS_FILE.read_text())
+        return w if w.get("features") == list(FEATURES) else None
+    except (OSError, ValueError):
+        return None
+
+
+WEIGHTS = _load_weights()
+
+
+def _interp(x: float, xs: list[float], ys: list[float]) -> float:
+    if x <= xs[0]:
+        return ys[0]
+    if x >= xs[-1]:
+        return ys[-1]
+    for i in range(1, len(xs)):
+        if x <= xs[i]:
+            t = (x - xs[i - 1]) / max(xs[i] - xs[i - 1], 1e-12)
+            return ys[i - 1] + t * (ys[i] - ys[i - 1])
+    return ys[-1]
+
+
+class FlowEstimator:
+    def __init__(self) -> None:
+        self.a = [EST_PRIOR_MEAN * EST_PRIOR_N] * len(TIER_DIFFICULTY)
+        self.b = [(1 - EST_PRIOR_MEAN) * EST_PRIOR_N] * len(TIER_DIFFICULTY)
+        self.health = 1.0        # health share at the start of the next stretch
+        self.prev_ratio = 0.45   # damage ratio of the last learned stretch (band middle before any)
+        self.prev_dir = ""
+        self.death_streak = 0
+
+    def tier_rate(self, tier: int) -> float:
+        return self.a[tier - 1] / (self.a[tier - 1] + self.b[tier - 1])
+
+    def features(self, tier: int) -> list[float]:
+        r = min(max(self.tier_rate(tier), 0.01), 0.99)
+        h, pr = self.health, min(self.prev_ratio, 2.0)
+        return ([1.0, math.log(r / (1 - r)), TIER_DIFFICULTY[tier - 1], h, float(h < 0.4), pr,
+                 float(self.prev_dir == "too_easy"), float(self.prev_dir == "too_hard"),
+                 float(min(self.death_streak, 3)), h * h, pr * pr, h * pr]
+                + [float(h >= b) for b in HEALTH_BANDS])
+
+    def predict(self, tier: int) -> float:
+        w = WEIGHTS
+        if not w:
+            return self.tier_rate(tier)
+        x = self.features(tier)
+        z = [sum(a * b for a, b in zip(row, x)) for row in w["weights"]]   # one row per class
+        top = max(z)
+        e = [math.exp(v - top) for v in z]
+        p = e[w["classes"].index("in_flow")] / sum(e)
+        return _interp(p, w["iso_x"], w["iso_y"])
+
+    def update(self, tier: int, direction: str, ratio: float, learned: bool, died: bool) -> None:
+        if learned:
+            self.a = [EST_PRIOR_MEAN * EST_PRIOR_N + (x - EST_PRIOR_MEAN * EST_PRIOR_N) * EST_DISCOUNT for x in self.a]
+            self.b = [(1 - EST_PRIOR_MEAN) * EST_PRIOR_N + (x - (1 - EST_PRIOR_MEAN) * EST_PRIOR_N) * EST_DISCOUNT
+                      for x in self.b]
+            if direction == "in_flow":
+                self.a[tier - 1] += 1
+            else:
+                self.b[tier - 1] += 1
+            self.prev_ratio, self.prev_dir = ratio, direction
+        self.death_streak = self.death_streak + 1 if died else (0 if learned else self.death_streak)
+
+
 @dataclass
 class UEDirector:
     """Per-player state. The server keeps one per player; ai/ue_sim.py uses it directly."""
@@ -131,10 +219,16 @@ class UEDirector:
     learned: int = 0
     level_s: float = LEVEL_S                       # this player's typical level length so far
     last: dict = field(default_factory=dict)       # level -> last cumulative counters seen
+    trace: list | None = None                      # set to [] to record (features, p, direction) per learned stretch
     bandit: FlowBandit = field(init=False)
 
     def __post_init__(self) -> None:
         self.bandit = FlowBandit(n_levels=len(TIERS), start=START_TIER, seed=self.seed)
+        self.estimator = FlowEstimator()
+
+    def flow_belief(self) -> list[float]:
+        """Calibrated P(next stretch in flow) for each tier 1..5, from the player's current state."""
+        return [round(self.estimator.predict(t), 3) for t in TIERS]
 
     def sample(self, body: dict) -> dict:
         """body: kind, level, the cumulative counters, optional difficulty (what
@@ -158,6 +252,17 @@ class UEDirector:
             self.learned += 1
             self.bandit.update(played, direction == "in_flow", survived=not died,
                                damage_taken_ratio=min(ratio, 1.0))
+        if self.trace is not None and learn:   # for ai/ue_calibrate.py: state before the stretch, outcome
+            self.trace.append((self.estimator.features(played), self.estimator.predict(played),
+                               direction))
+        self.estimator.update(played, direction, min(ratio, 2.0), learn, died)
+        mh = float(body.get("max_health") or 100.0)
+        if died:   # the game respawns at the health the level started with, at least 25 %
+            self.estimator.health = max(float(body.get("health_start") or mh) / mh, 0.25)
+        elif body.get("health_end") is not None:
+            self.estimator.health = max(0.0, min(1.0, float(body["health_end"]) / mh))
+        if kind == "level_end":   # +15 HP between levels
+            self.estimator.health = min(1.0, self.estimator.health + 15.0 / mh)
         if died:
             self.death_streak += 1
         elif learn:
@@ -180,7 +285,8 @@ class UEDirector:
                 "in_flow": direction == "in_flow", "direction": direction, "damage_ratio": ratio,
                 "learned": learn, "played_tier": played,
                 "probs": {str(k): round(v, 3) for k, v in probs.items()},
-                "belief": self.bandit.belief()}
+                "belief": self.flow_belief(), "flow_chance": round(self.estimator.predict(nxt), 3),
+                "bandit_belief": self.bandit.belief()}
 
 
 # ------------------------------------------------------------------ rules director (Python copy)
