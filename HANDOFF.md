@@ -221,3 +221,12 @@ The 3D version replaces the 2D pygame scene as the main game. Everything in it i
 - AI integration: send level time and shard count to the server after each level, and let the bandit choose the next level's settings. NPC dialogue through the LLM.
 - No sound.
 - Tested in the browser pane with the debug hook (walking, collision, shard pickup, gate, level 2). Mouse lock itself needs a normal browser window, so try it once in Chrome.
+
+## Environment pipeline: Blender to Unreal Engine 5 (started 2026-12-17)
+
+A second, more realistic version of the city is being built in `tempo/env/` as a Blender to UE5 pipeline. Read `tempo/env/README.md` first.
+
+- Iteration 1 is done in Blender: a street-level kit of 30 assets (road, kerbs, paving, drains, street lights, bollards, cabinet, modular facade bays, shopfronts, AC units, downpipes, three signs, decals) with generated PBR textures, collision and a 48 m test street. Before/after renders are in `tempo/env/renders/`.
+- `tempo/env/blender/Exports/` is the transfer package (34 FBX, textures, manifest and layout JSON). Every FBX passes a Blender re-import check.
+- Unreal Engine 5 is not installed on this PC, so `tempo/env/unreal/ETERNALS/` (project, config and import script) has never been opened. Whoever installs UE5 first: follow the checklist in `tempo/env/docs/PIPELINE.md` and expect small fixes in `Content/Python/eternals_pipeline.py`.
+- Next: iteration 2 (signage and controlled cyan/magenta accents, facade variety, vehicles and street dressing), and collect photo references into `tempo/env/blender/References/`.
