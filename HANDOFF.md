@@ -1,5 +1,13 @@
 # Tempo handoff
 
+## Repo rules (read before committing)
+
+- No credit to any AI tool anywhere in this repo. That means no `Co-Authored-By` lines, no "Generated with ..." footers, no tool names in commit messages, PR descriptions, README, code comments or docs.
+- Commit messages are plain: say what changed, nothing else.
+- Commits go out under the team's own GitHub accounts (authored as AryanBaswapur, pushed with the False0604 login).
+- Before pushing, run `git grep -n -i -E "c[l]aude|co-authored|generated with"` and make sure nothing that reads as a credit comes back. The `anthropic` package name in requirements.txt, .env.example and tips.py is one of three LLM provider options for P4, not a credit.
+
+
 Paste this file plus PLAN.md into your own LLM chat, then add your role's starter prompt from the bottom. The contract below is fixed. If you need to change it, tell the whole team first.
 
 ## What each laptop needs (install tonight, scaffold tomorrow)
