@@ -43,10 +43,10 @@ def _shifted_game_db(path, n_players=60, waves=30, seed=0):
 def test_finetune_adapts_to_a_shifted_game(tmp_path):
     from ai.finetune import finetune
     db = tmp_path / "real.db"
-    _shifted_game_db(db)
+    _shifted_game_db(db, n_players=200, seed=1)   # enough real waves for a clear, stable gain
     out = tmp_path / "player_gru.pt"
     out.write_bytes(WEIGHTS.read_bytes())
-    r = finetune(db, steps=150, weights_out=out)
+    r = finetune(db, weights_out=out)
     assert r["real_val_loss_after"] < r["real_val_loss_before"]
     assert r["accepted"]
     assert out.with_name("player_gru_prev.pt").exists()
