@@ -3,6 +3,7 @@
 Endpoints match HANDOFF.md. The AI calls go through ai/ stubs, which return safe
 defaults until P3 and P4 replace them.
 """
+import hashlib
 import json
 import uuid
 
@@ -31,6 +32,14 @@ try:   # neural player model is optional: needs torch and ai/models/player_gru.p
     NEURAL = WEIGHTS.exists()
 except ImportError:
     NEURAL = False
+
+
+def _model_tag() -> str:
+    """Short hash of the weights file, so logged decisions name the model that made them."""
+    return hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()[:8] if NEURAL else "none"
+
+
+MODEL_TAG = _model_tag()
 
 
 class SessionIn(BaseModel):
@@ -93,15 +102,20 @@ def post_wave(w: WaveIn):
         h.append(encode_wave_dict(w.model_dump()))
         del h[:-8]
         prior = neural_predict(h)
+    probs = bandit.choice_probs(w.level, death_streak[player_id], prior)
     nxt = bandit.next_level(w.level, death_streak[player_id], prior)
+    belief = bandit.belief(prior)
 
     con = connect()
     con.execute(
-        "INSERT INTO waves (session_id, player_id, wave_no, level, in_flow, body) VALUES (?, ?, ?, ?, ?, ?)",
-        (w.session_id, player_id, w.wave_no, w.level, int(flow), w.model_dump_json()),
+        "INSERT INTO waves (session_id, player_id, wave_no, level, in_flow, body,"
+        " next_level, next_prob, next_probs, belief, prior, policy) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        (w.session_id, player_id, w.wave_no, w.level, int(flow), w.model_dump_json(),
+         nxt, probs[nxt], json.dumps(probs), json.dumps(belief), json.dumps(prior),
+         bandit.describe(prior is not None, MODEL_TAG)),
     )
     con.commit()
-    return {"next_level": nxt, "params": LEVELS[nxt], "in_flow": flow, "belief": bandit.belief(prior)}
+    return {"next_level": nxt, "params": LEVELS[nxt], "in_flow": flow, "belief": belief}
 
 
 def _waves(player_id: str) -> list[dict]:
@@ -143,8 +157,10 @@ def reload_model():
     if not NEURAL:
         return {"reloaded": False, "reason": "neural model not available"}
     from ai.player_model import reload
+    global MODEL_TAG
     reload()
-    return {"reloaded": True}
+    MODEL_TAG = _model_tag()
+    return {"reloaded": True, "model": MODEL_TAG}
 
 
 @app.get("/api/eval")

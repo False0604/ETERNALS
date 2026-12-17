@@ -25,6 +25,7 @@ literature.
 from __future__ import annotations
 
 import numpy as np
+from scipy.special import betaln, xlog1py, xlogy
 
 FLOW_LOW = 0.2
 FLOW_HIGH = 0.7
@@ -36,6 +37,29 @@ DISCOUNT = 0.95
 # (model alone). 32 keeps real outcomes able to overrule the model, which
 # matters because real players will not match the simulator exactly.
 PRIOR_STRENGTH = 32.0
+_GRID = np.linspace(0.0, 1.0, 2001)
+_STEP = _GRID[1] - _GRID[0]
+
+
+def argmax_probs(alphas: list[float], betas: list[float]) -> list[float]:
+    """P(draw i is the largest) for independent Beta(alphas[i], betas[i]) draws.
+    This is the chance Thompson sampling picks each option:
+    integral of pdf_i(x) * prod_{j != i} cdf_j(x) dx, on a fine grid.
+    Needs every parameter >= 1, which FlowBandit guarantees (evidence starts at
+    1 and discounting shrinks toward 1)."""
+    a = np.asarray(alphas, dtype=float)[:, None]
+    b = np.asarray(betas, dtype=float)[:, None]
+    pdf = np.exp(xlogy(a - 1, _GRID) + xlog1py(b - 1, -_GRID) - betaln(a, b))
+    steps = (pdf[:, 1:] + pdf[:, :-1]) * (0.5 * _STEP)
+    cdf = np.concatenate([np.zeros((len(pdf), 1)), np.cumsum(steps, axis=1)], axis=1)
+    cdf /= cdf[:, -1:]
+    others = np.ones_like(cdf)
+    for i in range(len(alphas)):   # product of the other options' cdfs
+        for j in range(len(alphas)):
+            if j != i:
+                others[i] *= cdf[j]
+    out = np.trapezoid(pdf * others, _GRID, axis=1)
+    return (out / out.sum()).tolist()
 
 
 def is_in_flow(survived: bool, damage_taken_ratio: float) -> bool:
@@ -104,6 +128,23 @@ class FlowBandit:
         levels = self.candidates(current)
         draws = [self.rng.beta(alpha[lv - 1], beta[lv - 1]) for lv in levels]
         return levels[int(np.argmax(draws))]
+
+    def choice_probs(self, current: int, recent_deaths: int, prior: list[float] | None = None) -> dict[int, float]:
+        """The chance next_level() returns each level, from the same state. Logged
+        with every decision so other policies can be scored offline (ai/ope.py)."""
+        self._check(current)
+        if recent_deaths >= DEATHS_TO_FORCE_DOWN:
+            return {max(1, current - 1): 1.0}
+        alpha, beta = self._posterior(prior)
+        levels = self.candidates(current)
+        probs = argmax_probs([alpha[lv - 1] for lv in levels], [beta[lv - 1] for lv in levels])
+        return dict(zip(levels, probs))
+
+    def describe(self, with_prior: bool, model: str = "none") -> str:
+        """Policy id stored with each logged decision."""
+        strength = self.prior_strength if with_prior else 0
+        return (f"flowbandit share={self.share} discount={self.discount} "
+                f"prior_strength={strength} model={model if with_prior else 'none'}")
 
     def belief(self, prior: list[float] | None = None) -> list[float]:
         """Posterior mean of P(in flow) for each level 1..n."""

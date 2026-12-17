@@ -143,6 +143,8 @@ def tips(features: dict, cluster: str, deaths: list[dict]) -> dict: ...  # LLM, 
 
 Server keeps one `FlowBandit` per player in memory and stores every wave in SQLite.
 
+**Decision logging (additive, no API change).** Each row in the `waves` table also stores the decision the server made after that wave: `next_level`, `next_prob` (the chance the bandit had of choosing it), `next_probs` (JSON, chance of every candidate), `belief`, `prior` (JSON, null without the neural model) and `policy` (bandit settings and a hash of the model weights). `server/db.py` adds these columns to older databases automatically. `FlowBandit.choice_probs(current, recent_deaths, prior)` gives the probabilities. `python -m ai.ope` uses them to score other policies on real logged play (off-policy evaluation). `POST /api/admin/reload_model` now also returns `"model"`, the new weights hash. If the game ever plays a level other than `next_level`, keep sending the level it actually played: OPE skips those decisions.
+
 ## Simulated player model (P3)
 
 Each simulated player has skill `s` (novice 1.5, average 3.0, expert 4.5) that grows by 0.03 per wave. For a wave at level `d`:

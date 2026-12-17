@@ -23,7 +23,19 @@ def connect() -> sqlite3.Connection:
                session_id TEXT, player_id TEXT, wave_no INTEGER, level INTEGER,
                in_flow INTEGER, body TEXT)"""
     )
+    have = {r["name"] for r in con.execute("PRAGMA table_info(waves)")}
+    for name, kind in DECISION_COLUMNS.items():   # added later: older databases get them here
+        if name not in have:
+            con.execute(f"ALTER TABLE waves ADD COLUMN {name} {kind}")
     return con
+
+
+# The decision the server made after each wave, logged for off-policy evaluation
+# (ai/ope.py): the level it chose next, the chance it had of choosing that level,
+# the chance of every candidate (JSON {level: p}), the belief and model prior it
+# used (JSON lists, prior null without the neural model) and the policy id.
+DECISION_COLUMNS = {"next_level": "INTEGER", "next_prob": "REAL", "next_probs": "TEXT",
+                    "belief": "TEXT", "prior": "TEXT", "policy": "TEXT"}
 
 
 def row_to_wave(row: sqlite3.Row) -> dict:
