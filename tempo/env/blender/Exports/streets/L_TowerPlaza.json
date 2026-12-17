@@ -1,0 +1,9507 @@
+{
+"name": "L_TowerPlaza",
+"instances": [
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-2000,
+2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-2000,
+1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-2000,
+0,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-2000,
+-1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-2000,
+-2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-1000,
+2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-1000,
+1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-1000,
+0,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-1000,
+-1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+-1000,
+-2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+0,
+2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+0,
+1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+0,
+0,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+0,
+-1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+0,
+-2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+1000,
+2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+1000,
+1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+1000,
+0,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+1000,
+-1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+1000,
+-2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+2000,
+2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+2000,
+1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+2000,
+0,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+2000,
+-1000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Plaza_Paving",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Paving",
+"location_cm": [
+2000,
+-2000,
+10.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2400,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2400,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2400,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2400,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2100,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1800,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1500,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1500,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1500,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1200,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-900,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-600,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-300,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+0,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+0,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+0,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+300,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+600,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+900,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1200,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1500,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1500,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1500,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1500,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1800,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2100,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2400,
+-2500.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2400,
+-2500.0,
+600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+1000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+1400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+1800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+2200.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+2600.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2400,
+-2500.0,
+3000.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2400,
+-2500.0,
+3400.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+-2500.0,
+3800.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Tower0"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2400,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2400,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2100,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2100,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2100,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1800,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1800,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1800,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1500,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1500,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1500,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-1200,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-1200,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-1200,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-900,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-900,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-900,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-600,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-600,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-600,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-300,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-300,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-300,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+0,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+0,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+0,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+300,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+300,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+300,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+600,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+600,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+600,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+900,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+900,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+900,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1200,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1200,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1200,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1500,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1500,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1500,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1500,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+1800,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+1800,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+1800,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2100,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2100,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2100,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2400,
+2500.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+1000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+1400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2400,
+2500.0,
+1800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+2200.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+2600.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+3000.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2400,
+2500.0,
+3400.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2400,
+2500.0,
+3800.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Tower1"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+2400,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2400,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2400,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2400,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2400,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2400,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2400,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2400,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2400,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2400,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+2100,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2100,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+2100,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+2100,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+1800,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1800,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1800,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1800,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1800,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1800,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1800,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1800,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1800,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1800,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+1500,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1500,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1500,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+1200,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1200,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1200,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+1200,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+1200,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+900,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+900,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+900,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+900,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+900,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+600,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+600,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+600,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+600,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+600,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+600,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+600,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+600,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+600,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+600,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+300,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+300,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+300,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+300,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+300,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+300,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+300,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+300,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+300,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+300,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+0,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+0,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+0,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-300,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-300,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-300,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-300,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-300,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-600,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-600,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-600,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-600,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-600,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-900,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-900,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-900,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-900,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-900,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-900,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-900,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-900,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-900,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-900,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-1200,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1200,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1200,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1200,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1200,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1200,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1200,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1200,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1200,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1200,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-1500,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1500,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1500,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-1800,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1800,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1800,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1800,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1800,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1800,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1800,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1800,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-1800,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-1800,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-2100,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-2100,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2100,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-2100,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+-2500.0,
+-2400,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+1000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+1400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+1800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+2200.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-2400,
+2600.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+3000.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+-2500.0,
+-2400,
+3400.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+-2500.0,
+-2400,
+3800.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Tower2"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+2400,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2400,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2400,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2400,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2400,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+2100,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2100,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2100,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+2100,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+2100,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+1800,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1800,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1800,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1800,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1800,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1800,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1800,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1800,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1800,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1800,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+1500,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1500,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1500,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1500,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1500,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+1200,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1200,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1200,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+1200,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+1200,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+900,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+900,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+900,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+900,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+600,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+600,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+600,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+600,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+600,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+600,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+600,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+600,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+600,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+600,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+300,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+300,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+300,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+300,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+0,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+0,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+0,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+0,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+0,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+0,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+0,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+0,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+0,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+0,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-300,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-300,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-300,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-300,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-600,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-600,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-600,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-600,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-900,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-900,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-900,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-900,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-900,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-900,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-900,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-900,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-900,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-900,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-1200,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1200,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1200,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1200,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1200,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1200,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1200,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1200,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1200,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1200,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-1500,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1500,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1500,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-1800,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1800,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-1800,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-1800,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-2100,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2100,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2100,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2100,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_Podium",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_Podium",
+"location_cm": [
+2500.0,
+-2400,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+1000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2400,
+1400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+1800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+2200.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2400,
+2600.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+3000.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBayLit",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBayLit",
+"location_cm": [
+2500.0,
+-2400,
+3400.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Tower_CurtainBay",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Tower_CurtainBay",
+"location_cm": [
+2500.0,
+-2400,
+3800.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Tower3"
+},
+{
+"asset": "SM_Plaza_AdScreen",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_AdScreen",
+"location_cm": [
+-600,
+-2440.0,
+750.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Screens"
+},
+{
+"asset": "SM_Plaza_AdScreen",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_AdScreen",
+"location_cm": [
+800,
+2440.0,
+750.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Screens"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+-1400,
+1400,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+1400,
+1400,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+-1400,
+-1400,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+1400,
+-1400,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+-2000,
+0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Planter",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Planter",
+"location_cm": [
+2000,
+0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Planters"
+},
+{
+"asset": "SM_Plaza_Bench",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Bench",
+"location_cm": [
+-1000,
+1800,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Benches"
+},
+{
+"asset": "SM_Plaza_Bench",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Bench",
+"location_cm": [
+1000,
+-1800,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Benches"
+},
+{
+"asset": "SM_Plaza_Bench",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Bench",
+"location_cm": [
+-1800,
+-800,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Benches"
+},
+{
+"asset": "SM_Plaza_Bench",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Bench",
+"location_cm": [
+1800,
+800,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Benches"
+},
+{
+"asset": "SM_Plaza_Steps",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Plaza_Steps",
+"location_cm": [
+0,
+-2400.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Steps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+-2200,
+2200,
+0.0
+],
+"yaw": -45.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+2200,
+2200,
+0.0
+],
+"yaw": -135.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+-2200,
+-2200,
+0.0
+],
+"yaw": 45.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+2200,
+-2200,
+0.0
+],
+"yaw": 135.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+0,
+2200,
+0.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+0,
+-2200,
+0.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+-2200,
+0,
+0.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Lamps"
+},
+{
+"asset": "SM_Street_Light_8m",
+"location_cm": [
+2200,
+0,
+0.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Lamps"
+}
+],
+"lights": [
+{
+"type": "RectLight",
+"lumens": 1200,
+"width_cm": 600,
+"height_cm": 300,
+"radius_cm": 2000,
+"role": "L_Screen",
+"location_cm": [
+-600,
+-2200.0,
+750.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"color": [
+1.0,
+0.25,
+0.9
+]
+},
+{
+"type": "RectLight",
+"lumens": 1200,
+"width_cm": 600,
+"height_cm": 300,
+"radius_cm": 2000,
+"role": "L_Screen",
+"location_cm": [
+800,
+2200.0,
+750.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"color": [
+1.0,
+0.25,
+0.9
+]
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-2076.26,
+2323.74,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+2323.74,
+2076.26,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-2323.74,
+-2076.26,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+2076.26,
+-2323.74,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+175.0,
+2200.0,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-175.0,
+-2200.0,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-2200.0,
+175.0,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 3500,
+"kelvin": 4300,
+"outer_cone": 65,
+"inner_cone": 39.0,
+"radius_cm": 2200,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+2200.0,
+-175.0,
+807.25
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 4500,
+"kelvin": 5200,
+"outer_cone": 60,
+"inner_cone": 36.0,
+"radius_cm": 2500,
+"source_radius_cm": 12,
+"role": "L_Flood",
+"location_cm": [
+-700,
+700,
+1400.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 4500,
+"kelvin": 5200,
+"outer_cone": 60,
+"inner_cone": 36.0,
+"radius_cm": 2500,
+"source_radius_cm": 12,
+"role": "L_Flood",
+"location_cm": [
+700,
+700,
+1400.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 4500,
+"kelvin": 5200,
+"outer_cone": 60,
+"inner_cone": 36.0,
+"radius_cm": 2500,
+"source_radius_cm": 12,
+"role": "L_Flood",
+"location_cm": [
+-700,
+-700,
+1400.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 4500,
+"kelvin": 5200,
+"outer_cone": 60,
+"inner_cone": 36.0,
+"radius_cm": 2500,
+"source_radius_cm": 12,
+"role": "L_Flood",
+"location_cm": [
+700,
+-700,
+1400.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+}
+],
+"points": [
+{
+"tags": [
+"Core",
+"0"
+],
+"location_cm": [
+-2000,
+1000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"1"
+],
+"location_cm": [
+-1000,
+-2000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"2"
+],
+"location_cm": [
+1000,
+2000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"3"
+],
+"location_cm": [
+2000,
+-1000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"4"
+],
+"location_cm": [
+-1600,
+-1600,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"5"
+],
+"location_cm": [
+1600,
+1600,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"6"
+],
+"location_cm": [
+-500,
+1200,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"7"
+],
+"location_cm": [
+500,
+-1200,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"8"
+],
+"location_cm": [
+0,
+800,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"9"
+],
+"location_cm": [
+0,
+-800,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"10"
+],
+"location_cm": [
+800,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"11"
+],
+"location_cm": [
+-2000,
+-2000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"12"
+],
+"location_cm": [
+2000,
+2000,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"13"
+],
+"location_cm": [
+-800,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"14"
+],
+"location_cm": [
+1200,
+-1200,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"0"
+],
+"location_cm": [
+-2200,
+1500,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"1"
+],
+"location_cm": [
+2200,
+-1500,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"2"
+],
+"location_cm": [
+-1500,
+-2200,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"3"
+],
+"location_cm": [
+1500,
+2200,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"4"
+],
+"location_cm": [
+-2200,
+-1500,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"5"
+],
+"location_cm": [
+2200,
+1500,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"6"
+],
+"location_cm": [
+0,
+-2100,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"7"
+],
+"location_cm": [
+0,
+2100,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"8"
+],
+"location_cm": [
+-2100,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"9"
+],
+"location_cm": [
+2100,
+-400,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Cover",
+"0",
+"0"
+],
+"location_cm": [
+-1000,
+600,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"1",
+"0"
+],
+"location_cm": [
+1000,
+-600,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"2",
+"2"
+],
+"location_cm": [
+-600,
+-1000,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Cover",
+"3",
+"2"
+],
+"location_cm": [
+600,
+1000,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Cover",
+"4",
+"0"
+],
+"location_cm": [
+-1600,
+0,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Cover",
+"5",
+"0"
+],
+"location_cm": [
+1600,
+0,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Cover",
+"6",
+"1"
+],
+"location_cm": [
+-400,
+400,
+30.0
+],
+"yaw": -45
+},
+{
+"tags": [
+"Cover",
+"7",
+"1"
+],
+"location_cm": [
+400,
+-400,
+30.0
+],
+"yaw": -45
+},
+{
+"tags": [
+"Cover",
+"8",
+"2"
+],
+"location_cm": [
+-1100,
+-1200,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"9",
+"2"
+],
+"location_cm": [
+1100,
+1200,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Exit"
+],
+"location_cm": [
+-2100,
+2100,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Arena"
+],
+"location_cm": [
+0,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Recovery"
+],
+"location_cm": [
+-2000,
+1800,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spire"
+],
+"location_cm": [
+0,
+0,
+30.0
+],
+"yaw": -0.0
+}
+],
+"player_start": {
+"location_cm": [
+-2000,
+2000,
+120.0
+],
+"yaw": -45.0
+},
+"nav": {
+"center_cm": [
+0,
+0,
+200
+],
+"scale": [
+26,
+26,
+6
+]
+},
+"blockers": [
+{
+"location_cm": [
+0,
+0,
+4000
+],
+"scale": [
+30,
+30,
+0.5
+]
+}
+]
+}

@@ -1,0 +1,13230 @@
+{
+"name": "L_NightMarket",
+"instances": [
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2760.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2760.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2760.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2760.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2280.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2280.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2280.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-2280.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1800.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1800.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1800.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1800.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1320.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1320.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1320.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-1320.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-840.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-840.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-840.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-840.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-360.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-360.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-360.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+-360.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+120.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+120.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+120.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+120.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+600.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+600.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+600.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+600.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1080.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1080.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1080.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1080.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1560.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1560.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1560.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+1560.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2040.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2040.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2040.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2040.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2520.0,
+620.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2520.0,
+260.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2520.0,
+-100.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Street_Pavement_480x360cm",
+"location_cm": [
+2520.0,
+-460.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Ground"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-2850.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-2850.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2850.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2850.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2850.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2850.0,
+-800.0,
+1102.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2850.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2850.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-2550.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-2550.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2550.0,
+-800.0,
+782.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2550.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2550.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2550.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2550.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-2250.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2250.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2250.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2250.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2250.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2250.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-1950.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-1950.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1950.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1950.0,
+-800.0,
+782.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1950.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1950.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-1650.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-1650.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1650.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1650.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1650.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1650.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1650.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-1350.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-1350.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1350.0,
+-800.0,
+782.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1350.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1350.0,
+-800.0,
+1422.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1350.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1350.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1350.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-1050.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1050.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1050.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1050.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1050.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_N1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-750.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-750.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-750.0,
+-800.0,
+1102.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-750.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-750.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-450.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-450.0,
+-800.0,
+782.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-450.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-450.0,
+-800.0,
+2062.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-450.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-450.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-150.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-150.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-150.0,
+-800.0,
+1102.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-150.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-150.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+150.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+150.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+150.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+150.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+150.0,
+-800.0,
+1422.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+150.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+150.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+150.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+150.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+450.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+450.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+-800.0,
+1102.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+450.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+-800.0,
+1742.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+-800.0,
+2062.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+450.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+750.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+750.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+750.0,
+-800.0,
+782.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+750.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+750.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+750.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+750.0,
+-800.0,
+1422.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+2050.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+750.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+-800.0,
+2370.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+750.0,
+-800.0,
+2690.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+1050.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+1050.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1050.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1050.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1050.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1050.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+1350.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+1350.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1350.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1350.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+1650.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+1650.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1650.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1650.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1650.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1650.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+1950.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+1950.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1950.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1950.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+2250.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2250.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2250.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2250.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2250.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+2550.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+2550.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2550.0,
+-800.0,
+462.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2550.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2550.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+2850.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+2850.0,
+-800.0,
+0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+-800.0,
+450.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2850.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+-800.0,
+770.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+-800.0,
+1090.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2850.0,
+-800.0,
+1102.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2850.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2850.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+-800.0,
+1410.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2850.0,
+-800.0,
+1730.0
+],
+"yaw": -0.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_N3"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-2850.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2850.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2850.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2850.0,
+800.0,
+782.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2850.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2850.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2850.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2850.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2850.0,
+800.0,
+2062.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2850.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-2550.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2550.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2550.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2550.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2550.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2550.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2550.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-2250.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-2250.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2250.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-2250.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-2250.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-2250.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-2250.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-2250.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-2250.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-1950.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1950.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1950.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1950.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1950.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1950.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1950.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-1650.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1650.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1650.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1650.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1650.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1650.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1650.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1650.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-1350.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1350.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1350.0,
+800.0,
+1742.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1350.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1350.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1350.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1350.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-1050.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1050.0,
+800.0,
+462.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1050.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1050.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-1050.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-1050.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-1050.0,
+800.0,
+1742.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-1050.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-1050.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-1050.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-750.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-750.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-750.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-750.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-750.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-750.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-750.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-750.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+-450.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+-450.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-450.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-450.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-450.0,
+800.0,
+782.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+-450.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-450.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-450.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-450.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-450.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-450.0,
+800.0,
+2370.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S1"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-150.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-150.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-150.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-150.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+150.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+150.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+150.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+150.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+150.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+150.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+150.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+450.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+450.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+800.0,
+462.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+450.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+450.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+450.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+450.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+450.0,
+800.0,
+1742.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+450.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+750.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+750.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+750.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+750.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+750.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+1050.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+1050.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1050.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1050.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+1050.0,
+800.0,
+782.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1050.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1050.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1050.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+1350.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+1350.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1350.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+1350.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1350.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1350.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+1650.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+1650.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1650.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1650.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1650.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+1650.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1650.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1650.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+1950.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1950.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+1950.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+1950.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+1950.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+1950.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+2250.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+2250.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2250.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2250.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2250.0,
+800.0,
+1102.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2250.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2250.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2250.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+2550.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+2550.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2550.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2550.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2550.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2550.0,
+800.0,
+1742.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2550.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+2850.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+2850.0,
+800.0,
+0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+800.0,
+450.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+2850.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+800.0,
+770.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+800.0,
+1090.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+2850.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+2850.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+800.0,
+1410.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2850.0,
+800.0,
+1422.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+2850.0,
+800.0,
+1730.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Prop_ACUnit",
+"location_cm": [
+2850.0,
+800.0,
+1742.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+2850.0,
+800.0,
+2050.0
+],
+"yaw": -180.0,
+"overrides": {
+"MI_Render_Warm": "MI_Concrete"
+},
+"group": "Bldg_S2"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-3000,
+650.0,
+0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+650.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+650.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+650.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-3000,
+650.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-3000,
+650.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+650.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+650.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+650.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+650.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-3000,
+650.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+650.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-3000,
+650.0,
+1730.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-3000,
+350.0,
+0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-3000,
+350.0,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-3000,
+350.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-3000,
+350.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+350.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+350.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+350.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+350.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-3000,
+350.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+350.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+350.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+350.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+350.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-3000,
+350.0,
+1730.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-3000,
+50.0,
+0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+50.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+50.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+50.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-3000,
+50.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+50.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+50.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+50.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+50.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-3000,
+50.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-3000,
+50.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+50.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-3000,
+50.0,
+1730.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+-3000,
+-250.0,
+0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+-3000,
+-250.0,
+0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-3000,
+-250.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-250.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+-250.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+-250.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-250.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-3000,
+-250.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-3000,
+-250.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-250.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+-250.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+-250.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-250.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-3000,
+-250.0,
+1730.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+-3000,
+-550.0,
+0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+-550.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+-550.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-550.0,
+450.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+-3000,
+-550.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+-3000,
+-550.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-550.0,
+770.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+-3000,
+-550.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+-3000,
+-550.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-550.0,
+1090.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+-3000,
+-550.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+-3000,
+-550.0,
+1410.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+-3000,
+-550.0,
+1730.0
+],
+"yaw": -90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Grey"
+},
+"group": "Bldg_W"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+3000,
+650.0,
+0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+3000,
+650.0,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+650.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+650.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+650.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+650.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+650.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+650.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+650.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+650.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+650.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+650.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+650.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+650.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+3000,
+650.0,
+2370.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+3000,
+350.0,
+0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+3000,
+350.0,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+350.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+350.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+350.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+350.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+350.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+350.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+350.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+350.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+350.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+350.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+350.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+350.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+3000,
+350.0,
+2370.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Shutter",
+"location_cm": [
+3000,
+50.0,
+0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+50.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+50.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+50.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+50.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+50.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+50.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+50.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+50.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+50.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+50.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+50.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+3000,
+50.0,
+2370.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Door",
+"location_cm": [
+3000,
+-250.0,
+0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Door_Glass",
+"location_cm": [
+3000,
+-250.0,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+-250.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-250.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-250.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+-250.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+-250.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-250.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-250.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+-250.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-250.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-250.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-250.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+3000,
+-250.0,
+2370.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Window",
+"location_cm": [
+3000,
+-550.0,
+0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Shopfront_Window_Glass",
+"location_cm": [
+3000,
+-550.0,
+0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-550.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-550.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+450.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+-550.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+-550.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+770.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-550.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal",
+"MI_Interior_Lit": "MI_Interior_Dark"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-550.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+1090.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_Solid",
+"location_cm": [
+3000,
+-550.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+1410.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA",
+"location_cm": [
+3000,
+-550.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowA_Glass",
+"location_cm": [
+3000,
+-550.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+1730.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB",
+"location_cm": [
+3000,
+-550.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Bay_WindowB_Glass",
+"location_cm": [
+3000,
+-550.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_FloorBand_3m",
+"location_cm": [
+3000,
+-550.0,
+2050.0
+],
+"yaw": 90.0,
+"overrides": {},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Arch_Parapet_3m",
+"location_cm": [
+3000,
+-550.0,
+2370.0
+],
+"yaw": 90.0,
+"overrides": {
+"MI_Render_Warm": "MI_Render_Teal"
+},
+"group": "Bldg_E"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-2600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-2600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-2600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+-2600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-2100,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+-2100,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-2100,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-2100,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+-1600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+-1600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1100,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-1100,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1100,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+-1100,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+-600,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-600,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+900,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+900,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+900,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+900,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1400,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+1400,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1400,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+1400,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1900,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+1900,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1900,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+1900,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+2400,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+2400,
+-520.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+2400,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+2400,
+520.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1700,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+-1700,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-1700,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+-1700,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_CrateStack",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_CrateStack",
+"location_cm": [
+-1520.0,
+0,
+15.0
+],
+"yaw": -17.1887,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-500,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-500,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+-500,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Teal",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Teal",
+"location_cm": [
+-500,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_CrateStack",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_CrateStack",
+"location_cm": [
+-320.0,
+0,
+15.0
+],
+"yaw": -17.1887,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+700,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+700,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+700,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Yellow",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Yellow",
+"location_cm": [
+700,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_CrateStack",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_CrateStack",
+"location_cm": [
+880.0,
+0,
+15.0
+],
+"yaw": -17.1887,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1900,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+1900,
+-55.0,
+15.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Stall",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Stall",
+"location_cm": [
+1900,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_Awning_Red",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_Awning_Red",
+"location_cm": [
+1900,
+55.0,
+15.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_CrateStack",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_CrateStack",
+"location_cm": [
+2080.0,
+0,
+15.0
+],
+"yaw": -17.1887,
+"overrides": {},
+"group": "Stalls"
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+-2700,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+-2100,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+-1500,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+-900,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+-300,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+300,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+900,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+1500,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+2100,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_LanternString",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_LanternString",
+"location_cm": [
+2700,
+0,
+620.0
+],
+"yaw": -90.0,
+"overrides": {},
+"group": "Lanterns",
+"scale": [
+1.0,
+1.0,
+1.0
+]
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+-2250.0,
+-770.0,
+460.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+-750.0,
+-770.0,
+460.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+1050.0,
+-770.0,
+460.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+2550.0,
+-770.0,
+460.0
+],
+"yaw": -0.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+-1350.0,
+770.0,
+460.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+450.0,
+770.0,
+460.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Signs"
+},
+{
+"asset": "SM_Market_BladeSign",
+"path": "/Game/Eternals/Meshes/Streetprops/SM_Market_BladeSign",
+"location_cm": [
+1950.0,
+770.0,
+460.0
+],
+"yaw": -180.0,
+"overrides": {},
+"group": "Signs"
+}
+],
+"lights": [
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-2850.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-1650.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-750.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-150.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+450.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+1050.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+1650.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+2850.0,
+-1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-2250.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-1650.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-450.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+-150.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+450.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+1050.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+1650.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+2250.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+2850.0,
+1000.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+3200.0,
+650.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "RectLight",
+"lumens": 550,
+"width_cm": 80,
+"height_cm": 140,
+"radius_cm": 800,
+"role": "L_Shop",
+"location_cm": [
+3200.0,
+-550.0,
+330.0
+],
+"rotation": {
+"pitch": -90.0,
+"yaw": 0.0,
+"roll": 0.0
+},
+"kelvin": 3500
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+-2700,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+-2100,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+-1500,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+-900,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+-300,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+300,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+900,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+1500,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+2100,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "PointLight",
+"lumens": 450,
+"color": [
+1.0,
+0.72,
+0.5
+],
+"radius_cm": 1000,
+"source_radius_cm": 10,
+"role": "L_Lantern",
+"location_cm": [
+2700,
+0,
+540.0
+],
+"rotation": {
+"pitch": 0.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 5000,
+"kelvin": 3600,
+"outer_cone": 70,
+"inner_cone": 42.0,
+"radius_cm": 1600,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-2100,
+0,
+900.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 5000,
+"kelvin": 3600,
+"outer_cone": 70,
+"inner_cone": 42.0,
+"radius_cm": 1600,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+-700,
+0,
+900.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 5000,
+"kelvin": 3600,
+"outer_cone": 70,
+"inner_cone": 42.0,
+"radius_cm": 1600,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+700,
+0,
+900.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+},
+{
+"type": "SpotLight",
+"lumens": 5000,
+"kelvin": 3600,
+"outer_cone": 70,
+"inner_cone": 42.0,
+"radius_cm": 1600,
+"source_radius_cm": 12,
+"role": "L_Street",
+"location_cm": [
+2100,
+0,
+900.0
+],
+"rotation": {
+"pitch": -88.0,
+"yaw": 0.0,
+"roll": 0.0
+}
+}
+],
+"points": [
+{
+"tags": [
+"Core",
+"0"
+],
+"location_cm": [
+-2600,
+300,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"1"
+],
+"location_cm": [
+-2100,
+-260.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"2"
+],
+"location_cm": [
+-1400,
+260.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"3"
+],
+"location_cm": [
+-1000,
+-300,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"4"
+],
+"location_cm": [
+-200,
+250.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"5"
+],
+"location_cm": [
+200,
+-260.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"6"
+],
+"location_cm": [
+900,
+280.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"7"
+],
+"location_cm": [
+1300,
+-280.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"8"
+],
+"location_cm": [
+1700,
+300,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"9"
+],
+"location_cm": [
+2300,
+-280.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"10"
+],
+"location_cm": [
+2600,
+280.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"11"
+],
+"location_cm": [
+-2400,
+-660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"12"
+],
+"location_cm": [
+2400,
+660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"13"
+],
+"location_cm": [
+-800,
+660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Core",
+"14"
+],
+"location_cm": [
+1100,
+-660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"0"
+],
+"location_cm": [
+-2700,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"1"
+],
+"location_cm": [
+2700,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"2"
+],
+"location_cm": [
+-1200,
+-680.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"3"
+],
+"location_cm": [
+1200,
+680.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"4"
+],
+"location_cm": [
+0,
+-680.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"5"
+],
+"location_cm": [
+0,
+680.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"6"
+],
+"location_cm": [
+2200,
+-660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"7"
+],
+"location_cm": [
+-2200,
+660.0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"8"
+],
+"location_cm": [
+600,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spawn",
+"9"
+],
+"location_cm": [
+-800,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Cover",
+"0",
+"1"
+],
+"location_cm": [
+-2200,
+280.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"1",
+"1"
+],
+"location_cm": [
+-1500,
+-300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"2",
+"2"
+],
+"location_cm": [
+-900,
+300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"3",
+"1"
+],
+"location_cm": [
+-100,
+-300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"4",
+"0"
+],
+"location_cm": [
+300,
+300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"5",
+"1"
+],
+"location_cm": [
+1200,
+-300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"6",
+"2"
+],
+"location_cm": [
+1500,
+300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"7",
+"1"
+],
+"location_cm": [
+2200,
+-300.0,
+30.0
+],
+"yaw": 0
+},
+{
+"tags": [
+"Cover",
+"8",
+"0"
+],
+"location_cm": [
+-2600,
+-300.0,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Cover",
+"9",
+"0"
+],
+"location_cm": [
+2600,
+300.0,
+30.0
+],
+"yaw": -90
+},
+{
+"tags": [
+"Exit"
+],
+"location_cm": [
+2750.0,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Arena"
+],
+"location_cm": [
+2400,
+0,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Recovery"
+],
+"location_cm": [
+-2500,
+-400,
+30.0
+],
+"yaw": -0.0
+},
+{
+"tags": [
+"Spire"
+],
+"location_cm": [
+0,
+0,
+30.0
+],
+"yaw": -0.0
+}
+],
+"player_start": {
+"location_cm": [
+-2700,
+0,
+120.0
+],
+"yaw": 0.0
+},
+"nav": {
+"center_cm": [
+0,
+0,
+200
+],
+"scale": [
+32,
+9,
+6
+]
+},
+"blockers": []
+}
