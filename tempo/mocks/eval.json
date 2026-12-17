@@ -11,9 +11,9 @@
   "expert": 0.03
  },
  "adaptive_flow_rate": {
-  "novice": 0.5,
-  "average": 0.45,
-  "expert": 0.34
+  "novice": 0.47,
+  "average": 0.52,
+  "expert": 0.46
  },
  "note": "simulated players"
 }

@@ -72,7 +72,7 @@ def post_wave(w: WaveIn):
         raise HTTPException(404, "unknown session_id")
     bandit = bandits[player_id]
     flow = is_in_flow(w.survived, w.damage_taken_ratio)
-    bandit.update(w.level, flow)
+    bandit.update(w.level, flow, w.survived, w.damage_taken_ratio)
     death_streak[player_id] = 0 if w.survived else death_streak.get(player_id, 0) + 1
     nxt = bandit.next_level(w.level, death_streak[player_id])
 

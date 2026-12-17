@@ -40,10 +40,12 @@ def play_wave(skill: float, level: int, rng: np.random.Generator) -> tuple[bool,
     return survived, dmg
 
 
-def run_player(skill: float, waves: int, seed: int, adaptive: bool) -> list[dict]:
-    """One simulated player's run. Returns a per-wave log."""
+def run_player(skill: float, waves: int, seed: int, adaptive: bool, plain: bool = False) -> list[dict]:
+    """One simulated player's run. Returns a per-wave log.
+    plain=True uses textbook Thompson sampling (no sharing, no discount)."""
     rng = np.random.default_rng(seed)
-    bandit = FlowBandit(n_levels=N_LEVELS, start=START_LEVEL, seed=seed + 10_000)
+    extra = {"share": 0.0, "discount": 1.0} if plain else {}
+    bandit = FlowBandit(n_levels=N_LEVELS, start=START_LEVEL, seed=seed + 10_000, **extra)
     level = START_LEVEL if adaptive else FIXED_LEVEL
     streak = 0
     log = []
@@ -54,7 +56,7 @@ def run_player(skill: float, waves: int, seed: int, adaptive: bool) -> list[dict
         log.append({"wave_no": wave_no, "level": level, "survived": survived,
                     "damage_taken_ratio": round(dmg, 3), "in_flow": flow})
         if adaptive:
-            bandit.update(level, flow)
+            bandit.update(level, flow, survived, dmg)
             streak = 0 if survived else streak + 1   # same rule as server/app.py
             level = bandit.next_level(level, streak)
     return log
@@ -66,16 +68,18 @@ def _flow_rate(log: list[dict]) -> float:
 
 def simulate(waves: int = 30, seed: int = 0, n_seeds: int = N_SEEDS) -> dict:
     """Full results: flow rates plus mean level per wave, for the chart."""
-    out = {"static": {}, "adaptive": {}, "levels": {}}
+    out = {"static": {}, "plain": {}, "adaptive": {}, "levels": {}}
     for i, (name, skill) in enumerate(SKILLS.items()):
-        static, adaptive, levels = [], [], []
+        static, plain, adaptive, levels = [], [], [], []
         for k in range(n_seeds):
             run_seed = seed * 1000 + i * 100 + k
             static.append(_flow_rate(run_player(skill, waves, run_seed, adaptive=False)))
+            plain.append(_flow_rate(run_player(skill, waves, run_seed, adaptive=True, plain=True)))
             log = run_player(skill, waves, run_seed, adaptive=True)
             adaptive.append(_flow_rate(log))
             levels.append([w["level"] for w in log])
         out["static"][name] = float(np.mean(static))
+        out["plain"][name] = float(np.mean(plain))
         out["adaptive"][name] = float(np.mean(adaptive))
         out["levels"][name] = np.mean(levels, axis=0).tolist()
     return out
@@ -103,13 +107,13 @@ def save_chart(path: Path = TEMPO / "eval.png", waves: int = 30, seed: int = 0) 
     x = np.arange(len(names))
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 4.8))
 
-    w = 0.38
-    s_vals = [r["static"][n] * 100 for n in names]
-    a_vals = [r["adaptive"][n] * 100 for n in names]
-    b1 = ax1.bar(x - w / 2, s_vals, w, label=f"Fixed level {FIXED_LEVEL}", color="#9a9a9a")
-    b2 = ax1.bar(x + w / 2, a_vals, w, label="Adaptive (Thompson sampling)", color="#e4002b")
-    ax1.bar_label(b1, fmt="%.0f%%", fontsize=9)
-    ax1.bar_label(b2, fmt="%.0f%%", fontsize=9)
+    w = 0.27
+    series = [("static", f"Fixed level {FIXED_LEVEL}", "#9a9a9a"),
+              ("plain", "Plain Thompson sampling", "#f2a0ae"),
+              ("adaptive", "Tempo bandit (tuned)", "#e4002b")]
+    for j, (key, label, color) in enumerate(series):
+        bars = ax1.bar(x + (j - 1) * w, [r[key][n] * 100 for n in names], w, label=label, color=color)
+        ax1.bar_label(bars, fmt="%.0f%%", fontsize=8)
     ax1.set_xticks(x, [f"{n.capitalize()}\n(simulated)" for n in names])
     ax1.set_ylabel("Waves in flow (%)")
     ax1.set_ylim(0, 100)

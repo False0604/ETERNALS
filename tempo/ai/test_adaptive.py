@@ -25,6 +25,31 @@ def test_update_moves_belief():
     assert b.belief()[2] > 0.5 > b.belief()[1]
 
 
+def test_too_easy_is_shared_downwards():
+    b = FlowBandit(discount=1.0)
+    b.update(3, False, survived=True, damage_taken_ratio=0.05)
+    assert b.beta == [2.0, 2.0, 2.0, 1.0, 1.0]
+
+
+def test_too_hard_is_shared_upwards():
+    b = FlowBandit(discount=1.0)
+    b.update(3, False, survived=False, damage_taken_ratio=0.5)
+    assert b.beta == [1.0, 1.0, 2.0, 2.0, 2.0]
+
+
+def test_plain_mode_shares_nothing():
+    b = FlowBandit(share=0.0, discount=1.0)
+    b.update(3, False, survived=True, damage_taken_ratio=0.05)
+    assert b.beta == [1.0, 1.0, 2.0, 1.0, 1.0]
+
+
+def test_discount_shrinks_old_evidence():
+    b = FlowBandit(discount=0.5)
+    b.update(3, True)
+    b.update(1, True)
+    assert b.alpha[2] == 1.5 and b.alpha[0] == 2.0
+
+
 def test_next_level_stays_within_one():
     b = FlowBandit(seed=1)
     for current in range(1, 6):

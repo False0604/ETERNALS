@@ -9,6 +9,15 @@ Choosing the next level:
   - otherwise draw one sample from the Beta posterior of current - 1, current
     and current + 1 (clipped to the valid range) and play the highest draw
 
+Two additions, tuned on simulated players (see ai/sim.py):
+  - share: a wave that missed flow tells us which way it missed. Too easy
+    (survived, lost < 20%) at level d means every level below d is too easy as
+    well, so they get the failure too. Too hard (died, or lost > 70%) means
+    every level above d is too hard as well.
+  - discount: before each update old evidence is shrunk toward the prior by
+    this factor, because players get better while they play.
+Set share=0 and discount=1 to get plain Thompson sampling.
+
 Method follows the per-segment Beta/Thompson setup in arXiv 1510.07889.
 The 20 to 70% health-loss band is our own choice, not a value from the
 literature.
@@ -20,6 +29,8 @@ import numpy as np
 FLOW_LOW = 0.2
 FLOW_HIGH = 0.7
 DEATHS_TO_FORCE_DOWN = 2
+SHARE = 1.0
+DISCOUNT = 0.95
 
 
 def is_in_flow(survived: bool, damage_taken_ratio: float) -> bool:
@@ -27,25 +38,43 @@ def is_in_flow(survived: bool, damage_taken_ratio: float) -> bool:
 
 
 class FlowBandit:
-    def __init__(self, n_levels: int = 5, start: int = 3, seed: int | None = None):
+    def __init__(self, n_levels: int = 5, start: int = 3, seed: int | None = None,
+                 share: float = SHARE, discount: float = DISCOUNT):
         if not 1 <= start <= n_levels:
             raise ValueError("start must be between 1 and n_levels")
+        if not 0 < discount <= 1:
+            raise ValueError("discount must be in (0, 1]")
         self.n = n_levels
         self.start = start
-        self.alpha = [1.0] * n_levels   # in-flow waves + 1, index 0 = level 1
-        self.beta = [1.0] * n_levels    # not-in-flow waves + 1
+        self.share = share
+        self.discount = discount
+        self.alpha = [1.0] * n_levels   # in-flow evidence + 1, index 0 = level 1
+        self.beta = [1.0] * n_levels    # not-in-flow evidence + 1
         self.rng = np.random.default_rng(seed)
 
     def _check(self, level: int) -> None:
         if not 1 <= level <= self.n:
             raise ValueError(f"level must be between 1 and {self.n}, got {level}")
 
-    def update(self, level: int, in_flow: bool) -> None:
+    def update(self, level: int, in_flow: bool, survived: bool | None = None,
+               damage_taken_ratio: float | None = None) -> None:
+        """Record one wave. survived and damage_taken_ratio are optional; without
+        them the miss direction is unknown and nothing is shared."""
         self._check(level)
+        if self.discount < 1:
+            self.alpha = [1 + (a - 1) * self.discount for a in self.alpha]
+            self.beta = [1 + (b - 1) * self.discount for b in self.beta]
+        i = level - 1
         if in_flow:
-            self.alpha[level - 1] += 1
-        else:
-            self.beta[level - 1] += 1
+            self.alpha[i] += 1
+            return
+        self.beta[i] += 1
+        if not self.share or survived is None or damage_taken_ratio is None:
+            return
+        too_easy = survived and damage_taken_ratio < FLOW_LOW
+        others = range(0, i) if too_easy else range(i + 1, self.n)
+        for j in others:
+            self.beta[j] += self.share
 
     def candidates(self, current: int) -> list[int]:
         self._check(current)
