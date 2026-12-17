@@ -152,7 +152,11 @@ def test_heatmap_and_signals():
 def test_template_tips_quote_the_evidence():
     out = tips(FEATS, "Struggling", DEATHS, extra_signals([{"deaths": DEATHS}]), llm=None)
     assert out["source"] == "template" and len(out["tips"]) == 3
-    assert any("20%" in t for t in out["tips"])          # accuracy quoted
+    from ai.tips import _allowed_numbers, _numbers
+    ev = evidence(FEATS, DEATHS, extra_signals([{"deaths": DEATHS}]))
+    assert sum(bool(_numbers(t)) for t in out["tips"]) >= 2          # tips quote the player's numbers
+    assert all(x in _allowed_numbers(ev) for t in out["tips"] for x in _numbers(t))
+    assert all(len(t.split()) <= 20 for t in out["tips"])
     assert {e["id"] for e in out["evidence"]} >= {"accuracy", "deadliest_enemy"}
 
 

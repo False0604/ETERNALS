@@ -153,7 +153,10 @@ Server keeps one `FlowBandit` per player in memory and stores every wave in SQLi
 - `GET /api/flow_check`: agreement between our flow label and players' answers (accuracy, Cohen's kappa, confusion matrix), the per-player bands, and the session questionnaire correlation.
 - `DELETE /api/player/{player_id}`: deletes the player's waves, surveys, sessions and name.
 - `GET /api/player/{id}/profile` adds `signals` (deaths and damage by enemy type, a 4×3 death heatmap with its hotspot, time to first damage, headshot rate) and `flow_band`.
-- `GET /api/player/{id}/tips` adds `evidence`, the facts each tip is built from, and `note` when the LLM answer was rejected. With 2 or more sessions it coaches on the latest one and compares it with the one before. The LLM runs only when `LLM_PROVIDER`, that provider's key and `LLM_MODEL` are set in `.env`. Every number in an LLM tip must come from the evidence, or the templates are used.
+- `GET /api/player/{id}/profile` also has P4's profile layers: `skill_level` (Beginner / Intermediate / Advanced), `strengths`, `weaknesses`, `trend` (improving / steady / declining / insufficient_data), `cluster_confidence` and `cluster_probabilities`. The clusters come from `ai/cluster_model.pkl`; retrain with `python -m ai.analytics`.
+- `GET /api/player/{id}/tips` adds `evidence`, the facts each tip is built from, and `note` when the LLM answer was rejected. With 2 or more sessions it coaches on the latest one and compares it with the one before. The LLM runs when any provider key is in `.env` (`LLM_PROVIDER` picks one if several are set; `LLM_MODEL` overrides the default model). Tips are at most 20 words, and every number in an LLM tip must come from the evidence, or the templates are used.
+- `TEMPO_DB` (environment variable) points the server at another SQLite file, for test runs.
+- Tests: `python -m pytest ai tests` from `tempo/` (`tests/` holds P4's analytics tests). Integration steps: `INTEGRATION.md`.
 - `GET /api/bench` returns the simulated-player benchmark (`ai/bench.py`). `GET /api/engine` shows which engine options are on.
 - Engine options, via environment variables, all off by default: `TEMPO_HOLD=2` (stay at least 2 waves at a new level), `TEMPO_CHANGE=1` (change detection), `TEMPO_PACING=1` (build-up, peak, relax). See `docs/eval/README.md` for why they are off.
 

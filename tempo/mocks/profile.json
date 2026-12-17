@@ -1,7 +1,126 @@
-{"player_id": "p_1", "flow_rate": 0.64,
- "waves": [{"wave_no": 1, "level": 3, "in_flow": false, "damage_taken_ratio": 0.9},
-           {"wave_no": 2, "level": 2, "in_flow": true, "damage_taken_ratio": 0.5},
-           {"wave_no": 3, "level": 3, "in_flow": true, "damage_taken_ratio": 0.6}],
- "features": {"accuracy": 0.51, "avg_reaction_ms": 420, "dmg_per_min": 0.8, "wall_time_ratio": 0.18, "speed_px_s": 173},
- "cluster": "Cautious",
- "deaths": [{"x": 312, "y": 140, "enemy_type": "shooter"}]}
+{
+ "player_id": "p_1",
+ "flow_rate": 0.33,
+ "waves": [
+  {
+   "wave_no": 1,
+   "level": 3,
+   "in_flow": false,
+   "damage_taken_ratio": 1.0
+  },
+  {
+   "wave_no": 2,
+   "level": 2,
+   "in_flow": false,
+   "damage_taken_ratio": 1.0
+  },
+  {
+   "wave_no": 3,
+   "level": 1,
+   "in_flow": false,
+   "damage_taken_ratio": 0.16860648871648376
+  },
+  {
+   "wave_no": 4,
+   "level": 1,
+   "in_flow": false,
+   "damage_taken_ratio": 0.0
+  },
+  {
+   "wave_no": 5,
+   "level": 2,
+   "in_flow": true,
+   "damage_taken_ratio": 0.5618853077372387
+  },
+  {
+   "wave_no": 6,
+   "level": 1,
+   "in_flow": true,
+   "damage_taken_ratio": 0.2322708717424191
+  }
+ ],
+ "features": {
+  "accuracy": 0.4183,
+  "avg_reaction_ms": 532.9,
+  "dmg_per_min": 0.9876,
+  "wall_time_ratio": 0.1431,
+  "speed_px_s": 160.6
+ },
+ "cluster": "Struggling",
+ "deaths": [
+  {
+   "x": 329.9380195047111,
+   "y": 17.85137438298625,
+   "enemy_type": "rusher"
+  },
+  {
+   "x": 641.1399745187092,
+   "y": 381.699770943141,
+   "enemy_type": "elite"
+  }
+ ],
+ "cluster_confidence": 0.5908,
+ "cluster_probabilities": {
+  "Struggling": 0.5908,
+  "Aggressive": 0.1887,
+  "Cautious": 0.2205
+ },
+ "skill_level": "Intermediate",
+ "strengths": [
+  "Strong arena positioning"
+ ],
+ "weaknesses": [
+  "Low shot accuracy",
+  "Slow reaction time"
+ ],
+ "trend": "improving",
+ "signals": {
+  "deaths": 2,
+  "deaths_by_enemy": {
+   "rusher": 1,
+   "elite": 1
+  },
+  "damage_share_by_enemy": {},
+  "avg_time_to_first_damage_s": 6.5,
+  "headshot_rate": null,
+  "heatmap": {
+   "bins": [
+    4,
+    3
+   ],
+   "grid": [
+    [
+     0,
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "hotspot": {
+    "cell": [
+     1,
+     0
+    ],
+    "name": "top centre-left",
+    "deaths": 1,
+    "share": 0.5
+   }
+  }
+ },
+ "flow_band": [
+  0.2,
+  0.7
+ ]
+}

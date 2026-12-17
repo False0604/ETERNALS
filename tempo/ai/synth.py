@@ -1,44 +1,61 @@
-"""Synthetic sessions for training the playstyle clusters. Owner: P4.
+"""Synthetic player session generator for Tempo (P4).
 
-These are SYNTHETIC sessions, not real players. Three archetypes:
-  aggressive  = high movement speed, low accuracy, fast reactions
-  cautious    = lots of time near walls, slow reactions, accurate, low damage
-  struggling  = takes heavy damage, low accuracy, slow reactions
-
-Each session has the same keys as analytics.session_features, plus
-"archetype" (the true label, used only to check the clustering).
-Skewed features (reaction time, damage per minute, speed) are drawn from
-log-normal distributions so the log-transform in analytics.py has a purpose.
+These are SYNTHETIC sessions, not real players. Each session has the same keys
+as analytics.session_features, plus "archetype" (the true label, used only to
+check the clustering).
 """
+
 from __future__ import annotations
 
 import numpy as np
 
 ARCHETYPES = ("aggressive", "cautious", "struggling")
 
-# per archetype: accuracy (beta a, b), reaction ms (median, sigma),
-# dmg_per_min (median, sigma), wall_time_ratio (beta a, b), speed px/s (median, sigma)
-_PARAMS = {
-    "aggressive": {"acc": (7, 11), "react": (330, 0.18), "dmg": (1.0, 0.25), "wall": (2, 22), "speed": (230, 0.15)},
-    "cautious":   {"acc": (12, 9), "react": (560, 0.18), "dmg": (0.55, 0.25), "wall": (8, 16), "speed": (120, 0.2)},
-    "struggling": {"acc": (5, 12), "react": (600, 0.2), "dmg": (1.7, 0.2), "wall": (4, 20), "speed": (150, 0.2)},
-}
-
-
-def _one(rng: np.random.Generator, archetype: str) -> dict:
-    p = _PARAMS[archetype]
-    return {
-        "accuracy": round(float(rng.beta(*p["acc"])), 3),
-        "avg_reaction_ms": round(float(rng.lognormal(np.log(p["react"][0]), p["react"][1])), 1),
-        "dmg_per_min": round(float(rng.lognormal(np.log(p["dmg"][0]), p["dmg"][1])), 3),
-        "wall_time_ratio": round(float(rng.beta(*p["wall"])), 3),
-        "speed_px_s": round(float(rng.lognormal(np.log(p["speed"][0]), p["speed"][1])), 1),
-        "archetype": archetype,
-    }
-
 
 def make_sessions(n: int = 300, seed: int = 0) -> list[dict]:
+    """Generate `n` synthetic player feature dicts across 3 archetypes.
+
+    Archetypes:
+    - Aggressive: high speed_px_s, low accuracy, fast reaction, low wall_time_ratio
+    - Cautious: high wall_time_ratio, slow avg_reaction_ms, lower speed_px_s
+    - Struggling: high dmg_per_min, lower accuracy, slower reaction
+    """
     rng = np.random.default_rng(seed)
-    labels = [ARCHETYPES[i % len(ARCHETYPES)] for i in range(n)]
-    rng.shuffle(labels)
-    return [_one(rng, a) for a in labels]
+    counts = [n // 3, n // 3, n - 2 * (n // 3)]
+    sessions: list[dict] = []
+
+    # Aggressive: fast movement, sprays shots (low accuracy), low wall hugging
+    for _ in range(counts[0]):
+        sessions.append({
+            "accuracy": float(np.clip(rng.normal(0.34, 0.06), 0.12, 0.60)),
+            "avg_reaction_ms": float(np.clip(rng.lognormal(np.log(310), 0.14), 180.0, 600.0)),
+            "dmg_per_min": float(np.clip(rng.lognormal(np.log(0.75), 0.28), 0.15, 2.2)),
+            "wall_time_ratio": float(np.clip(rng.beta(2.0, 14.0), 0.02, 0.35)),
+            "speed_px_s": float(np.clip(rng.normal(245.0, 25.0), 160.0, 340.0)),
+            "archetype": "aggressive",
+        })
+
+    # Cautious: hugs walls, slower reaction, slower movement, steadier aim
+    for _ in range(counts[1]):
+        sessions.append({
+            "accuracy": float(np.clip(rng.normal(0.58, 0.08), 0.30, 0.88)),
+            "avg_reaction_ms": float(np.clip(rng.lognormal(np.log(540), 0.15), 320.0, 950.0)),
+            "dmg_per_min": float(np.clip(rng.lognormal(np.log(0.55), 0.26), 0.10, 1.8)),
+            "wall_time_ratio": float(np.clip(rng.beta(6.5, 9.5), 0.18, 0.70)),
+            "speed_px_s": float(np.clip(rng.normal(130.0, 20.0), 65.0, 200.0)),
+            "archetype": "cautious",
+        })
+
+    # Struggling: takes heavy damage, lower accuracy, slower reaction
+    for _ in range(counts[2]):
+        sessions.append({
+            "accuracy": float(np.clip(rng.normal(0.36, 0.08), 0.12, 0.65)),
+            "avg_reaction_ms": float(np.clip(rng.lognormal(np.log(510), 0.18), 280.0, 950.0)),
+            "dmg_per_min": float(np.clip(rng.lognormal(np.log(1.65), 0.24), 0.90, 3.5)),
+            "wall_time_ratio": float(np.clip(rng.beta(3.0, 10.0), 0.05, 0.50)),
+            "speed_px_s": float(np.clip(rng.normal(150.0, 24.0), 75.0, 230.0)),
+            "archetype": "struggling",
+        })
+
+    rng.shuffle(sessions)
+    return sessions

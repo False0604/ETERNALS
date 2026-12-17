@@ -1,9 +1,10 @@
 """SQLite storage. Owner: P2."""
 import json
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).with_name("tempo.db")
+DB_PATH = Path(os.getenv("TEMPO_DB") or Path(__file__).with_name("tempo.db"))   # TEMPO_DB: e.g. a test database
 
 
 def connect() -> sqlite3.Connection:

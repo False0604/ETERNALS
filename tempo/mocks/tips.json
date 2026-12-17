@@ -1,4 +1,52 @@
-{"tips": ["You lose most health to shooters. Strafe sideways instead of backing up.",
-          "Your accuracy drops after 20 s. Fire in short bursts.",
-          "You spend 18% of the wave near walls, which leaves you no escape route. Stay central."],
- "source": "template"}
+{
+ "tips": [
+  "You take the first hit 6.5 s into a wave. Find cover before engaging.",
+  "You react in 533 ms, typical is 458 ms. Pre-aim where enemies appear.",
+  "Focus on surviving each wave first; steady dodging keeps you in flow."
+ ],
+ "source": "template",
+ "evidence": [
+  {
+   "id": "first_hit",
+   "text": "you are first hit 6.5 s into a wave on average",
+   "value": 6.5
+  },
+  {
+   "id": "reaction",
+   "text": "reaction time 533 ms, typical 458 ms",
+   "value": 532.9,
+   "reference": 457.621
+  },
+  {
+   "id": "deadliest_enemy",
+   "text": "rusher enemies caused 1 of 2 deaths (50%)",
+   "value": 0.5,
+   "count": 1,
+   "total": 2,
+   "enemy": "rusher"
+  },
+  {
+   "id": "flow_rate",
+   "text": "33% of waves were a good challenge",
+   "value": 0.33
+  },
+  {
+   "id": "accuracy",
+   "text": "accuracy 42%, typical 42%",
+   "value": 0.4183,
+   "reference": 0.417
+  },
+  {
+   "id": "damage_taken",
+   "text": "damage taken 0.99 health per minute, typical 1.02",
+   "value": 0.9876,
+   "reference": 1.017
+  },
+  {
+   "id": "wall_time",
+   "text": "time near walls 14%, typical 26%",
+   "value": 0.1431,
+   "reference": 0.26
+  }
+ ]
+}

@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field
 
 from ai import flow_check
 from ai.adaptive import FLOW_HIGH, FLOW_LOW, FlowBandit, is_in_flow
-from ai.analytics import extra_signals, predict_cluster, session_features
+from ai.analytics import extra_signals, player_profile, session_features
 from ai.sim import run_eval
 from ai.tips import tips as make_tips
 from server.db import connect, delete_player, row_to_wave
@@ -227,16 +227,22 @@ def players():
 @app.get("/api/player/{player_id}/profile")
 def profile(player_id: str):
     waves = _waves(player_id)
-    feats = session_features(waves)
+    prof = player_profile(waves)   # features, cluster, skill level, strengths, weaknesses, trend
     deaths = [d for w in waves for d in w.get("deaths", [])]
     flow_rate = sum(w["in_flow"] for w in waves) / len(waves) if waves else 0.0
     return {
         "player_id": player_id,
         "flow_rate": round(flow_rate, 2),
         "waves": [{k: w[k] for k in ("wave_no", "level", "in_flow", "damage_taken_ratio")} for w in waves],
-        "features": feats,
-        "cluster": predict_cluster(feats),
+        "features": prof["features"],
+        "cluster": prof["cluster"],
         "deaths": deaths,
+        "cluster_confidence": prof["cluster_confidence"],
+        "cluster_probabilities": prof["cluster_probabilities"],
+        "skill_level": prof["skill_level"],
+        "strengths": prof["strengths"],
+        "weaknesses": prof["weaknesses"],
+        "trend": prof["trend"],
         "signals": extra_signals(waves),
         "flow_band": list(_band(player_id)) if waves else [FLOW_LOW, FLOW_HIGH],
     }
