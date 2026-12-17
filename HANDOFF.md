@@ -283,4 +283,30 @@ Concept sheets for the characters are in `tempo/env/blender/References/character
 
 Open: balance with real mouse and keyboard; levels 3-8 were played through with the test scripts only.
 
+## Next step: an AI difficulty model for the Unreal game
+
+The Unreal game still adapts with the rules-based director from iteration 1. The next job is to replace that with a real model, built by the AI side (P3/P4) on top of `tempo/ai/` and the server, with the game side (us) supplying data and applying the result.
+
+**What exists now**
+
+- `BP_EternalsGI.AnalyzePerformance` scores five skills (accuracy, reaction time, survivability, efficiency, mobility) into a skill score, then `ApplyDifficulty` maps the score linearly to a difficulty of 0.65-1.45, moving at most 0.12 per check. Difficulty sets `AggressionMul`, `FireRateMul`, `AccuracyMul`, `ReactionDelay`, `ExtraEnemies` and `AmbushSize`. Enemy health is never changed. Checks run at every level end and every 45 s inside a level.
+- At each level end the game logs one line, `[ETERNALS_TELEMETRY] {json}`, with `level, shots, hits, damage_taken, deaths, kills, time_s, dashes, avg_reaction_s, distance_cm, skill, tier, difficulty`.
+- The hook for a model is already in place: set `bUseExternalModel` and `ExternalDifficulty` on the game instance and `ApplyDifficulty` uses that value instead of the rule (still clamped to 0.6-1.5 and the 0.12 step).
+- `tempo/ai/adaptive.py` (`FlowBandit`, Thompson sampling over 5 levels) and `tempo/server/app.py` (`/api/session`, `/api/wave`, profile, tips, eval) were written for the 2D arena contract above, not for this game. The `tempo/ai/ue_bridge.py` that a comment in `BP_EternalsGI.bpdsl` mentions does not exist yet.
+
+**Game side (us)**
+
+1. Extend the telemetry with what iteration 2 added: seconds in cover, slides, seconds below 40 % health, cover pieces destroyed, health at level start and end, and one record per ambush (time to clear, damage taken, whether the player died).
+2. Send it to the server instead of only logging it. Recommended: enable UE's HTTP Blueprint plugin and POST the JSON from `BP_EternalsGI` at level end and at each 45 s check; read the reply into `ExternalDifficulty` (or into the individual multipliers, see below). Fallback if the plugin is not wanted: a small `tempo/ai/ue_bridge.py` that tails `Saved/Logs/MyProject.log` and posts each telemetry line.
+3. If the server does not answer within a second, keep the rules director. The game must never stall waiting for the model.
+
+**AI side (P3/P4)**
+
+1. A server endpoint for the Unreal game (for example `POST /api/ue/level`) that stores each record and returns the next settings.
+2. Replace the single difficulty number with a settings vector: aggression, fire rate, aim spread, reaction delay, extra enemies, ambush size, hazard interval (levels 7-8) and how much cover to place. A contextual bandit or a small learned policy over these, with "flow" as the reward (the player survives, takes 20-70 % damage, clears ambushes in a target time band), fits the existing `FlowBandit` idea.
+3. Update `sim.py` so the simulated player produces the new telemetry fields, and show in `/api/eval` that the model keeps more players in flow than the rules director does.
+4. Keep the guardrails: never change enemy health, clamp every setting, limit the change per step, and always return something the game can apply.
+
+**Done when** a full campaign run with the model switched on adapts level to level from the server's answers, falls back cleanly with the server off, and the eval chart beats the current rules director.
+
 **Git:** everything is committed locally on `main`, nothing is pushed (see "On hold" above for the push permission problem).
