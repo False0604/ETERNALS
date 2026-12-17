@@ -1,2 +1,13 @@
-{"session_id": "s_1", "player_id": "p_1", "level": 3,
- "params": {"enemy_speed": 120, "spawn_interval": 1.0, "enemy_hp": 2, "shooter_ratio": 0.2, "pickup_rate": 0.15}}
+{
+ "session_id": "s_1",
+ "player_id": "p_1",
+ "tier": 3,
+ "params": {
+  "cars": 18,
+  "car_speed": 10,
+  "hit_penalty_s": 5,
+  "time_per_shard_s": 26,
+  "hint_level": 1,
+  "time_base_s": 30
+ }
+}

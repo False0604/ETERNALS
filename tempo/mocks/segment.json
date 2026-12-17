@@ -1,0 +1,28 @@
+{
+ "next_tier": 4,
+ "params": {
+  "cars": 24,
+  "car_speed": 12,
+  "hit_penalty_s": 6,
+  "time_per_shard_s": 22,
+  "hint_level": 1,
+  "time_base_s": 30
+ },
+ "in_flow": true,
+ "score": 0.62,
+ "components": {
+  "pace": 0.71,
+  "efficiency": 0.72,
+  "safety": 0.06,
+  "margin": 0.46
+ },
+ "failed": false,
+ "belief": [
+  0.21,
+  0.38,
+  0.66,
+  0.58,
+  0.2
+ ],
+ "skill": 3.41
+}

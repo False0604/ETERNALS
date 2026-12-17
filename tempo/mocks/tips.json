@@ -1,4 +1,12 @@
-{"tips": ["You lose most health to shooters. Strafe sideways instead of backing up.",
-          "Your accuracy drops after 20 s. Fire in short bursts.",
-          "You spend 18% of the wave near walls, which leaves you no escape route. Stay central."],
- "source": "template"}
+{
+ "tips": [
+  "Cross roads behind passing cars, not in front of them. Hits cost you time.",
+  "Check the minimap first and head straight for the nearest cyan shard.",
+  "Use the minimap to plan a loop that passes every shard once."
+ ],
+ "source": "template",
+ "weakest": [
+  "hits_per_min",
+  "efficiency"
+ ]
+}

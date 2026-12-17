@@ -1,3 +1,0 @@
-{"next_level": 4,
- "params": {"enemy_speed": 150, "spawn_interval": 0.75, "enemy_hp": 2, "shooter_ratio": 0.3, "pickup_rate": 0.10},
- "in_flow": true, "belief": [0.20, 0.35, 0.62, 0.55, 0.18]}

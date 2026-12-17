@@ -1,0 +1,23 @@
+{
+ "session_id": "s_1",
+ "level": 1,
+ "tier": 3,
+ "seg_no": 4,
+ "duration_s": 21.5,
+ "direct_m": 118,
+ "walked_m": 164,
+ "hits": 1,
+ "idle_s": 2.1,
+ "sprint_s": 12.4,
+ "yaw_sweep_deg": 540,
+ "npc_talks": 1,
+ "time_left_s": 61.0,
+ "time_limit_s": 134,
+ "end_reason": "shard",
+ "hit_positions": [
+  {
+   "x": 12.5,
+   "z": -40.2
+  }
+ ]
+}

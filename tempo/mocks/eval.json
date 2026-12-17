@@ -1,4 +1,82 @@
-{"waves": 30, "players": ["novice", "average", "expert"],
- "static_flow_rate":   {"novice": 0.20, "average": 0.55, "expert": 0.15},
- "adaptive_flow_rate": {"novice": 0.60, "average": 0.68, "expert": 0.62},
- "note": "placeholder numbers, simulated players"}
+{
+ "segments": 40,
+ "seeds": 20,
+ "players": [
+  "novice",
+  "average",
+  "expert"
+ ],
+ "policies": [
+  "static",
+  "elo",
+  "ts",
+  "hybrid"
+ ],
+ "flow_rate": {
+  "static": {
+   "novice": 0.165,
+   "average": 0.519,
+   "expert": 0.02
+  },
+  "elo": {
+   "novice": 0.731,
+   "average": 0.729,
+   "expert": 0.341
+  },
+  "ts": {
+   "novice": 0.622,
+   "average": 0.551,
+   "expert": 0.514
+  },
+  "hybrid": {
+   "novice": 0.71,
+   "average": 0.685,
+   "expert": 0.506
+  }
+ },
+ "settle_segments": {
+  "static": {
+   "novice": 1.0,
+   "average": 0.0,
+   "expert": 40.0
+  },
+  "elo": {
+   "novice": 1.0,
+   "average": 0.0,
+   "expert": 5.6
+  },
+  "ts": {
+   "novice": 11.6,
+   "average": 24.9,
+   "expert": 15.2
+  },
+  "hybrid": {
+   "novice": 3.0,
+   "average": 10.1,
+   "expert": 8.7
+  }
+ },
+ "regret": {
+  "static": {
+   "novice": 25.35,
+   "average": 13.64,
+   "expert": 30.21
+  },
+  "elo": {
+   "novice": 1.93,
+   "average": 5.34,
+   "expert": 16.53
+  },
+  "ts": {
+   "novice": 6.11,
+   "average": 12.48,
+   "expert": 9.58
+  },
+  "hybrid": {
+   "novice": 3.26,
+   "average": 6.46,
+   "expert": 9.87
+  }
+ },
+ "note": "simulated players"
+}

@@ -1,7 +1,51 @@
-{"player_id": "p_1", "flow_rate": 0.64,
- "waves": [{"wave_no": 1, "level": 3, "in_flow": false, "damage_taken_ratio": 0.9},
-           {"wave_no": 2, "level": 2, "in_flow": true, "damage_taken_ratio": 0.5},
-           {"wave_no": 3, "level": 3, "in_flow": true, "damage_taken_ratio": 0.6}],
- "features": {"accuracy": 0.51, "avg_reaction_ms": 420, "dmg_per_min": 0.8, "wall_time_ratio": 0.18, "speed_px_s": 173},
- "cluster": "Cautious",
- "deaths": [{"x": 312, "y": 140, "enemy_type": "shooter"}]}
+{
+ "player_id": "p_1",
+ "flow_rate": 0.64,
+ "tier": 4,
+ "belief": [
+  0.21,
+  0.38,
+  0.66,
+  0.58,
+  0.2
+ ],
+ "segments": [
+  {
+   "seg_no": 1,
+   "level": 1,
+   "tier": 3,
+   "score": 0.86,
+   "in_flow": false,
+   "failed": false
+  },
+  {
+   "seg_no": 2,
+   "level": 1,
+   "tier": 4,
+   "score": 0.63,
+   "in_flow": true,
+   "failed": false
+  }
+ ],
+ "skill_history": [
+  3.15,
+  3.41
+ ],
+ "features": {
+  "pace": 0.71,
+  "efficiency": 0.72,
+  "hits_per_min": 1.1,
+  "idle_ratio": 0.06,
+  "yaw_per_s": 24.0,
+  "sprint_ratio": 0.62,
+  "talks_per_min": 0.3,
+  "timeouts": 0
+ },
+ "cluster": "Speedrunner",
+ "hit_positions": [
+  {
+   "x": 12.5,
+   "z": -40.2
+  }
+ ]
+}
