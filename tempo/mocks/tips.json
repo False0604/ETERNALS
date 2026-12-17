@@ -1,11 +1,17 @@
 {
  "tips": [
+  "Accuracy is 14% against a typical 18%. Fire short bursts and lead targets.",
   "You take the first hit 6.5 s into a wave. Find cover before engaging.",
-  "You react in 533 ms, typical is 458 ms. Pre-aim where enemies appear.",
-  "Focus on surviving each wave first; steady dodging keeps you in flow."
+  "You react in 533 ms, typical is 455 ms. Pre-aim where enemies appear."
  ],
  "source": "template",
  "evidence": [
+  {
+   "id": "accuracy",
+   "text": "accuracy 14%, typical 18%",
+   "value": 0.145,
+   "reference": 0.185
+  },
   {
    "id": "first_hit",
    "text": "you are first hit 6.5 s into a wave on average",
@@ -13,9 +19,9 @@
   },
   {
    "id": "reaction",
-   "text": "reaction time 533 ms, typical 458 ms",
+   "text": "reaction time 533 ms, typical 455 ms",
    "value": 532.9,
-   "reference": 457.621
+   "reference": 454.553
   },
   {
    "id": "deadliest_enemy",
@@ -31,12 +37,6 @@
    "value": 0.33
   },
   {
-   "id": "accuracy",
-   "text": "accuracy 42%, typical 42%",
-   "value": 0.4183,
-   "reference": 0.417
-  },
-  {
    "id": "damage_taken",
    "text": "damage taken 0.99 health per minute, typical 1.02",
    "value": 0.9876,
@@ -44,9 +44,9 @@
   },
   {
    "id": "wall_time",
-   "text": "time near walls 14%, typical 26%",
+   "text": "time near walls 14%, typical 25%",
    "value": 0.1431,
-   "reference": 0.26
+   "reference": 0.251
   }
  ]
 }

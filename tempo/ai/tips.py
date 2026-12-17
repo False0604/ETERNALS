@@ -15,8 +15,9 @@ Provider: LLM_PROVIDER in .env if its key is set, otherwise the first key
 found (GEMINI_API_KEY / GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY).
 LLM_MODEL overrides the provider's default model.
 
-"Typical" values are means over synthetic sessions (ai/synth.py), not real
-players, until real data replaces them.
+"Typical" accuracy and headshot rate are REAL medians (Call of Duty: MW
+leaderboard players, ai/real_data.py); the other typical values are means over
+synthetic sessions (ai/synth.py) until real game data replaces them.
 """
 from __future__ import annotations
 
@@ -105,7 +106,10 @@ def evidence(features: dict, deaths: list[dict], signals: dict | None = None,
     if ttfd is not None:
         add("first_hit", f"you are first hit {ttfd:.1f} s into a wave on average", (8.0 - ttfd) / 8.0, value=ttfd)
     hs = s.get("headshot_rate")
-    if hs is not None:
+    if hs is not None and t.get("headshot_rate"):
+        th = t["headshot_rate"]
+        add("headshots", f"headshot rate {_pct(hs)}, typical {_pct(th)}", (th - hs) / th, value=hs, reference=th)
+    elif hs is not None:
         add("headshots", f"headshot rate {_pct(hs)}", 0.25 - hs, value=hs)
     if previous and previous.get("accuracy") and acc:
         diff = acc - previous["accuracy"]
@@ -130,7 +134,9 @@ TEMPLATES: dict[str, Callable[[dict], str]] = {
     "death_hotspot": lambda e: f"{e['count']} deaths happened in the {e['area']} of the map. Clear it first or avoid it.",
     "damage_source": lambda e: f"{e['enemy'].capitalize()} enemies dealt {_pct(e['value'])} of your damage. Break line of sight when they aim.",
     "first_hit": lambda e: f"You take the first hit {e['value']:.1f} s into a wave. Find cover before engaging.",
-    "headshots": lambda e: f"Headshot rate is {_pct(e['value'])}. Aim at head height to finish enemies faster.",
+    "headshots": lambda e: (f"Headshot rate is {_pct(e['value'])}, typical is {_pct(e['reference'])}. Aim at head height."
+                            if e.get("reference") else
+                            f"Headshot rate is {_pct(e['value'])}. Aim at head height to finish enemies faster."),
     "accuracy_trend": lambda e: (f"Accuracy rose from {_pct(e['reference'])} to {_pct(e['value'])} since last session. Keep it up."
                                  if e["value"] >= e["reference"] else
                                  f"Accuracy fell from {_pct(e['reference'])} to {_pct(e['value'])} since last session. Slow your shots."),

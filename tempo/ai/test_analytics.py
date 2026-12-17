@@ -28,11 +28,12 @@ def test_every_cluster_gets_a_distinct_name():
 
 
 def test_obvious_players_get_the_right_label():
-    assert predict_cluster({"accuracy": 0.35, "avg_reaction_ms": 300, "dmg_per_min": 1.0,
+    # accuracy on the real-player scale (median 18.5%, ai/real_data.py)
+    assert predict_cluster({"accuracy": 0.15, "avg_reaction_ms": 300, "dmg_per_min": 1.0,
                             "wall_time_ratio": 0.05, "speed_px_s": 260}) == "Aggressive"
-    assert predict_cluster({"accuracy": 0.6, "avg_reaction_ms": 600, "dmg_per_min": 0.5,
+    assert predict_cluster({"accuracy": 0.21, "avg_reaction_ms": 600, "dmg_per_min": 0.5,
                             "wall_time_ratio": 0.35, "speed_px_s": 110}) == "Cautious"
-    assert predict_cluster({"accuracy": 0.25, "avg_reaction_ms": 620, "dmg_per_min": 2.0,
+    assert predict_cluster({"accuracy": 0.14, "avg_reaction_ms": 620, "dmg_per_min": 2.0,
                             "wall_time_ratio": 0.15, "speed_px_s": 150}) == "Struggling"
 
 

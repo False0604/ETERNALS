@@ -1,0 +1,41 @@
+{
+ "clusters": {
+  "synthetic": {
+   "silhouette": 0.461,
+   "stability_ari": 1.0,
+   "heldout_label_accuracy": 0.997,
+   "sessions": 665
+  },
+  "real_players": {
+   "silhouette": 0.264,
+   "stability_ari": 0.564,
+   "players": 665
+  }
+ },
+ "gru_mae": {
+  "unseen": 0.071,
+  "unseen_baseline": 0.229,
+  "outside_range": 0.0782,
+  "outside_range_baseline": 0.2131
+ },
+ "engine_flow_rate_unseen": {
+  "fixed": 0.3,
+  "plain": 0.442,
+  "tuned": 0.49,
+  "neural": 0.589,
+  "oracle": 0.615
+ },
+ "ope_abs_error": {
+  "ipw": 0.0016,
+  "snipw": 0.0029,
+  "dm": 0.0232,
+  "dr": 0.0001
+ },
+ "ope_truth": 0.5128,
+ "engagement_synthetic": {
+  "accuracy_all_features": 0.916,
+  "accuracy_difficulty_only": 0.484,
+  "majority_baseline": 0.484,
+  "difficulty_vs_engagement_p": 0.383
+ }
+}

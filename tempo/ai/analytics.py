@@ -8,7 +8,9 @@ Pipeline:
      is saved to cluster_model.pkl and loaded on first use
   5. name each cluster from its centroid: most damage taken = Struggling,
      fastest of the rest = Aggressive, the last = Cautious
-  6. player_profile: strengths, weaknesses, skill level and trend (layers 3 and 5)
+  6. player_profile: strengths, weaknesses, skill level and trend (layers 3 and 5).
+     The accuracy cut-offs and the accuracy part of the skill score come from
+     real players' percentiles (ai/real_data.py) when data/processed exists.
   7. extra_signals: death positions (heatmap) and killer enemy types, plus
      optional damage-by-enemy, time to first damage and headshot rate
 
@@ -216,6 +218,22 @@ def predict_cluster(features: dict) -> str:
     return _cluster_names[cluster_id]
 
 
+def accuracy_cutoffs() -> tuple[float, float]:
+    """(weak below, strong at or above): the 25th and 75th percentile of REAL
+    players' accuracy (ai/real_data.py), or the original 0.50 split without data."""
+    from ai.real_data import quantile
+    lo, hi = quantile("accuracy", 0.25), quantile("accuracy", 0.75)
+    return (lo, hi) if lo is not None and hi is not None else (0.50, 0.50)
+
+
+def accuracy_score(accuracy: float) -> float:
+    """0..1 accuracy score for the skill level: the share of real players this
+    accuracy beats, or the raw accuracy without data."""
+    from ai.real_data import percentile_of
+    p = percentile_of("accuracy", accuracy)
+    return accuracy if p is None else p
+
+
 def player_profile(waves: list[dict]) -> dict:
     """Build Layer 3 player profile (strengths, weaknesses, skill level) and Layer 5 trend."""
     features = session_features(waves)
@@ -224,9 +242,10 @@ def player_profile(waves: list[dict]) -> dict:
     strengths: list[str] = []
     weaknesses: list[str] = []
 
-    if features["accuracy"] >= 0.50:
+    weak_acc, strong_acc = accuracy_cutoffs()
+    if features["accuracy"] >= strong_acc:
         strengths.append("Accurate shooting")
-    elif waves:
+    elif waves and features["accuracy"] < weak_acc:
         weaknesses.append("Low shot accuracy")
 
     if features["avg_reaction_ms"] <= 380 and waves:
@@ -255,7 +274,7 @@ def player_profile(waves: list[dict]) -> dict:
         else 0.0
     )
     score = (
-        features["accuracy"] * 0.4
+        accuracy_score(features["accuracy"]) * 0.4
         + survived_rate * 0.4
         + max(0.0, 1.0 - features["dmg_per_min"] / 2.5) * 0.2
     )
@@ -343,11 +362,18 @@ def extra_signals(waves: list[dict]) -> dict:
 
 
 def population_means() -> dict:
-    """Mean of each cluster feature over 300 synthetic sessions, as a reference
-    point for tips ("your accuracy 31%, typical 45%")."""
+    """Reference values for tips ("your accuracy 12%, typical 19%"): the REAL
+    median for accuracy and headshot rate (ai/real_data.py), and the mean over
+    300 synthetic sessions for features the real data lacks."""
+    from ai.real_data import quantile
     from ai.synth import make_sessions
     rows = make_sessions(300, seed=SEED)
-    return {f: round(float(np.mean([r[f] for r in rows])), 3) for f in FEATURE_KEYS}
+    out = {f: round(float(np.mean([r[f] for r in rows])), 3) for f in FEATURE_KEYS}
+    for f in ("accuracy", "headshot_rate"):
+        q = quantile(f, 0.5)
+        if q is not None:
+            out[f] = round(q, 3)
+    return out
 
 
 # ---- checks and reports ------------------------------------------------------------------

@@ -65,22 +65,24 @@ def test_fit_and_predict_clusters() -> None:
     sessions = make_sessions(n=300, seed=42)
     analytics.fit_clusters(sessions)
 
+    # accuracies on the real-player scale (median 18.5%, ai/real_data.py);
+    # the original 0.30 / 0.60 / 0.32 are above almost every real player
     aggressive = {
-        "accuracy": 0.30,
+        "accuracy": 0.15,
         "avg_reaction_ms": 290,
         "dmg_per_min": 0.70,
         "wall_time_ratio": 0.08,
         "speed_px_s": 255,
     }
     cautious = {
-        "accuracy": 0.60,
+        "accuracy": 0.21,
         "avg_reaction_ms": 580,
         "dmg_per_min": 0.50,
         "wall_time_ratio": 0.45,
         "speed_px_s": 120,
     }
     struggling = {
-        "accuracy": 0.32,
+        "accuracy": 0.17,
         "avg_reaction_ms": 520,
         "dmg_per_min": 1.85,
         "wall_time_ratio": 0.22,

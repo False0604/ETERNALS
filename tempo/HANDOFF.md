@@ -156,6 +156,13 @@ Server keeps one `FlowBandit` per player in memory and stores every wave in SQLi
 - `GET /api/player/{id}/profile` also has P4's profile layers: `skill_level` (Beginner / Intermediate / Advanced), `strengths`, `weaknesses`, `trend` (improving / steady / declining / insufficient_data), `cluster_confidence` and `cluster_probabilities`. The clusters come from `ai/cluster_model.pkl`; retrain with `python -m ai.analytics`.
 - `GET /api/player/{id}/tips` adds `evidence`, the facts each tip is built from, and `note` when the LLM answer was rejected. With 2 or more sessions it coaches on the latest one and compares it with the one before. The LLM runs when any provider key is in `.env` (`LLM_PROVIDER` picks one if several are set; `LLM_MODEL` overrides the default model). Tips are at most 20 words, and every number in an LLM tip must come from the evidence, or the templates are used.
 - `TEMPO_DB` (environment variable) points the server at another SQLite file, for test runs.
+- **Real data (Kaggle):** `tempo/data/` holds real Call of Duty: Modern Warfare player stats (CC0) and a synthetic engagement dataset (CC BY 4.0, used only as a side check). `python -m ai.real_data` rebuilds `data/processed/`. Real percentiles now drive:
+  - synthetic session accuracy
+  - the simulated players' accuracy (`ai/players.py`, so the GRU was retrained)
+  - the profile's accuracy strength/weakness cut-offs and the skill score
+  - "typical" accuracy and headshot rate in tips
+
+  Accuracy values in the API are unchanged in meaning (hits / shots), but expect real-shooter levels of about 10–25%. `data/README.md` has the details; `python -m ai.model_report` draws `docs/eval/5_model_accuracy.png`.
 - Tests: `python -m pytest ai tests` from `tempo/` (`tests/` holds P4's analytics tests). Integration steps: `INTEGRATION.md`.
 - `GET /api/bench` returns the simulated-player benchmark (`ai/bench.py`). `GET /api/engine` shows which engine options are on.
 - Engine options, via environment variables, all off by default: `TEMPO_HOLD=2` (stay at least 2 waves at a new level), `TEMPO_CHANGE=1` (change detection), `TEMPO_PACING=1` (build-up, peak, relax). See `docs/eval/README.md` for why they are off.

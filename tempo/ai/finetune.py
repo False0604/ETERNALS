@@ -154,7 +154,8 @@ def finetune(db: Path = DEFAULT_DB, steps: int = 300, lr: float = 1e-3, batch: i
             shutil.copy(weights_out, weights_out.with_name("player_gru_prev.pt"))
         torch.save({**ckpt, "state_dict": {k: v.cpu() for k, v in model.state_dict().items()}}, weights_out)
     else:
-        result["reason"] = "kept previous weights: no improvement on held-out real players"
+        result["reason"] = ("kept previous weights: no improvement on held-out real players" if after_real >= before_real
+                            else f"kept previous weights: simulated-player error rose by more than {SIM_MARGIN}")
     if weights_out == WEIGHTS:
         history = json.loads(LOG.read_text()) if LOG.exists() else []
         LOG.write_text(json.dumps(history + [{"time": time.strftime("%Y-%m-%d %H:%M"), **result}], indent=2) + "\n")

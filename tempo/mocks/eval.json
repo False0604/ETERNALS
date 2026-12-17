@@ -13,7 +13,7 @@
  "adaptive_flow_rate": {
   "novice": 0.61,
   "average": 0.65,
-  "expert": 0.62
+  "expert": 0.61
  },
  "note": "simulated players"
 }

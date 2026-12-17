@@ -79,7 +79,8 @@ class Player:
         mu = 0.45 + t["dmg_slope"] * (level - e) - 0.08 * c + 0.05 * a
         dmg = float(np.clip(mu + (0.1 + 0.06 * a) * r.standard_normal(), 0, 1))
         gap = level - e
-        acc = float(np.clip(0.3 + 0.08 * e - 0.15 * a + 0.1 * c - 0.03 * gap + 0.05 * r.standard_normal(), 0.05, 0.95))
+        acc = float(np.clip(0.10 + 0.028 * e - 0.03 * a + 0.025 * c - 0.008 * gap + 0.012 * r.standard_normal(),
+                            0.02, 0.6))   # real-shooter scale, as ai/players.py
         react = float(np.clip(600 - 50 * e + 120 * c - 80 * a + 40 * r.standard_normal(), 180, 1200))
         speed = float(np.clip(120 + 90 * a - 40 * c + 10 * e + 15 * r.standard_normal(), 30, 400))
         wall = float(np.clip(0.08 + 0.25 * c - 0.04 * a + 0.03 * r.standard_normal(), 0, 1))

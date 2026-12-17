@@ -22,6 +22,8 @@ dmg_slope = 0.25 this is exactly the player model in the team plan
 
 Telemetry (accuracy, reaction time, speed, wall time) depends on the same
 traits, so a model can infer the playstyle from what the game reports.
+Accuracy is on the scale of real shooter players (ai/real_data.py): about 11%
+at skill 1 and 25% at skill 5.
 All functions work on batches of players as torch tensors, on CPU or GPU.
 """
 from __future__ import annotations
@@ -123,7 +125,9 @@ def play_wave(t: dict, e: torch.Tensor, level: torch.Tensor, gen: torch.Generato
     survived = torch.rand(n, generator=gen, device=dev) < p_surv
     dmg = (mu[:, 0] + sd[:, 0] * rnd()).clamp(0, 1)
     a, c, gap = t["aggression"], t["caution"], level.float() - e
-    accuracy = (0.3 + 0.08 * e - 0.15 * a + 0.1 * c - 0.03 * gap + 0.05 * rnd()).clamp(0.05, 0.95)
+    # scaled to REAL shooter accuracy (Call of Duty: MW players, data/README.md):
+    # 5th-95th percentile 11-25%, median 18.5%
+    accuracy = (0.10 + 0.028 * e - 0.03 * a + 0.025 * c - 0.008 * gap + 0.012 * rnd()).clamp(0.02, 0.6)
     reaction = (600 - 50 * e + 120 * c - 80 * a + 40 * rnd()).clamp(180, 1200)
     speed = (120 + 90 * a - 40 * c + 10 * e + 15 * rnd()).clamp(30, 400)
     wall = (0.08 + 0.25 * c - 0.04 * a + 0.03 * rnd()).clamp(0, 1)

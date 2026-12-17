@@ -40,7 +40,7 @@
   }
  ],
  "features": {
-  "accuracy": 0.4183,
+  "accuracy": 0.145,
   "avg_reaction_ms": 532.9,
   "dmg_per_min": 0.9876,
   "wall_time_ratio": 0.1431,
@@ -59,11 +59,11 @@
    "enemy_type": "elite"
   }
  ],
- "cluster_confidence": 0.5908,
+ "cluster_confidence": 0.6082,
  "cluster_probabilities": {
-  "Struggling": 0.5908,
-  "Aggressive": 0.1887,
-  "Cautious": 0.2205
+  "Struggling": 0.6082,
+  "Cautious": 0.157,
+  "Aggressive": 0.2348
  },
  "skill_level": "Intermediate",
  "strengths": [

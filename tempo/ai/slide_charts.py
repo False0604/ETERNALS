@@ -147,8 +147,14 @@ Charts: `1_headline_fixed_vs_adaptive.png`, `2_level_over_time.png`, `3_any_play
 Regenerate: `python -m ai.eval_neural` (GPU), then `python -m ai.slide_charts`.
 """
     p = OUT / "README.md"
-    p.write_text(text)
+    kept = ""   # hand-written sections below the marker (benchmark, real data) survive a rerun
+    if p.exists() and KEEP_MARKER in p.read_text():
+        kept = p.read_text().split(KEEP_MARKER, 1)[1]
+    p.write_text(text + "\n" + KEEP_MARKER + kept)
     return p
+
+
+KEEP_MARKER = "<!-- end of generated section: slide_charts.py keeps everything below this line -->"
 
 
 def make_all() -> list[Path]:

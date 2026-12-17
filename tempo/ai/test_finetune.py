@@ -30,7 +30,8 @@ def _shifted_game_db(path, n_players=60, waves=30, seed=0):
             dmg = min(1.0, max(0.0, 0.60 + 0.25 * (level - s) + rnd.gauss(0, 0.1)))
             flow = survived and 0.2 <= dmg <= 0.7
             body = {"session_id": f"s{p}", "wave_no": w + 1, "level": level, "survived": survived,
-                    "damage_taken_ratio": round(dmg, 3), "shots": 60, "hits": int(60 * (0.3 + 0.06 * s)),
+                    # accuracy on the real-shooter scale, like the simulator (ai/players.py)
+                    "damage_taken_ratio": round(dmg, 3), "shots": 60, "hits": int(60 * (0.10 + 0.028 * s)),
                     "avg_reaction_ms": 650 - 50 * s, "distance_px": 4500, "wall_time_ratio": 0.15,
                     "duration_s": 30, "deaths": []}
             con.execute("INSERT INTO waves (session_id, player_id, wave_no, level, in_flow, body) VALUES (?,?,?,?,?,?)",

@@ -68,7 +68,7 @@ Invoke-RestMethod -Method Post http://localhost:8000/api/admin/reload_model
 
 ## Known limits
 
-- Every evaluation number comes from simulated players (`docs/eval/README.md`).
+- Most evaluation numbers come from simulated players (`docs/eval/README.md`). Accuracy and headshot reference values come from real Call of Duty players (`data/README.md`). If your game's accuracy runs much higher (big targets, aim assist), rebuild `data/processed/reference.json` from your own playtests.
 - The 20–70% health-loss flow band is our own choice. The surveys exist to check it.
 - Playstyle clusters are trained on synthetic sessions (`ai/cluster_model.pkl`). Retrain them with `python -m ai.analytics` once real sessions exist.
 - The engine options (`TEMPO_HOLD`, `TEMPO_CHANGE`, `TEMPO_PACING`) are off. See `docs/eval/README.md` for why.
