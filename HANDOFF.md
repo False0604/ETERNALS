@@ -310,3 +310,40 @@ The Unreal game still adapts with the rules-based director from iteration 1. The
 **Done when** a full campaign run with the model switched on adapts level to level from the server's answers, falls back cleanly with the server off, and the eval chart beats the current rules director.
 
 **Git:** everything is committed locally on `main`, nothing is pushed (see "On hold" above for the push permission problem).
+
+## Progress on the AI model integration (2026-12-17, paused)
+
+**Done**
+
+- Pulled the team's work: `origin/main` (15 commits: Tempo server, GRU player model, Kaggle reference data, dashboard, `tempo/unreal/TempoAdaptive` plugin, `SESSION_HANDOFF.md`, `tempo/INTEGRATION.md`) is merged into local `main` as `02c1c95`. The merge was clean. Still not pushed.
+- Read the teammate's docs. Their side is built for the 2D arena contract (`POST /api/wave`, 30 s waves, 5 levels). Nothing there talks to the Unreal game yet.
+- Found how to drive the open editor from outside: its MCP server is at `http://127.0.0.1:8000/mcp`. `tempo/env/unreal/game/ue_mcp.py` is a small client (`python ue_mcp.py run script.py`). Python runs through the toolset `editor_toolset.toolsets.python_scripting.PythonScriptingTools`, tool `execute_python`, argument `script={"content": ..., "language": "Python"}`.
+
+**Findings that change the plan**
+
+- The `TempoAdaptive` C++ plugin can't be used here: Visual Studio isn't installed and `MyProject` is Blueprint-only. Use Blueprint HTTP instead.
+- UE 5.9 ships `HttpBlueprint` (`Engine/Plugins/Web/HttpBlueprint`) and `JsonBlueprintUtilities`. Both are disabled in `MyProject.uproject`. Enabling them needs one editor restart (save open work first).
+- The editor's MCP server holds port 8000, which is also the Tempo server's default. Run Tempo on 8010: `python -m uvicorn server.app:app --port 8010` from `tempo/`.
+- torch is not installed in the system Python 3.12, so the server runs without the GRU prior (tuned bandit only). `pip install torch` turns the prior on.
+- The game already has the hook: `BP_EternalsGI.ApplyDifficulty` uses `ExternalDifficulty` when `bUseExternalModel` is set (clamped 0.6-1.5, step 0.12). Checks run from `BP_EternalsGM`: level end (`OnExitReached`), every 45 s (`ReceiveTick`, `AnalyzeTimer`) and on each death (`RecordDeath`).
+
+**Design decided (not written yet)**
+
+Server, new module `tempo/ai/ue_director.py` plus endpoints in `server/app.py`:
+- Five difficulty tiers, difficulty 0.70 / 0.85 / 1.00 / 1.20 / 1.40. Each tier is a full settings vector: aggression, fire rate, aim spread (`AccuracyMul`), reaction delay, extra enemies, ambush size, hazard interval (levels 7-8), cover share. Enemy health never changes.
+- One `FlowBandit` (from `ai/adaptive.py`) per player over the tiers. A sample is the stretch since the last check. The game sends cumulative level counters and the server takes the difference. Flow means no death in the stretch and damage, scaled to a 4-minute level, of 20-70 % of max health. A cleared ambush much faster than the target band counts as too easy. Two deaths in a row force the tier down.
+- `POST /api/ue/session` `{player_name, consent}` gives `{session_id, player_id, tier, settings}`. `POST /api/ue/sample` `{session_id, kind: check|death|level_end, level, counters..., ambushes}` gives `{tier, difficulty, settings, in_flow, belief}`. A new SQLite table `ue_samples` stores them. `GET /api/ue/eval` compares the model with the rules director.
+- `tempo/ai/ue_sim.py`: simulated players (novice, average, expert, plus a sharp-shooter who can't take hits and a tank with poor aim) that produce the game's telemetry fields. It also has a Python copy of the rules director (score from five skills, lerp 0.65-1.45, step 0.12), to show the model keeps more simulated players in flow.
+
+Game, all in the DSL under `tempo/env/unreal/game/dsl/`:
+- Enable the two plugins and restart the editor.
+- `BP_EternalsGI`: `ServerUrl` (default `http://127.0.0.1:8010`), a session id, and a `SendToModel(kind)` call at the end of `AnalyzePerformance`. On reply it sets `ExternalDifficulty`, the per-setting values and `bUseExternalModel`. A 1 s watchdog (Delay) turns `bUseExternalModel` off and the rules director carries on if there's no answer.
+- Extra telemetry: seconds in cover, slides, seconds below 40 % health, cover pieces destroyed, health at level start and end, one record per ambush.
+- `BP_EternalsGM`: hazard interval and the number of cover pieces placed read the new values. Show "model / rules" on the director panel.
+
+**Next, in order**
+
+1. Write `ai/ue_director.py`, `ai/ue_sim.py`, the endpoints and tests (`python -m pytest ai tests` must stay green).
+2. Enable `HttpBlueprint` + `JsonBlueprintUtilities`, restart the editor, and check the async HTTP node's schema with `BlueprintDslToolset.Schema` before writing the DSL.
+3. Wire the GI and GM, then play a campaign run in PIE with the server on and again with it off.
+4. Update `tempo/env/unreal/game/README.md` and this file, run the credit grep, commit.
