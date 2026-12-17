@@ -209,7 +209,7 @@ The 3D version replaces the 2D pygame scene as the main game. Everything in it i
 
 **Game side** (`tempo/game3d/`, three.js 0.187 + Vite):
 - First person. WASD to move, Shift to run, mouse or touchpad to look, left click to interact, Esc to pause.
-- 3 levels (Market Row, Hotel Strip, Tower District). Each level is a bigger city grid with more traffic. Collect every data shard, then click the green exit gate.
+- 4 levels: Shophouse Lane (built from the new street kit, see the next section), then Market Row, Hotel Strip, Tower District. Each level is a bigger city grid with more traffic. Collect every data shard, then click the green exit gate.
 - Left click also talks to pedestrians. Their lines are fixed text for now; this is where the LLM goes later.
 - Minimap bottom left: buildings, shards (cyan), exit gate (green), and you (pink arrow).
 - Street dressing: wet reflective road (environment map of neon panels), magenta haze, coloured shop light spill, elevated monorail with a running train, cables strung across streets, vending machines and rubbish, and a distant skyline in the fog.
@@ -222,12 +222,41 @@ The 3D version replaces the 2D pygame scene as the main game. Everything in it i
 - No sound.
 - Tested in the browser pane with the debug hook (walking, collision, shard pickup, gate, level 2). Mouse lock itself needs a normal browser window, so try it once in Chrome.
 
-## Environment pipeline: Blender to Unreal Engine 5 (started 2026-12-17)
+## Environment pipeline: Blender to Unreal Engine 5 (state on 2026-12-17)
 
-A second, more realistic version of the city is being built in `tempo/env/` as a Blender to UE5 pipeline. Read `tempo/env/README.md` first.
+A more realistic version of the city is being built in `tempo/env/` as a two-stage pipeline: Blender builds the assets, Unreal Engine 5 is meant to light and render them. The same assets also feed the three.js game. Start with `tempo/env/README.md`, then `tempo/env/docs/` (AUDIT, PIPELINE, MATERIALS, ITERATION_01).
 
-- Iteration 1 is done in Blender: a street-level kit of 30 assets (road, kerbs, paving, drains, street lights, bollards, cabinet, modular facade bays, shopfronts, AC units, downpipes, three signs, decals) with generated PBR textures, collision and a 48 m test street. Before/after renders are in `tempo/env/renders/`.
-- `tempo/env/blender/Exports/` is the transfer package (34 FBX, textures, manifest and layout JSON). Every FBX passes a Blender re-import check.
-- Unreal Engine 5 is not installed on this PC, so `tempo/env/unreal/ETERNALS/` (project, config and import script) has never been opened. Whoever installs UE5 first: follow the checklist in `tempo/env/docs/PIPELINE.md` and expect small fixes in `Content/Python/eternals_pipeline.py`.
-- The kit street is now level 1 of the three.js game ("Shophouse Lane"). Rebuild its files with `Scripts/export_web.py` (see `tempo/env/docs/PIPELINE.md`). Code: `tempo/game3d/src/kit.js`.
-- Next: iteration 2 (signage and controlled cyan/magenta accents, facade variety, vehicles and street dressing), and collect photo references into `tempo/env/blender/References/`.
+**Done and checked**
+
+- Street-level kit (iteration 1), built from code in `tempo/env/blender/Scripts/`: 30 assets at real dimensions (12 m road with crossfall, 1 m granite kerbs, 600 mm paving, gully grates, manhole, 8 m LED street light, bollard, utility cabinet, window and solid facade bays, three shopfront types, piers, floor bands, parapets, AC units, downpipes, NOODLE BAR channel letters, pharmacy cross, faded laundry vinyl, info display, ground decals). Glass is split into separate meshes, so there are 34 meshes in total.
+- 19 PBR texture sets generated with numpy (base colour, packed AO/roughness/metallic, normal, height where useful), plus a world-space wetness mask for puddles.
+- Test street: 48 m of shophouses with a dead-end terrace at the west end and a T-junction to the east, 1327 placements, lit by street lights, shop panels and signs. Saved as `tempo/env/blender/Scenes/ETERNALS_StreetKit.blend`.
+- Unreal transfer package in `tempo/env/blender/Exports/`: 34 FBX with collision, 53 textures, `manifest.json`, `layout.json`. All 34 FBX pass a Blender re-import check (`validation_report.md`).
+- Before/after Blender renders from fixed cameras: `tempo/env/renders/compare_*.jpg`.
+- The kit street is level 1 of the three.js game ("Shophouse Lane"). Files in `tempo/game3d/public/kit/` (GLBs, 512 px maps, `kit.json`), loader in `tempo/game3d/src/kit.js`. Materials are rebuilt from the same maps and parameters as Unreal.
+
+**Rebuild commands** (from `tempo/env/blender`, Blender 5.3)
+
+```
+blender -b --factory-startup -P Scripts/pbr_textures.py -- --force    textures (about 1 min)
+blender -b --factory-startup -P Scripts/build_kit.py                  kit, test street, renders
+blender -b Scenes/ETERNALS_StreetKit.blend -P Scripts/export_ue.py    Unreal package + check
+blender -b Scenes/ETERNALS_StreetKit.blend -P Scripts/export_web.py   three.js game files
+blender -b --factory-startup -P Scripts/render_before.py              old-model comparison renders
+```
+
+**Game performance** (browser pane, RTX 4050 laptop): the first version of the kit level ran at 35 fps and stuttered. It now runs at 60 fps standing still and about 49 fps running and turning next to a shutter, with 3 of 300 frames slower than 34 ms. Fixes: real lights cut to 5 street lights and 2 signs, unlit materials for glass, window rooms, LEDs and sign faces, shader and texture warm-up before play, and resolution that adjusts itself (down to 60 %). Mouse look does not work inside the app's browser pane (pointer lock is refused), so test the game in Chrome at http://localhost:5175.
+
+**Not done / open**
+
+- Unreal Engine 5 is not installed on this PC. `tempo/env/unreal/ETERNALS/` (project, renderer config, `Content/Python/eternals_pipeline.py` for import, materials, level, lights, validation, screenshots) has never been opened. Whoever installs UE5 first: run `import eternals_pipeline as ep; ep.run_all()` and follow the checklist in `tempo/env/docs/PIPELINE.md`. Expect small property-name fixes and check the axis conversion on the kerb and street light.
+- The game has not been played in a normal Chrome window since the performance fixes. Confirm it is smooth there.
+- Look: upper facades are dark, colour is warm and nearly monochrome (only the green cross and cyan display as accents), shop interiors are placeholders, facades repeat along long frontages, no vehicles or street clutter in the kit street.
+- No photo references exist. Collect them into `tempo/env/blender/References/` (see the README there).
+- Repo size: the kit adds about 90 MB (Blender textures, Unreal package, game copies).
+
+**Next**
+
+Iteration 2: a few deliberate cyan and magenta sources with a reason to be there (karaoke bar, hotel blade sign, one large ad screen), balconies and an entrance lobby for facade variety, parked vehicles, rubbish and street clutter. Then the Unreal first import once UE5 is installed.
+
+**Git:** everything is committed locally on `main`, nothing is pushed (see "On hold" above for the push permission problem).
