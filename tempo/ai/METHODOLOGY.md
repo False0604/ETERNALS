@@ -77,6 +77,7 @@ The weights and the band are our own choices, not values from the literature. Th
 **Safety rails.**
 - A timeout, or 2 failed segments in a row, forces the tier down by 1.
 - The tier never moves by more than 1 per decision.
+- Ordered tiers: after a too-easy segment (score above the band, no failure) the engine never steps down; after a too-hard or failed one it never steps up. The flow reward alone cannot tell too easy from too hard, and the demo showed an expert being moved down after a 0.97 score before this rule was added.
 
 **Why the hybrid.** One playthrough gives only about 15 to 25 segments. The skill prior lets the bandit converge in a few segments. The Beta posterior still corrects the skill model when its score model is wrong. Reference for Thompson sampling in difficulty adjustment: arXiv 1510.07889.
 
@@ -121,12 +122,13 @@ Defaults were tuned with a small grid (prior strength 2/4/8, gamma 0.8/0.9/0.95)
 
 | Policy | Mean flow rate | Mean regret | Mean settle (segments) |
 |---|---|---|---|
-| Hybrid (shipped) | 0.655 | 6.7 | 6.6 |
+| Hybrid (shipped) | 0.686 | 5.5 | 2.1 |
 | Skill model only | 0.612 | 8.3 | 2.3 |
-| Bandit only | 0.582 | 9.3 | 16.3 |
+| Bandit only | 0.677 | 5.7 | 6.3 |
 | Fixed tier 3 | 0.244 | 23.1 | 13.7 |
 
-- The hybrid wins on average and in the worst case (expert). It does not win for every player: the skill-model-only policy is 2 to 5 points ahead for novice and average players, and fails the expert (about 35%) because its score curve is misspecified. That failure is the case the bandit evidence corrects.
+- With the ordered-tier rule, the hybrid has the best mean flow, the lowest regret and settles fastest, but the margin over bandit-only is small (about 1 point) and bandit-only is better for the expert (66% against 59%). The skill-model-only policy is best for novice and average players but fails the expert (about 35%) because its score curve is misspecified; that failure is the case the bandit evidence corrects.
+- The expert outgrows tier 5 (skill rises past 5), so its flow rate is capped by the tier range, not by the engine. A sixth tier or open-ended scaling would fix this.
 - Clustering: silhouette 0.46 at k = 3 (0.47 at k = 2, 0.39 at k = 4). On 300 held-out synthetic sessions, 299 were labelled with their archetype. Real players will be messier than synthetic archetypes.
 
 ## 10. Game integration checklist (for the game owner)

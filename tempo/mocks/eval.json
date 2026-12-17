@@ -24,14 +24,14 @@
    "expert": 0.341
   },
   "ts": {
-   "novice": 0.622,
-   "average": 0.551,
-   "expert": 0.514
+   "novice": 0.644,
+   "average": 0.646,
+   "expert": 0.679
   },
   "hybrid": {
-   "novice": 0.71,
-   "average": 0.685,
-   "expert": 0.506
+   "novice": 0.7,
+   "average": 0.709,
+   "expert": 0.591
   }
  },
  "settle_segments": {
@@ -46,14 +46,14 @@
    "expert": 5.6
   },
   "ts": {
-   "novice": 11.6,
-   "average": 24.9,
-   "expert": 15.2
+   "novice": 13.8,
+   "average": 13.8,
+   "expert": 1.6
   },
   "hybrid": {
-   "novice": 3.0,
-   "average": 10.1,
-   "expert": 8.7
+   "novice": 6.5,
+   "average": 1.1,
+   "expert": 4.5
   }
  },
  "regret": {
@@ -68,14 +68,14 @@
    "expert": 16.53
   },
   "ts": {
-   "novice": 6.11,
-   "average": 12.48,
-   "expert": 9.58
+   "novice": 5.42,
+   "average": 8.49,
+   "expert": 2.97
   },
   "hybrid": {
-   "novice": 3.26,
-   "average": 6.46,
-   "expert": 9.87
+   "novice": 3.19,
+   "average": 5.65,
+   "expert": 6.49
   }
  },
  "note": "simulated players"

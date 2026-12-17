@@ -62,6 +62,7 @@ class AdaptiveEngine:
         self.b = np.zeros(N_TIERS)     # discounted not-in-flow counts
         self.fail_streak = 0
         self.last_timeout = False
+        self.direction = 0            # +1 last segment too easy, -1 too hard or failed
         self.rng = np.random.default_rng(seed)
 
     # ---- evidence -------------------------------------------------------
@@ -76,6 +77,12 @@ class AdaptiveEngine:
         self.skill.update(tier, score)
         self.fail_streak = self.fail_streak + 1 if failed else 0
         self.last_timeout = timeout
+        if failed or score < FLOW_BAND[0]:
+            self.direction = -1
+        elif score > FLOW_BAND[1]:
+            self.direction = 1
+        else:
+            self.direction = 0
 
     def _prior(self) -> tuple[np.ndarray, np.ndarray]:
         if self.mode == "ts":
@@ -88,7 +95,9 @@ class AdaptiveEngine:
         current = clamp_tier(current)
         if self.last_timeout or self.fail_streak >= 2:          # safety rail
             return clamp_tier(current - 1)
-        cands = sorted({clamp_tier(current + d) for d in (-1, 0, 1)})
+        # Tiers are ordered: after a too-easy segment never step down, after a too-hard one never step up.
+        steps = {1: (0, 1), -1: (-1, 0)}.get(self.direction, (-1, 0, 1))
+        cands = sorted({clamp_tier(current + d) for d in steps})
         if self.mode == "elo":
             return min(cands, key=lambda t: (abs(self.skill.expected(t) - TARGET), abs(t - current)))
         a0, b0 = self._prior()
