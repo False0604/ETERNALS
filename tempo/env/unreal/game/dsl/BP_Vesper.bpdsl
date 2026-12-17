@@ -3,9 +3,7 @@
   (return (`GameplayStatics.GetPlayerCharacter` 0)))
 
 (event `self.ReceiveBeginPlay`
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Head`) :`Parent` (`self.Mesh`) :`SocketName` "head" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Collar`) :`Parent` (`self.Mesh`) :`SocketName` "spine_05" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Blade`) :`Parent` (`self.Mesh`) :`SocketName` "hand_r" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`self.AttachParts`)
   (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Suit_Vesper.MI_Suit_Vesper")
   (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Suit_Vesper.MI_Suit_Vesper")
   (`PrimitiveComponent.SetCollisionResponseToChannel` :`self` (`self.CapsuleComponent`) :`Channel` (enumliteral `ECollisionChannel` "ECC_Visibility") :`NewResponse` (enumliteral `ECollisionResponse` "ECR_Block"))

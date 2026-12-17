@@ -136,16 +136,40 @@ def build_masters():
     mel.connect_material_expressions(add, "", b, "B")
     mel.connect_material_property(b, "", P.MP_EMISSIVE_COLOR)
     mel.recompile_material(m)
+    # save the masters: an unsaved master only lives in editor memory and every instance breaks on reload
+    for n in ("M_Char_Master", "M_Glow_Master", "M_Energy_Master"):
+        eal.save_loaded_asset(eal.load_asset(f"{MAT_DIR}/{n}"), False)
     _log("character masters built")
 
 
 def _mi(name, parent):
+    """Material instance by name: updated in place if it exists (deleting it would drop every mesh's reference)."""
     path = f"{MAT_DIR}/{name}"
     if eal.does_asset_exist(path):
-        eal.delete_asset(path)
-    mi = tools.create_asset(name, MAT_DIR, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
+        mi = eal.load_asset(path)
+    else:
+        mi = tools.create_asset(name, MAT_DIR, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
     mel.set_material_instance_parent(mi, eal.load_asset(f"{MAT_DIR}/{parent}"))
     return mi
+
+
+def relink_materials():
+    """Re-assigns every character/prop mesh's material slots from characters.json."""
+    info = _info()
+    n = 0
+    for name, a in info["assets"].items():
+        mesh = eal.load_asset(f"{MESH_ROOT}/{a.get('group', 'misc').capitalize()}/{name}")
+        if not mesh:
+            continue
+        for i, slot in enumerate(a["material_slots"]):
+            mi = eal.load_asset(f"{MAT_DIR}/MI{slot[1:]}")
+            if mi:
+                mesh.set_material(i, mi)
+        if name == "SM_ShieldDome":
+            mesh.set_material(0, eal.load_asset(f"{MAT_DIR}/MI_Energy_Shield"))
+        eal.save_loaded_asset(mesh)
+        n += 1
+    return n
 
 
 def build_instances():
@@ -210,10 +234,12 @@ def _fbx_options():
     return ui
 
 
-def import_meshes():
+def import_meshes(groups=None):
     info = _info()
     tasks = []
     for name, a in info["assets"].items():
+        if groups and a.get("group") not in groups:
+            continue
         task = unreal.AssetImportTask()
         task.filename = os.path.join(EXPORTS, a["fbx"])
         task.destination_path = f"{MESH_ROOT}/{a.get('group', 'misc').capitalize()}"

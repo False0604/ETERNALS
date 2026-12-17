@@ -601,6 +601,10 @@ def night_grade(seed=7):
         elif folder == "Lighting/L_Moon":
             comp.set_editor_property("temperature", 9500.0)
             comp.set_editor_property("intensity", 0.15)
+        # performance: only street-scale lights cast shadows or light the volumetric fog
+        big = folder in ("Lighting/L_Street", "Lighting/L_Moon", "Lighting/L_Flood")
+        comp.set_editor_property("cast_shadows", big)
+        comp.set_editor_property("volumetric_scattering_intensity", 1.0 if big else 0.0)
     for a in eas.get_all_level_actors():
         if isinstance(a, unreal.SkyLight):
             sc = a.get_component_by_class(unreal.SkyLightComponent)

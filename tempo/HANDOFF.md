@@ -271,4 +271,16 @@ UE 5.9 is now installed and the game is built in the local project `MyProject` (
 
 Open: levels 3-8 hazards in real play, balance and feel with a real mouse and keyboard, `CAM_wide` sits behind a facade, the extraction beacon is very bright up close.
 
+### Iteration 2 of the Unreal game (2026-12-17)
+
+Concept sheets for the characters are in `tempo/env/blender/References/characters/` (kept out of git, they are other people's pictures). New work, all in the scripts so it can be rebuilt:
+
+- Characters rebuilt from the concepts: operative, Vesper, AXIOM, humanoid heavy and specialist bots, sentry, Bastion, plus a split carbine and first-person gloves (`Scripts/heroes.py`, armour fitted to the UE mannequin bones from `References/mannequin/manny_bones_cm.json`).
+- Four new streets, one per pair of levels: Night Market, Junction and overpass, Back alleys, Tower plaza (`Scripts/streetprops.py`, `Scripts/build_streets.py`, `unreal/game/eternals_streets.py`).
+- Gameplay: +15 HP per cleared level as the only healing, crouch and slide, cover with faster reloads, destructible cover in four stages, procedural gun animation (reload, inspect, recoil, sway), and a low-health screen and HUD glitch effect from 40 % that gets much stronger below 25 %.
+- Performance: instanced geometry, fewer shadowed lights, and a graphics preset (F2). About 70 fps standalone on Medium on the RTX 4050 laptop.
+- Fixed along the way: in Blender 5.3 joined meshes lost their material assignments (every character mesh was a single material), and the glow and energy master materials had never been saved to disk.
+
+Open: balance with real mouse and keyboard; levels 3-8 were played through with the test scripts only.
+
 **Git:** everything is committed locally on `main`, nothing is pushed (see "On hold" above for the push permission problem).

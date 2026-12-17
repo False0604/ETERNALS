@@ -25,5 +25,9 @@
         (bind pl (`Actor.K2_GetActorLocation` p))
         (if (and (< (`KismetMathLibrary.Vector_Distance2D` pl here) (`self.Radius`)) (< (`KismetMathLibrary.Abs` (- (.z pl) (.z here))) 300.0))
           (`GameplayStatics.ApplyDamage` p (`self.Damage`) null self null)))
+      ; special attacks smash any cover they land on
+      (for c (`GameplayStatics.GetAllActorsWithTag` "Cover")
+        (if (< (`KismetMathLibrary.Vector_Distance2D` (`Actor.K2_GetActorLocation` c) here) (+ (`self.Radius`) 120.0))
+          (`GameplayStatics.ApplyDamage` c (+ 60.0 (* 5.0 (`self.Damage`))) null self null)))
       (`SceneComponent.SetRelativeScale3D` :`self` (`self.Fill`) :`NewScale3D` (`KismetMathLibrary.MakeVector` (/ (`self.Radius`) 45.0) (/ (`self.Radius`) 45.0) 1.5))
       (`Actor.SetLifeSpan` self 0.15))))

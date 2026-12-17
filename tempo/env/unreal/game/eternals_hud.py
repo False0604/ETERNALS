@@ -33,9 +33,11 @@ LAYOUT = [
     ("CenterTitle", "TextBlock", (0.5, 0.42, 0.5, 0.42), (0.5, 0.5), (0, 0), (1400, 160), {"text": "", "size": 40, "color": YELLOW, "center": True}),
     ("CoachText", "TextBlock", (0.5, 1, 0.5, 1), (0.5, 1), (0, -150), (1100, 70), {"text": "", "size": 15, "color": CYAN, "center": True}),
     ("HealthText", "TextBlock", (0, 1, 0, 1), (0, 1), (40, -70), (400, 30), {"text": "HEALTH 100", "size": 15, "color": WHITE}),
+    ("HealthGhost", "ProgressBar", (0, 1, 0, 1), (0, 1), (40, -40), (380, 20), {"fill": CYAN}),
     ("HealthBar", "ProgressBar", (0, 1, 0, 1), (0, 1), (40, -40), (380, 20), {"fill": YELLOW}),
+    ("CoverText", "TextBlock", (0.5, 0.5, 0.5, 0.5), (0.5, 0.5), (0, 60), (300, 30), {"text": "COVER", "size": 14, "color": CYAN, "center": True}),
     ("AmmoText", "TextBlock", (1, 1, 1, 1), (1, 1), (-40, -36), (420, 60), {"text": "30 / 90", "size": 30, "color": YELLOW, "right": True}),
-    ("HintText", "TextBlock", (1, 1, 1, 1), (1, 1), (-40, -92), (600, 30), {"text": "LMB fire   R reload   SHIFT dash", "size": 11, "color": WHITE, "right": True}),
+    ("HintText", "TextBlock", (1, 1, 1, 1), (1, 1), (-40, -92), (600, 30), {"text": "LMB fire   R reload   F inspect   C crouch / slide   SHIFT dash   F2 graphics", "size": 11, "color": WHITE, "right": True}),
 ]
 
 
@@ -107,17 +109,19 @@ async def build(call_tool):
             else:
                 w.set_editor_property("color_and_opacity", unreal.LinearColor(0, 0, 0, 1))
                 w.set_editor_property("visibility", unreal.SlateVisibility.HIDDEN)
-        if name in ("BossBar", "BossName"):
+        if name == "HealthGhost":
+            w.set_editor_property("render_opacity", 0.0)
+        if name in ("BossBar", "BossName", "CoverText"):
             w.set_editor_property("visibility", unreal.SlateVisibility.HIDDEN)
         if name not in ("Crosshair",):
             pass
     vis = unreal.SlateVisibility.HIT_TEST_INVISIBLE
     root.set_editor_property("visibility", vis)
     await K.add_vars(call_tool, bp, [("NotifyTimer", "float"), ("CoachTimer", "float"), ("TitleTimer", "float"),
-                                     ("VignetteAlpha", "float")])
+                                     ("VignetteAlpha", "float"), ("LowHp", "float"), ("GlitchTimer", "float")])
     await K.add_functions(call_tool, bp, ["SetHealth", "SetAmmo", "SetCores", "SetLevel", "SetObjective", "ShowBoss",
                                           "SetBossHealth", "Notify", "SetCoach", "SetCutscene", "DamageFlash",
-                                          "ShowTitle", "SetProfile"])
+                                          "ShowTitle", "SetProfile", "SetLowHealth", "SetCover"])
     with open(os.path.join(HERE, "dsl", "WBP_HUD.bpdsl"), encoding="utf-8") as f:
         r = await K.write_dsl(call_tool, bp, f.read())
     c = await call_tool(W + "CompileWidgetBlueprint", widgetBlueprint=ref)

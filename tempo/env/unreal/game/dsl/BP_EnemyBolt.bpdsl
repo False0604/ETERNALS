@@ -14,4 +14,6 @@
   (params (MyComp) (Other) (OtherComp) (bSelfMoved) (HitLocation) (HitNormal) (NormalImpulse) (Hit))
   (if (== Other (`GameplayStatics.GetPlayerCharacter` 0))
     (`GameplayStatics.ApplyDamage` Other (`self.Damage`) null self null))
+  (if (and (`KismetSystemLibrary.IsValid` Other) (`Actor.ActorHasTag` Other "Cover"))
+    (`GameplayStatics.ApplyDamage` Other (* 1.5 (`self.Damage`)) null self null))
   (`Actor.K2_DestroyActor` self))

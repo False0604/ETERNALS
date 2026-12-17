@@ -8,3 +8,5 @@ __pycache__/
 eval.png
 *.blend1
 .cache/
+tempo/env/blender/References/characters/
+tempo/env/blender/References/mannequin/*.fbx

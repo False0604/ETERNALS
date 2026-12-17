@@ -10,6 +10,7 @@
 
 (fn `NewCampaign`
   (set `self.CurrentLevel` 1)
+  (set `self.CarryHealth` 100.0)
   (set `self.SkillScore` 0.45)
   (set `self.Difficulty` 1.0)
   (set `self.SamplesSeen` 0)
@@ -185,6 +186,7 @@
   (set `/Game/Eternals/Blueprints/SG_Eternals.TotTime` sg (`self.TotTime`))
   (set `/Game/Eternals/Blueprints/SG_Eternals.SamplesSeen` sg (`self.SamplesSeen`))
   (set `/Game/Eternals/Blueprints/SG_Eternals.bVesperIntroDone` sg (`self.bVesperIntroDone`))
+  (set `/Game/Eternals/Blueprints/SG_Eternals.CarryHealth` sg (`self.CarryHealth`))
   (set `/Game/Eternals/Blueprints/SG_Eternals.Strength` sg (`self.Strength`))
   (set `/Game/Eternals/Blueprints/SG_Eternals.Weakness` sg (`self.Weakness`))
   (`GameplayStatics.SaveGameToSlot` sg "EternalsCampaign" 0))
@@ -204,6 +206,7 @@
     (set `self.TotTime` (`/Game/Eternals/Blueprints/SG_Eternals.TotTime` sg))
     (set `self.SamplesSeen` (`/Game/Eternals/Blueprints/SG_Eternals.SamplesSeen` sg))
     (set `self.bVesperIntroDone` (`/Game/Eternals/Blueprints/SG_Eternals.bVesperIntroDone` sg))
+    (set `self.CarryHealth` (`/Game/Eternals/Blueprints/SG_Eternals.CarryHealth` sg))
     (set `self.Strength` (`/Game/Eternals/Blueprints/SG_Eternals.Strength` sg))
     (set `self.Weakness` (`/Game/Eternals/Blueprints/SG_Eternals.Weakness` sg))
     (`self.ApplyDifficulty` (`self.SkillScore`))

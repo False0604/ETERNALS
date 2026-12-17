@@ -24,6 +24,39 @@
     (return (select `int` Level :`0` "" :`1` "0" :`2` "1,0" :`3` "1,2" :`4` "2,1" :`5` "1,2,0" :`6` "1,4" :`7` "1,2,0" :`8` "1,2,4" :`9` "0,1" :`10` "")))
   (return (select `int` Level :`0` "" :`1` "0" :`2` "0,2" :`3` "1,0" :`4` "1,2" :`5` "2,1" :`6` "1,2" :`7` "2,1" :`8` "3,1" :`9` "" :`10` "")))
 
+; every two levels play on a different street
+(fn `MapFor`
+  (params (Level :type Integer))
+  (returns (MapName :type String))
+  (return (select `int` Level :`0` "L_Eternals" :`1` "L_Eternals" :`2` "L_Eternals" :`3` "L_NightMarket" :`4` "L_NightMarket" :`5` "L_Junction" :`6` "L_Junction" :`7` "L_BackAlley" :`8` "L_BackAlley" :`9` "L_TowerPlaza" :`10` "L_TowerPlaza")))
+
+; Level points come from TargetPoint actors in the map, tagged [Core|Spawn|Cover, index(, kind)] or
+; [Exit|Arena|Recovery|Spire]. Shophouse Lane has none and keeps the defaults.
+(fn `LoadPoints`
+  (bind pts (`GameplayStatics.GetAllActorsOfClass` "/Script/Engine.TargetPoint"))
+  (if (== (`KismetArrayLibrary.Array_Length` pts) 0) (return))
+  (`KismetArrayLibrary.Array_Clear` (`self.CorePoints`))
+  (`KismetArrayLibrary.Array_Clear` (`self.SpawnPoints`))
+  (`KismetArrayLibrary.Array_Clear` (`self.CoverPoints`))
+  (`KismetArrayLibrary.Array_Clear` (`self.CoverKinds`))
+  (for a pts
+    (bind tags (`Actor.Tags` a))
+    (bind kind (`KismetStringLibrary.Conv_NameToString` (`KismetArrayLibrary.Array_Get` tags 0)))
+    (bind idx (select `bool` (> (`KismetArrayLibrary.Array_Length` tags) 1) :`true` (`KismetStringLibrary.Conv_StringToInt` (`KismetStringLibrary.Conv_NameToString` (`KismetArrayLibrary.Array_Get` tags 1))) :`false` 0))
+    (bind loc (`Actor.K2_GetActorLocation` a))
+    (bind floor (`KismetMathLibrary.MakeVector` (.x loc) (.y loc) 0.0))
+    (if (== kind "Core") (`KismetArrayLibrary.Array_Set` (`self.CorePoints`) idx floor true))
+    (if (== kind "Spawn") (`KismetArrayLibrary.Array_Set` (`self.SpawnPoints`) idx floor true))
+    (if (== kind "Cover")
+      (`KismetArrayLibrary.Array_Set` (`self.CoverPoints`) idx (`KismetMathLibrary.MakeVector` (.x loc) (.y loc) (.yaw (`Actor.K2_GetActorRotation` a))) true)
+      (`KismetArrayLibrary.Array_Set` (`self.CoverKinds`) idx (select `bool` (> (`KismetArrayLibrary.Array_Length` tags) 2) :`true` (`KismetStringLibrary.Conv_StringToInt` (`KismetStringLibrary.Conv_NameToString` (`KismetArrayLibrary.Array_Get` tags 2))) :`false` 0) true))
+    (if (== kind "Exit") (set `self.ExitPoint` floor))
+    (if (== kind "Arena") (set `self.ArenaCenter` floor))
+    (if (== kind "Recovery") (set `self.RecoveryPoint` (`KismetMathLibrary.MakeVector` (.x loc) (.y loc) 150.0)))
+    (if (== kind "Spire")
+      (set `self.SpirePoint` floor)
+      (set `self.bHasSpire` true))))
+
 (fn `StartLevel`
   (locals (L :type Integer))
   (bind gi (`self.GetGI`))
@@ -31,7 +64,13 @@
   (if (or (< (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 1) (> (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 10))
     (set `/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi 1))
   (set `local.L` (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi))
+  ; a saved game can start on the wrong street: go to the right one first
+  (if (!= (`GameplayStatics.GetCurrentLevelName` true) (`self.MapFor` (`local.L`)))
+    (`GameplayStatics.OpenLevel` (`KismetStringLibrary.Conv_StringToName` (`self.MapFor` (`local.L`))) true "")
+    (return))
+  (`self.LoadPoints`)
   (`/Game/Eternals/Blueprints/BP_EternalsGI.ResetLevelMetrics` gi)
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.LevelStartHealth` gi (`/Game/Eternals/Blueprints/BP_Operative.Health` op))
   (set `self.CheckpointPos` (`Actor.K2_GetActorLocation` op))
   (`self.ApplyLevelLook` (`local.L`))
   (`self.PlaceCover` (`local.L`))
@@ -184,6 +223,9 @@
   (bind op (`self.GetPlayer`))
   (bind hud (`/Game/Eternals/Blueprints/BP_Operative.HUD` op))
   (`/Game/Eternals/Blueprints/BP_Operative.SetInputLocked` op true)
+  ; the only healing in the game: +15 HP for clearing a level, carried into the next one
+  (set `/Game/Eternals/Blueprints/BP_EternalsGI.CarryHealth` gi (`KismetMathLibrary.FMin` (+ (`/Game/Eternals/Blueprints/BP_Operative.Health` op) 15.0) (`/Game/Eternals/Blueprints/BP_Operative.MaxHealth` op)))
+  (`/Game/Eternals/UI/WBP_HUD.Notify` hud "+15 HEALTH  -  suit repairs between streets" 5.0)
   ; stage 2-5 of the AI loop: analyse the finished level, update the profile, adapt the next one
   (`/Game/Eternals/Blueprints/BP_EternalsGI.AnalyzePerformance` gi true)
   (set `/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi (+ (`/Game/Eternals/Blueprints/BP_EternalsGI.TotTime` gi) (`self.LevelTime`)))
@@ -202,7 +244,7 @@ profile: {T}   strength: {S}   work on: {W}" :`L` (`KismetTextLibrary.Conv_IntTo
 (event `TransitionLater`
   (params (Seconds :type Float))
   (`KismetSystemLibrary.Delay` Seconds)
-  (`GameplayStatics.OpenLevel` "L_Eternals" true ""))
+  (`GameplayStatics.OpenLevel` (`KismetStringLibrary.Conv_StringToName` (`self.MapFor` (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` (`self.GetGI`)))) true ""))
 
 (fn `ShowEnding`
   (bind gi (`self.GetGI`))
@@ -229,7 +271,10 @@ final profile: {T}   kills: {K}   deaths: {D}" :`T` (`KismetTextLibrary.Conv_Str
   (if (<= (`self.AnalyzeTimer`) 0.0)
     (set `self.AnalyzeTimer` 45.0)
     (`/Game/Eternals/Blueprints/BP_EternalsGI.AnalyzePerformance` gi false))
-  (if (`KismetSystemLibrary.IsValid` hud)
+  ; the director panel text is rebuilt twice a second, not every frame
+  (set `self.ProfileTimer` (- (`self.ProfileTimer`) DeltaSeconds))
+  (if (and (`KismetSystemLibrary.IsValid` hud) (<= (`self.ProfileTimer`) 0.0))
+    (set `self.ProfileTimer` 0.5)
     (`/Game/Eternals/UI/WBP_HUD.SetProfile` hud (`KismetTextLibrary.Conv_TextToString` (`|FormatText` :`Format` "AI DIRECTOR
 profile {T}   difficulty {D}
 strength {S}   weakness {W}" :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.ProfileTier` gi)) :`D` (`KismetTextLibrary.Conv_DoubleToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Difficulty` gi) :`MaximumFractionalDigits` 2) :`S` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Strength` gi)) :`W` (`KismetTextLibrary.Conv_StringToText` (`/Game/Eternals/Blueprints/BP_EternalsGI.Weakness` gi))))))
@@ -240,7 +285,8 @@ strength {S}   weakness {W}" :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game
   (if (> (`self.RespawnTimer`) 0.0)
     (set `self.RespawnTimer` (- (`self.RespawnTimer`) DeltaSeconds))
     (if (<= (`self.RespawnTimer`) 0.0)
-      (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.CheckpointPos`) 1.0))
+      ; no free heal from dying: back to the health this level started with (at least 25)
+      (`/Game/Eternals/Blueprints/BP_Operative.RespawnAt` op (`self.CheckpointPos`) (/ (`KismetMathLibrary.FMax` (`/Game/Eternals/Blueprints/BP_EternalsGI.LevelStartHealth` (`self.GetGI`)) 25.0) 100.0)))
     (return))
   (if (or (`self.bLevelDone`) (`self.bEnding`)) (return))
   ; level 2: the first meeting with Vesper
@@ -365,18 +411,19 @@ strength {S}   weakness {W}" :`T` (`KismetTextLibrary.Conv_StringToText` (`/Game
     (`ExponentialHeightFogComponent.SetFogDensity` fog (+ 0.015 (* 0.003 (`KismetMathLibrary.Conv_IntToDouble` Level)))))
   ; AXIOM's presence grows: its spire appears at the junction from level 4
   (if (>= Level 4)
-    (bind spire (`|SpawnActorFromClass` :`Class` "/Script/Engine.StaticMeshActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` 3250.0 (select `bool` (>= Level 10) :`true` 0.0 :`false` 2150.0) 0.0) (`KismetMathLibrary.MakeRotator`) (select `bool` (>= Level 10) :`true` (1.6 1.6 1.4) :`false` (1.0 1.0 1.0))) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+    (bind spire (`|SpawnActorFromClass` :`Class` "/Script/Engine.StaticMeshActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (select `bool` (`self.bHasSpire`) :`true` (`self.SpirePoint`) :`false` (`KismetMathLibrary.MakeVector` 3250.0 (select `bool` (>= Level 10) :`true` 0.0 :`false` 2150.0) 0.0)) (`KismetMathLibrary.MakeRotator`) (select `bool` (>= Level 10) :`true` (1.6 1.6 1.4) :`false` (1.0 1.0 1.0))) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
     (bind smc (`StaticMeshActor.StaticMeshComponent` spire))
     (`StaticMeshComponent.SetMobility` smc (enumliteral `EComponentMobility` "Movable"))
     (`StaticMeshComponent.SetStaticMesh` smc "/Game/Eternals/Meshes/Pickups/SM_AxiomSpire.SM_AxiomSpire")))
 
 (fn `PlaceCover`
   (params (Level :type Integer))
-  (bind set (select `int` Level :`0` "" :`1` "0,3" :`2` "1,4,6" :`3` "0,2,5,7" :`4` "1,3,6,8" :`5` "0,2,4,7,9" :`6` "1,3,5,8,9" :`7` "0,2,4,6,8" :`8` "1,2,5,7,9" :`9` "8,9" :`10` "8,9"))
+  (bind set (select `int` Level :`0` "" :`1` "0,3,6" :`2` "1,4,6,9" :`3` "0,2,5,7,9" :`4` "1,3,6,8,4" :`5` "0,2,4,7,9" :`6` "1,3,5,8,9,6" :`7` "0,2,4,6,8" :`8` "1,2,5,7,9,3" :`9` "8,9,1,4" :`10` "8,9,2,5"))
   (bind parts (`KismetStringLibrary.ParseIntoArray` set "," true))
   (for s parts
-    (bind p (`KismetArrayLibrary.Array_Get` (`self.CoverPoints`) (`KismetStringLibrary.Conv_StringToInt` s)))
-    (bind cover (`|SpawnActorFromClass` :`Class` "/Script/Engine.StaticMeshActor" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x p) (.y p) 0.0) (`KismetMathLibrary.MakeRotator` :`Yaw` (.z p)) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
-    (bind smc (`StaticMeshActor.StaticMeshComponent` cover))
-    (`StaticMeshComponent.SetMobility` smc (enumliteral `EComponentMobility` "Movable"))
-    (`StaticMeshComponent.SetStaticMesh` smc "/Game/Eternals/Meshes/Pickups/SM_Barricade.SM_Barricade")))
+    (bind i (`KismetStringLibrary.Conv_StringToInt` s))
+    (if (< i (`KismetArrayLibrary.Array_Length` (`self.CoverPoints`)))
+      (bind p (`KismetArrayLibrary.Array_Get` (`self.CoverPoints`) i))
+      (bind kind (select `bool` (< i (`KismetArrayLibrary.Array_Length` (`self.CoverKinds`))) :`true` (`KismetArrayLibrary.Array_Get` (`self.CoverKinds`) i) :`false` (`KismetMathLibrary.Percent_IntInt` i 3)))
+      (bind cover (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Cover.BP_Cover_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (`KismetMathLibrary.MakeVector` (.x p) (.y p) 0.0) (`KismetMathLibrary.MakeRotator` :`Yaw` (.z p)) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
+      (`/Game/Eternals/Blueprints/BP_Cover.Setup` cover kind))))

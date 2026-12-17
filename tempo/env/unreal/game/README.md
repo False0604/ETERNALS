@@ -20,8 +20,23 @@ Everything is built from these scripts inside the open editor (its MCP server on
 ## Lighting
 `eternals_pipeline.night_grade()` (in `tempo/env/unreal/ETERNALS/Content/Python`) is applied to `L_Eternals` and saved. Manual exposure (bias -1.0), 4300 K white balance, shop lights at about 550 lm with mixed 2900/4200/5600 K plus one magenta and one cyan shop, LED street heads at 4000 K, ceiling panels down from emissive 32 to 10. Before/after shots: `tempo/env/renders/ue/`.
 
+## Iteration 2 (2026-12-17)
+
+Controls: LMB fire, R reload, F inspect, C crouch (hold) or slide (press while running), SHIFT dash, F2 graphics preset.
+
+- Healing: health carries between levels and the only repair is +15 HP when a level is cleared (no regeneration, bots drop ammo only). Dying respawns you at the health the level started with, at least 25.
+- Low health: from 40 % a red edge, colour drain and an RGB split start (`M_PP_LowHealth`, driven by `MPC_Eternals`); below 25 % they ramp hard, and the health bar jitters, flickers, shows a ghost bar and corrupts its text.
+- Crouch, slide, cover: sliding gives 0.4 s of immunity and a 1.3 s cooldown. Crouching with something solid between you and the nearest bot puts you in cover (COVER on the HUD, reloads 25 % faster); bots then lose sight and move to flank.
+- Destructible cover (`BP_Cover`): concrete barriers, crate stacks and steel cabinets with four stages each (intact, chipped, cracked, rubble). Player shots, bot bolts (1.5x) and boss area attacks wear them down; rubble stops nothing.
+- Gun animation is procedural (`UpdateGunPose`): bob, look sway, recoil, crouch and slide poses, a reload where the magazine drops out, the left hand fetches a new one and pulls the charging handle, an inspect on F, and an equip on spawn. The carbine is split into body, magazine and charging handle, with gloved first-person hands.
+- Characters rebuilt from the concept sheets (see `tempo/env/blender/Scripts/heroes.py`): operative, Vesper, AXIOM, a humanoid heavy and specialist bot, the sentry and Bastion. Humanoid armour is modelled around the mannequin and exported in bone space; `eternals_game.build_parts` adds one component per part and generates `dsl/gen/*_parts.bpdsl`.
+- Streets: levels 3-4 `L_NightMarket`, 5-6 `L_Junction`, 7-8 `L_BackAlley`, 9-10 `L_TowerPlaza` (layouts from `tempo/env/blender/Scripts/build_streets.py`, maps from `eternals_streets.build`). Gameplay points are tagged TargetPoints read by `BP_EternalsGM.LoadPoints`.
+- Performance: geometry is instanced (Shophouse Lane went from 1,327 actors to 134 instanced components), only street-scale lights cast shadows or light the fog, and a Low/Medium/High preset (F2, Medium by default). Standalone on the RTX 4050 laptop with the editor still open, Night Market runs at about 70-74 fps with vsync off; with vsync on a 60 Hz screen it sits at 56-60.
+
+Tested in PIE with the test helpers: gun poses, low-health ramp, cover detection, slide, cover destruction, levels 3 to 9 played through in one session (map changes, reinforcements, level 7-8 hazards, Bastion on 6, +15 HP carried), the level 2 Vesper scene, and Vesper and AXIOM on the plaza.
+
 ## Not yet tested / open
-- Levels 3-8 hazards and reinforcements in real play.
+- Real mouse-and-keyboard play for balance and feel (the tests drive the game from scripts).
 - `CAM_wide` from the Blender layout sits behind a facade, so it renders a wall.
 - With fixed exposure, standing inside the extraction beacon floods the view cyan/green. Fine from a distance.
 - External model hook: telemetry is printed as `[ETERNALS_TELEMETRY] {json}` in the log; `ExternalDifficulty`/`bUseExternalModel` on the game instance can drive difficulty. No bridge script written yet.

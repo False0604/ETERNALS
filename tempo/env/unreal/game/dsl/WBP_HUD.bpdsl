@@ -2,7 +2,18 @@
   (params (Pct :type Float) (Current :type Float))
   (`ProgressBar.SetPercent` :`self` (`self.HealthBar`) :`InPercent` Pct)
   (`ProgressBar.SetFillColorAndOpacity` :`self` (`self.HealthBar`) :`InColor` (select `bool` (< Pct 0.3) :`true` (make `LinearColor` 1.0 0.12 0.05 1.0) :`false` (make `LinearColor` 1.0 0.78 0.12 1.0)))
-  (`TextBlock.SetText` :`self` (`self.HealthText`) :`InText` (`|FormatText` :`Format` "HEALTH {H}" :`H` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` Current)))))
+  (`ProgressBar.SetPercent` :`self` (`self.HealthGhost`) :`InPercent` Pct)
+  ; below 25 % the readout itself starts to corrupt
+  (bind glitch (and (> (`self.LowHp`) 0.3) (< (`KismetMathLibrary.RandomFloat`) (* (`self.LowHp`) 0.22))))
+  (`TextBlock.SetText` :`self` (`self.HealthText`) :`InText` (`|FormatText` :`Format` (select `bool` glitch :`true` "H#4LTH {H}  //SIGNAL" :`false` "HEALTH {H}") :`H` (`KismetTextLibrary.Conv_IntToText` (`KismetMathLibrary.Round` Current)))))
+
+(fn `SetLowHealth`
+  (params (K :type Float))
+  (set `self.LowHp` K))
+
+(fn `SetCover`
+  (params (bOn :type Boolean))
+  (`Widget.SetVisibility` :`self` (`self.CoverText`) :`InVisibility` (select `bool` bOn :`true` (enumliteral `ESlateVisibility` "HitTestInvisible") :`false` (enumliteral `ESlateVisibility` "Hidden"))))
 
 (fn `SetAmmo`
   (params (Mag :type Integer) (Reserve :type Integer) (Reloading :type Boolean))
@@ -74,4 +85,23 @@
   (set `self.TitleTimer` (- (`self.TitleTimer`) InDeltaTime))
   (`Widget.SetRenderOpacity` :`self` (`self.CenterTitle`) :`InOpacity` (`KismetMathLibrary.FClamp` (`self.TitleTimer`) 0.0 1.0))
   (set `self.VignetteAlpha` (`KismetMathLibrary.FMax` (- (`self.VignetteAlpha`) (* InDeltaTime 0.8)) 0.0))
-  (`Image.SetColorAndOpacity` :`self` (`self.DamageVignette`) :`InColorAndOpacity` (make `LinearColor` 0.7 0.0 0.0 (`self.VignetteAlpha`))))
+  (`Image.SetColorAndOpacity` :`self` (`self.DamageVignette`) :`InColorAndOpacity` (make `LinearColor` 0.7 0.0 0.0 (`self.VignetteAlpha`)))
+  ; health bar glitch: jitter, flicker and an offset ghost bar, more often and harder as health falls
+  (if (> (`self.LowHp`) 0.0)
+    (set `self.GlitchTimer` (- (`self.GlitchTimer`) InDeltaTime))
+    (if (<= (`self.GlitchTimer`) 0.0)
+      (set `self.GlitchTimer` (* (`KismetMathLibrary.Lerp` 0.45 0.04 (`self.LowHp`)) (`KismetMathLibrary.RandomFloatInRange` 0.5 1.5)))
+      (bind amp (* 16.0 (* (`self.LowHp`) (`self.LowHp`))))
+      (bind jx (* amp (`KismetMathLibrary.RandomFloatInRange` -1.0 1.0)))
+      (bind jy (* amp 0.3 (`KismetMathLibrary.RandomFloatInRange` -1.0 1.0)))
+      (bind hit (< (`KismetMathLibrary.RandomFloat`) (+ 0.25 (* 0.6 (`self.LowHp`)))))
+      (`Widget.SetRenderTranslation` :`self` (`self.HealthBar`) :`Translation` (select `bool` hit :`true` (`KismetMathLibrary.MakeVector2D` jx jy) :`false` (`KismetMathLibrary.MakeVector2D` 0.0 0.0)))
+      (`Widget.SetRenderOpacity` :`self` (`self.HealthBar`) :`InOpacity` (select `bool` (< (`KismetMathLibrary.RandomFloat`) (* 0.45 (`self.LowHp`))) :`true` 0.3 :`false` 1.0))
+      (`Widget.SetRenderTranslation` :`self` (`self.HealthGhost`) :`Translation` (`KismetMathLibrary.MakeVector2D` (+ jx (* 9.0 (`self.LowHp`))) (- jy 2.0)))
+      (`Widget.SetRenderOpacity` :`self` (`self.HealthGhost`) :`InOpacity` (select `bool` (and hit (> (`self.LowHp`) 0.3)) :`true` (* 0.65 (`self.LowHp`)) :`false` 0.0))
+      (`Widget.SetRenderTranslation` :`self` (`self.HealthText`) :`Translation` (`KismetMathLibrary.MakeVector2D` (* 0.5 jx) 0.0)))
+    (else
+      (`Widget.SetRenderTranslation` :`self` (`self.HealthBar`) :`Translation` (`KismetMathLibrary.MakeVector2D` 0.0 0.0))
+      (`Widget.SetRenderOpacity` :`self` (`self.HealthBar`) :`InOpacity` 1.0)
+      (`Widget.SetRenderOpacity` :`self` (`self.HealthGhost`) :`InOpacity` 0.0)
+      (`Widget.SetRenderTranslation` :`self` (`self.HealthText`) :`Translation` (`KismetMathLibrary.MakeVector2D` 0.0 0.0)))))

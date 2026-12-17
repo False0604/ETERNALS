@@ -3,12 +3,14 @@
   (return (`GameplayStatics.GetPlayerCharacter` 0)))
 
 (event `self.ReceiveBeginPlay`
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Helm`) :`Parent` (`self.Mesh`) :`SocketName` "head" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Chest`) :`Parent` (`self.Mesh`) :`SocketName` "spine_04" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
-  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Tail`) :`Parent` (`self.Mesh`) :`SocketName` "pelvis" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
-  ; AXIOM has no legs: the body floats on its tail
-  (`SkinnedMeshComponent.HideBoneByName` :`self` (`self.Mesh`) :`BoneName` "thigh_l" :`PhysBodyOption` (enumliteral `EPhysBodyOp` "PBO_None"))
-  (`SkinnedMeshComponent.HideBoneByName` :`self` (`self.Mesh`) :`BoneName` "thigh_r" :`PhysBodyOption` (enumliteral `EPhysBodyOp` "PBO_None"))
+  ; armoured body on the mannequin; it hovers on a thruster under its feet, a command halo turns behind it
+  (`self.AttachParts`)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Tail`) :`Parent` (`self.CapsuleComponent`) :`SocketName` "None" :`LocationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`RotationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepRelative") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_SetRelativeLocationAndRotation` :`self` (`self.Tail`) :`NewLocation` (0.0 0.0 -82.0) :`NewRotation` (`KismetMathLibrary.MakeRotator`) :`bSweep` false :`bTeleport` true)
+  (`SceneComponent.SetRelativeScale3D` :`self` (`self.Tail`) :`NewScale3D` (1.6 1.6 1.6))
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Halo`) :`Parent` (`self.CapsuleComponent`) :`SocketName` "None" :`LocationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`RotationRule` (enumliteral `EAttachmentRule` "KeepRelative") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepRelative") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_SetRelativeLocationAndRotation` :`self` (`self.Halo`) :`NewLocation` (-34.0 0.0 118.0) :`NewRotation` (`KismetMathLibrary.MakeRotator` :`Pitch` 90.0) :`bSweep` false :`bTeleport` true)
+  (`SceneComponent.SetRelativeScale3D` :`self` (`self.Halo`) :`NewScale3D` (1.5 1.5 1.5))
   (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Suit_Axiom.MI_Suit_Axiom")
   (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Suit_Axiom.MI_Suit_Axiom")
   (`PrimitiveComponent.SetCollisionResponseToChannel` :`self` (`self.CapsuleComponent`) :`Channel` (enumliteral `ECollisionChannel` "ECC_Visibility") :`NewResponse` (enumliteral `ECollisionResponse` "ECR_Block"))

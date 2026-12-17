@@ -4,7 +4,9 @@
   (`SceneComponent.SetVisibility` :`self` (`self.Shield`) :`bNewVisibility` false :`bPropagateToChildren` false)
   (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Shield`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
   (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Legs`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
-  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Torso`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision")))
+  (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Torso`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
+  (for c (`Actor.GetComponentsByTag` self "/Script/Engine.SceneComponent" "BodyPart")
+    (`SceneComponent.SetVisibility` :`self` (cast `SceneComponent` c) :`bNewVisibility` false :`bPropagateToChildren` false)))
 
 (fn `PlayerPawn`
   (returns (Player :type "Character Object Reference"))
@@ -72,7 +74,35 @@
   ; from level 8 the bots run on AXIOM's direct link: red eyes
   (if (>= (`/Game/Eternals/Blueprints/BP_EternalsGI.CurrentLevel` gi) 8)
     (`LightComponent.SetLightColor` :`self` (`self.Eye`) :`NewLightColor` (make `LinearColor` 1.0 0.05 0.03 1.0)))
-  (set `self.TorsoMID` (`PrimitiveComponent.CreateDynamicMaterialInstance` :`self` (`self.Torso`) :`ElementIndex` 0)))
+  (set `self.TorsoMID` (`PrimitiveComponent.CreateDynamicMaterialInstance` :`self` (`self.Torso`) :`ElementIndex` 0))
+  (if (>= NewType 3)
+    (`self.SetHumanoid` NewType)))
+
+; heavy (3) and specialist (4) are humanoid bots: mannequin body, Blender armour, stock locomotion
+(fn `SetHumanoid`
+  (params (NewType :type Integer))
+  (bind hh (select `bool` (== NewType 3) :`true` 101.0 :`false` 92.0))
+  (set `self.bHumanoid` true)
+  (`CapsuleComponent.SetCapsuleSize` :`self` (`self.CapsuleComponent`) :`InRadius` 42.0 :`InHalfHeight` hh :`bUpdateOverlaps` true)
+  (`SkeletalMeshComponent.SetSkeletalMeshAsset` :`self` (`self.Mesh`) :`NewMesh` "/Game/Characters/Mannequins/Meshes/SKM_Manny_Simple.SKM_Manny_Simple")
+  (`SkeletalMeshComponent.SetAnimInstanceClass` :`self` (`self.Mesh`) :`NewClass` "/Game/Characters/Mannequins/Anims/Unarmed/ABP_Unarmed.ABP_Unarmed_C")
+  (`SceneComponent.K2_SetRelativeLocationAndRotation` :`self` (`self.Mesh`) :`NewLocation` (`KismetMathLibrary.MakeVector` 0.0 0.0 (- 0.0 hh)) :`NewRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` -90.0) :`bSweep` false :`bTeleport` true)
+  (`SceneComponent.SetRelativeScale3D` :`self` (`self.Mesh`) :`NewScale3D` (select `bool` (== NewType 3) :`true` (1.1 1.1 1.1) :`false` (1.0 1.0 1.0)))
+  (if (== NewType 3)
+    (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Char_Patch.MI_Char_Patch")
+    (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Char_Patch.MI_Char_Patch")
+    (else
+      (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 0 :`Material` "/Game/Eternals/Materials/MI_Char_Black.MI_Char_Black")
+      (`PrimitiveComponent.SetMaterial` :`self` (`self.Mesh`) :`ElementIndex` 1 :`Material` "/Game/Eternals/Materials/MI_Char_Black.MI_Char_Black")))
+  (`SceneComponent.SetVisibility` :`self` (`self.Legs`) :`bNewVisibility` false :`bPropagateToChildren` false)
+  (`SceneComponent.SetVisibility` :`self` (`self.Torso`) :`bNewVisibility` false :`bPropagateToChildren` false)
+  (`self.AttachParts`)
+  (bind show (select `bool` (== NewType 3) :`true` "bot_heavy" :`false` "bot_spec"))
+  (for c (`Actor.GetComponentsByTag` self "/Script/Engine.SceneComponent" "BodyPart")
+    (`SceneComponent.SetVisibility` :`self` (cast `SceneComponent` c) :`bNewVisibility` (`ActorComponent.ComponentHasTag` c show) :`bPropagateToChildren` false))
+  ; the eye light sits in the head, shots leave from the right hand
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Eye`) :`Parent` (`self.Mesh`) :`SocketName` "head" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false)
+  (`SceneComponent.K2_AttachToComponent` :`self` (`self.Muzzle`) :`Parent` (`self.Mesh`) :`SocketName` "hand_r" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`ScaleRule` (enumliteral `EAttachmentRule` "KeepWorld") :`bWeldSimulatedBodies` false))
 
 (fn `CanSeePlayer`
   (returns (bVisible :type Boolean))
@@ -192,6 +222,11 @@
     (else
       (set `self.TorsoYaw` (+ (.yaw (`Actor.K2_GetActorRotation` self)) (* 25.0 (`KismetMathLibrary.Sin` (* 0.5 (`self.BobPhase`))))))))
   (`SceneComponent.K2_SetWorldRotation` :`self` (`self.Torso`) :`NewRotation` (`KismetMathLibrary.MakeRotator` :`Yaw` (`self.TorsoYaw`)) :`bSweep` false :`bTeleport` true)
+  ; humanoids turn the whole body toward the player while engaged
+  (if (`self.bHumanoid`)
+    (set `CharacterMovementComponent.bOrientRotationToMovement` (`self.CharacterMovement`) (not (`self.bEngaged`)))
+    (if (`self.bEngaged`)
+      (`Actor.K2_SetActorRotation` self (`KismetMathLibrary.MakeRotator` :`Yaw` (`self.TorsoYaw`)) false)))
   (bind rel (`SceneComponent.RelativeLocation` (`self.Torso`)))
   (bind bob (select `bool` (== (`self.EnemyType`) 1) :`true` 9.0 :`false` 2.5))
   (`SceneComponent.K2_SetRelativeLocation` :`self` (`self.Torso`) :`NewLocation` (`KismetMathLibrary.MakeVector` (.x rel) (.y rel) (+ (- (`self.MountZ`) (`CapsuleComponent.GetUnscaledCapsuleHalfHeight` (`self.CapsuleComponent`))) (* bob (`KismetMathLibrary.Sin` (`self.BobPhase`))))) :`bSweep` false :`bTeleport` true)
@@ -217,12 +252,9 @@
   (bind here (`Actor.K2_GetActorLocation` self))
   (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_EnemyDeath.S_EnemyDeath" here)
   (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.CapsuleComponent`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))
-  ; every destroyed bot drops energy cells (ammo); some drop a repair pack
+  ; every destroyed bot drops energy cells (ammo); health only comes back at level clear
   (bind cells (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Pickup.BP_Pickup_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ here (0.0 0.0 -20.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
   (`/Game/Eternals/Blueprints/BP_Pickup.Setup` cells 0 (select `int` (`self.EnemyType`) :`0` 12 :`1` 16 :`2` 20 :`3` 40 :`4` 24))
-  (if (< (`KismetMathLibrary.RandomFloat`) (select `bool` (== (`self.EnemyType`) 3) :`true` 0.6 :`false` 0.2))
-    (bind med (`|SpawnActorFromClass` :`Class` "/Game/Eternals/Blueprints/BP_Pickup.BP_Pickup_C" :`SpawnTransform` (`KismetMathLibrary.MakeTransform` (+ here (60.0 40.0 -20.0)) (`KismetMathLibrary.MakeRotator`) (1.0 1.0 1.0)) :`CollisionHandlingOverride` (enumliteral `ESpawnActorCollisionHandlingMethod` "AlwaysSpawn")))
-    (`/Game/Eternals/Blueprints/BP_Pickup.Setup` med 1 25))
   (bind gm (cast `/Game/Eternals/Blueprints/BP_EternalsGM` (`GameplayStatics.GetGameMode`)))
   (`/Game/Eternals/Blueprints/BP_EternalsGM.OnEnemyKilled` gm self (- (`KismetSystemLibrary.GetGameTimeInSeconds`) (`self.EngageTime`)))
   (`Actor.K2_DestroyActor` self))

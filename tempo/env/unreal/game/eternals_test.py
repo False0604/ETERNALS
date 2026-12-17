@@ -115,8 +115,8 @@ def damage_boss(amount):
     return None
 
 
-def set_start_level(n, vesper_done=False):
-    """Writes the save slot so the next PIE starts at level n (call with PIE stopped)."""
+def set_start_level(n, vesper_done=False, health=100.0):
+    """Writes the save slot so the next PIE starts at level n with the given carried health (PIE stopped)."""
     sg_cls = _cls("SG_Eternals")
     sg = unreal.GameplayStatics.create_save_game_object(sg_cls)
     sg.set_editor_property("CurrentLevel", n)
@@ -124,6 +124,7 @@ def set_start_level(n, vesper_done=False):
     sg.set_editor_property("Difficulty", 1.0)
     sg.set_editor_property("ProfileTier", "Unrated")
     sg.set_editor_property("bVesperIntroDone", vesper_done)
+    sg.set_editor_property("CarryHealth", health)
     return unreal.GameplayStatics.save_game_to_slot(sg, "EternalsCampaign", 0)
 
 
@@ -137,3 +138,12 @@ def aim_at_nearest():
     rot = unreal.MathLibrary.find_look_at_rotation(cam, e.get_actor_location())
     unreal.GameplayStatics.get_player_controller(world(), 0).set_control_rotation(rot)
     return [g(e, "EnemyType"), g(e, "Health"), round((e.get_actor_location() - p.get_actor_location()).length())]
+
+
+def snap(name):
+    """High-res screenshot of the PIE view into Saved/Screenshots."""
+    unreal.SystemLibrary.execute_console_command(world(), f"HighResShot 1600x900 filename={name}")
+
+
+def set_health(v):
+    player().set_editor_property("Health", float(v))

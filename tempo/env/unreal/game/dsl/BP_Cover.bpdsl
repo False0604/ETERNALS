@@ -1,0 +1,40 @@
+; Destructible cover. Kinds: 0 concrete barrier, 1 crate stack, 2 steel cabinet.
+; Player shots, bot bolts and boss area attacks all wear it down through three stages to rubble.
+(fn `Setup`
+  (params (NewKind :type Integer))
+  (set `self.Kind` NewKind)
+  (set `self.MaxHealth` (select `int` NewKind :`0` 620.0 :`1` 320.0 :`2` 440.0))
+  (set `self.Health` (`self.MaxHealth`))
+  (set `self.Stage` -1)
+  (`self.SetStage` 0))
+
+(fn `SetStage`
+  (params (NewStage :type Integer))
+  (if (== NewStage (`self.Stage`)) (return))
+  (set `self.Stage` NewStage)
+  (bind idx (+ (* (`self.Kind`) 4) NewStage))
+  (switch int idx
+    (:`0` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Barrier_S0.SM_Cover_Barrier_S0"))
+    (:`1` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Barrier_S1.SM_Cover_Barrier_S1"))
+    (:`2` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Barrier_S2.SM_Cover_Barrier_S2"))
+    (:`3` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Barrier_S3.SM_Cover_Barrier_S3"))
+    (:`4` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Crates_S0.SM_Cover_Crates_S0"))
+    (:`5` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Crates_S1.SM_Cover_Crates_S1"))
+    (:`6` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Crates_S2.SM_Cover_Crates_S2"))
+    (:`7` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Crates_S3.SM_Cover_Crates_S3"))
+    (:`8` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Cabinet_S0.SM_Cover_Cabinet_S0"))
+    (:`9` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Cabinet_S1.SM_Cover_Cabinet_S1"))
+    (:`10` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Cabinet_S2.SM_Cover_Cabinet_S2"))
+    (:`11` (`StaticMeshComponent.SetStaticMesh` :`self` (`self.Mesh`) :`NewMesh` "/Game/Eternals/Meshes/Cover/SM_Cover_Cabinet_S3.SM_Cover_Cabinet_S3")))
+  (if (> NewStage 0)
+    (`GameplayStatics.PlaySoundAtLocation` "/Game/Eternals/Audio/S_Explosion.S_Explosion" (`Actor.K2_GetActorLocation` self) :`VolumeMultiplier` (select `bool` (== NewStage 3) :`true` 0.7 :`false` 0.35)))
+  ; rubble no longer stops anything
+  (if (== NewStage 3)
+    (`PrimitiveComponent.SetCollisionEnabled` :`self` (`self.Mesh`) :`NewType` (enumliteral `ECollisionEnabled` "NoCollision"))))
+
+(event `self.ReceiveAnyDamage`
+  (params (Damage) (DamageType) (InstigatedBy) (DamageCauser))
+  (if (>= (`self.Stage`) 3) (return))
+  (set `self.Health` (- (`self.Health`) Damage))
+  (bind frac (/ (`self.Health`) (`KismetMathLibrary.FMax` (`self.MaxHealth`) 1.0)))
+  (`self.SetStage` (select `bool` (> frac 0.66) :`true` 0 :`false` (select `bool` (> frac 0.33) :`true` 1 :`false` (select `bool` (> frac 0.0) :`true` 2 :`false` 3)))))

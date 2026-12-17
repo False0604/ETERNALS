@@ -44,6 +44,9 @@ INPUTS = {
     "IA_Reload": ["R"],
     "IA_Dash": ["LeftShift"],
     "IA_Skip": ["Enter", "E"],
+    "IA_Crouch": ["C"],
+    "IA_Inspect": ["F"],
+    "IA_Quality": ["F2"],
 }
 
 
@@ -100,6 +103,10 @@ SPECS = {
             ("ReactionDelay", F), ("ExtraEnemies", I), ("AmbushSize", I), ("DirectorLog", S),
             # optional external model hook (see AI_BRIDGE.md)
             ("ExternalDifficulty", F), ("bUseExternalModel", B),
+            # health carried between levels (+15 HP per cleared level) and the health a level started with
+            ("CarryHealth", F), ("LevelStartHealth", F),
+            # graphics preset: 0 low, 1 medium (default), 2 high
+            ("Quality", I),
         ],
         "functions": ["ResetLevelMetrics", "RecordShot", "RecordDamage", "RecordKill", "RecordDeath", "RecordDash",
                       "RecordReaction", "RecordDistance", "AnalyzePerformance", "ApplyDifficulty", "BuildCoachTip",
@@ -110,7 +117,8 @@ SPECS = {
         "parent": "/Script/Engine.SaveGame",
         "vars": [("CurrentLevel", I), ("SkillScore", F), ("SkillHistory", "Array of Float"), ("ProfileTier", S),
                  ("Difficulty", F), ("TotShots", I), ("TotHits", I), ("TotDeaths", I), ("TotKills", I),
-                 ("TotTime", F), ("SamplesSeen", I), ("bVesperIntroDone", B), ("Strength", S), ("Weakness", S)],
+                 ("TotTime", F), ("SamplesSeen", I), ("bVesperIntroDone", B), ("Strength", S), ("Weakness", S),
+                 ("CarryHealth", F)],
         "functions": [],
     },
     # ---------------------------------------------------------------- world actors
@@ -205,8 +213,9 @@ SPECS = {
                  ("ThinkTimer", F), ("ShieldTimer", F), ("SupportTimer", F), ("EngageTime", F),
                  ("bReactionLogged", B), ("bDead", B), ("BobPhase", F), ("MountZ", F), ("TorsoYaw", F),
                  ("HitFlash", F), ("TorsoMID", "MaterialInstanceDynamic Object Reference"), ("AlertDelay", F),
-                 ("bIsBossMinion", B), ("StrafeSign", F)],
-        "functions": ["Init", "Think", "Attack", "SetShielded", "Die", "Alert", "CanSeePlayer", "PlayerPawn"],
+                 ("bIsBossMinion", B), ("StrafeSign", F), ("bHumanoid", B)],
+        "functions": ["Init", "Think", "Attack", "SetShielded", "Die", "Alert", "CanSeePlayer", "PlayerPawn",
+                      "AttachParts", "SetHumanoid"],
         "pure": ["PlayerPawn"],
     },
     "BP_Bastion": {
@@ -237,7 +246,7 @@ SPECS = {
                  ("bDead", B), ("ComboLeft", I), ("WindTimer", F), ("bWinding", B), ("PendingAction", I),
                  ("InvulnTimer", F), ("bActive", B), ("HitFlash", F), ("DashTarget", V), ("ScriptStep", I)],
         "functions": ["Strike", "BladeWave", "DashStrike", "SlamRing", "Summon", "EnterPhase", "PlayAnim", "Die",
-                      "PlayerPawn"],
+                      "PlayerPawn", "AttachParts"],
         "pure": ["PlayerPawn"],
     },
     "BP_Axiom": {
@@ -256,8 +265,17 @@ SPECS = {
                  ("bShielded", B), ("RelaysLeft", I), ("HoverZ", F), ("Age", F), ("bActive", B), ("HitFlash", F),
                  ("ActionIndex", I), ("OrbitAngle", F)],
         "functions": ["Volley", "PulseRings", "SummonUnits", "Overload", "EnterPhase", "Die", "RelayDestroyed",
-                      "PlayerPawn"],
+                      "PlayerPawn", "AttachParts"],
         "pure": ["PlayerPawn"],
+    },
+    # destructible cover: 4 damage stages, then rubble that no longer blocks shots
+    "BP_Cover": {
+        "parent": "/Script/Engine.Actor",
+        "components": [
+            ("Mesh", unreal.StaticMeshComponent, None, {"mesh": f"{MESH}/Cover/SM_Cover_Barrier_S0"}),
+        ],
+        "vars": [("Kind", I), ("Health", F), ("MaxHealth", F), ("Stage", I)],
+        "functions": ["Setup", "SetStage"],
     },
     "BP_Relay": {
         "parent": "/Script/Engine.Actor",
@@ -280,17 +298,29 @@ SPECS = {
             ("GunMuzzle", unreal.SceneComponent, "Gun", {"loc": (62, 0, 8.5)}),
             ("MuzzleLight", unreal.PointLightComponent, "Gun", {"loc": (70, 0, 9), "props": {"intensity": 0.0,
                                                                "attenuation_radius": 500.0, "light_color": unreal.Color(255, 210, 60, 255)}}),
-            ("Helmet", unreal.StaticMeshComponent, "Mesh", {"mesh": f"{MESH}/Operative/SM_Operative_Helmet"}),
-            ("ChestCell", unreal.StaticMeshComponent, "Mesh", {"mesh": f"{MESH}/Operative/SM_Operative_Chest"}),
-            ("Belt", unreal.StaticMeshComponent, "Mesh", {"mesh": f"{MESH}/Operative/SM_Operative_Belt"}),
+            # procedural gun animation: magazine, charging handle and both gloved hands ride on the gun
+            ("GunMag", unreal.StaticMeshComponent, "Gun", {"mesh": f"{MESH}/Carbine/SM_ArcCarbine_Mag"}),
+            ("GunBolt", unreal.StaticMeshComponent, "Gun", {"mesh": f"{MESH}/Carbine/SM_ArcCarbine_Bolt"}),
+            ("HandR", unreal.StaticMeshComponent, "Gun", {"mesh": f"{MESH}/Gloves/SM_FP_Glove_R"}),
+            ("HandL", unreal.StaticMeshComponent, "Gun", {"mesh": f"{MESH}/Gloves/SM_FP_Glove_L"}),
         ],
         "vars": [("Health", F), ("MaxHealth", F), ("Mag", I), ("MagSize", I), ("Reserve", I), ("bTriggerHeld", B),
                  ("FireCooldown", F), ("bReloading", B), ("ReloadTimer", F), ("DashCooldown", F), ("InvulnTimer", F),
                  ("bInputLocked", B), ("bDead", B), ("HUD", "/Game/Eternals/UI/WBP_HUD.WBP_HUD_C Object Reference"),
                  ("Recoil", F), ("MuzzleTimer", F), ("LastPos", V), ("RegenDelay", F), ("ShotDamage", F),
-                 ("DamageFlash", F)],
+                 ("DamageFlash", F),
+                 # crouch, slide and cover
+                 ("bCrouchHeld", B), ("bSliding", B), ("SlideTimer", F), ("SlideCooldown", F), ("bInCover", B),
+                 ("CoverTimer", F),
+                 # procedural gun animation
+                 ("ReloadTotal", F), ("InspectTimer", F), ("EquipTimer", F), ("BobPhase", F), ("SwayYaw", F),
+                 ("SwayPitch", F), ("LastYaw", F), ("LastPitch", F), ("GunKick", F), ("GunLoc", V),
+                 ("GunRot", "Rotator Structure"),
+                 # low-health effect
+                 ("LowHpTime", F), ("LowHp", F)],
         "functions": ["FireShot", "StartReload", "Dash", "AddAmmo", "Heal", "SetInputLocked", "Die", "RespawnAt",
-                      "RefreshHUD", "Notify"],
+                      "RefreshHUD", "Notify", "AttachParts", "SetBodyVisible", "StartSlide", "EndSlide", "UpdateCover",
+                      "UpdateGunPose", "StartInspect", "UpdateLowHealth", "ApplyQuality"],
     },
     # ---------------------------------------------------------------- game mode: level director
     "BP_EternalsGM": {
@@ -302,17 +332,18 @@ SPECS = {
                  ("Boss", A), ("BossName", S), ("CutStep", I), ("CutTime", F), ("bInCutscene", B), ("CutCam", A),
                  ("RespawnTimer", F), ("AnalyzeTimer", F), ("HazardTimer", F), ("bBastionSpawned", B),
                  ("AliveEnemies", I), ("CoreSet", "Array of Integer"), ("bSkipRequested", B), ("bEnding", B),
-                 ("bVesperTriggered", B), ("ReinforceTimer", F)],
+                 ("bVesperTriggered", B), ("ReinforceTimer", F), ("CoverKinds", "Array of Integer"),
+                 ("SpirePoint", V), ("bHasSpire", B), ("ProfileTimer", F)],
         "functions": ["StartLevel", "SpawnCores", "SpawnEnemy", "SpawnWave", "OnCoreCollected", "OnEnemyKilled",
                       "OnPlayerDied", "OnExitReached", "OnBossDefeated", "OpenExit", "StartVesperIntro",
                       "TickCutscene", "SkipCutscene", "ApplyLevelLook", "PlaceCover", "WaveFor", "SpawnPointNear",
-                      "GetGI", "GetPlayer", "ShowEnding", "DropCore"],
-        "pure": ["WaveFor", "GetGI", "GetPlayer"],
+                      "GetGI", "GetPlayer", "ShowEnding", "DropCore", "MapFor", "LoadPoints"],
+        "pure": ["WaveFor", "GetGI", "GetPlayer", "MapFor"],
     },
 }
 
 ORDER = ["BP_EternalsGI", "SG_Eternals", "BP_Tracer", "BP_Telegraph", "BP_EnemyBolt", "BP_Pickup", "BP_ResonanceCore",
-         "BP_Extraction", "BP_Enemy", "BP_Relay", "BP_Bastion", "BP_Vesper", "BP_Axiom", "BP_Operative", "BP_EternalsGM"]
+         "BP_Extraction", "BP_Cover", "BP_Enemy", "BP_Relay", "BP_Bastion", "BP_Vesper", "BP_Axiom", "BP_Operative", "BP_EternalsGM"]
 
 
 async def build_shells(call_tool, only=None):
@@ -410,6 +441,10 @@ async def build_graphs(call_tool, only=None):
         bp = eal.load_asset(f"{BP}/{name}")
         with open(path, encoding="utf-8") as f:
             text = f.read()
+        gen = os.path.join(DSL_DIR, "gen", name + "_parts.bpdsl")
+        if os.path.exists(gen):
+            with open(gen, encoding="utf-8") as f:
+                text += "\n\n" + f.read()
         try:
             r = await K.write_dsl(call_tool, bp, text)
             warn = [w for w in r.get("warnings", []) if "is not in the written text" not in w
@@ -467,7 +502,7 @@ def set_all_defaults():
     gm.set_editor_property("AnalyzeTimer", 45.0)
     gm.set_editor_property("ReinforceTimer", 45.0)
     gi, _ = _cdo("BP_EternalsGI")
-    for k, v in {"CurrentLevel": 1, "Difficulty": 1.0, "AggressionMul": 1.0, "FireRateMul": 1.0, "AccuracyMul": 1.0,
+    for k, v in {"Quality": 1, "CurrentLevel": 1, "Difficulty": 1.0, "AggressionMul": 1.0, "FireRateMul": 1.0, "AccuracyMul": 1.0,
                  "ReactionDelay": 0.9, "SkillScore": 0.45, "Accuracy": 0.35, "ReactionTime": 1.0,
                  "ProfileTier": "Unrated", "ExternalDifficulty": 1.0, "AmbushSize": 2}.items():
         gi.set_editor_property(k, v)
@@ -619,3 +654,248 @@ def setup_humanoids():
         unreal.BlueprintEditorLibrary.compile_blueprint(bp)
         eal.save_loaded_asset(bp)
     _log("humanoid bosses set up")
+
+
+# ------------------------------------------------------------------ iteration 2: parts on the mannequin
+import json  # noqa: E402
+
+REPO = os.path.normpath(os.path.join(HERE, "..", "..", "..", ".."))
+CHAR_INFO = os.path.join(REPO, "tempo", "env", "blender", "Exports", "characters.json")
+PART_GROUPS = {"BP_Operative": ["operative"], "BP_Vesper": ["vesper"], "BP_Axiom": ["axiom"],
+               "BP_Enemy": ["bot_heavy", "bot_spec"]}
+# components from iteration 1 that the new parts replace (kept on the Blueprint with no mesh)
+RETIRED = {"BP_Operative": ["Helmet", "ChestCell", "Belt"], "BP_Vesper": ["Head", "Collar", "Blade"],
+           "BP_Axiom": ["Helm", "Chest"]}
+
+
+def part_specs(bp_name):
+    info = json.load(open(CHAR_INFO))["assets"]
+    out = []
+    for name, a in info.items():
+        if a.get("group") in PART_GROUPS.get(bp_name, []) and a.get("bone"):
+            folder = a["group"].capitalize()
+            out.append(("P_" + name[3:], f"{MESH}/{folder}/{name}", a["bone"], a["group"]))
+    return out
+
+
+def write_parts_dsl(bp_name, specs):
+    os.makedirs(os.path.join(DSL_DIR, "gen"), exist_ok=True)
+    lines = ["; generated by eternals_game.build_parts from characters.json: do not edit",
+             "(fn `AttachParts`"]
+    for comp, _mesh, bone, _g in specs:
+        lines.append(f'  (`SceneComponent.K2_AttachToComponent` :`self` (`self.{comp}`) :`Parent` (`self.Mesh`) '
+                     f':`SocketName` "{bone}" :`LocationRule` (enumliteral `EAttachmentRule` "SnapToTarget") '
+                     f':`RotationRule` (enumliteral `EAttachmentRule` "SnapToTarget") '
+                     f':`ScaleRule` (enumliteral `EAttachmentRule` "SnapToTarget") :`bWeldSimulatedBodies` false)')
+    lines[-1] += ")"
+    with open(os.path.join(DSL_DIR, "gen", bp_name + "_parts.bpdsl"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+async def build_parts(call_tool):
+    """Adds one StaticMeshComponent per body part (tagged BodyPart + group) and writes AttachParts."""
+    report = {}
+    for bp_name in PART_GROUPS:
+        bp = eal.load_asset(f"{BP}/{bp_name}")
+        specs = part_specs(bp_name)
+        for comp, mesh, bone, group in specs:
+            K.add_component(bp, comp, unreal.StaticMeshComponent, parent="Mesh", mesh=mesh,
+                            props={"component_tags": ["BodyPart", group], "cast_shadow": True})
+            t = K.component_template(bp, comp)
+            t.set_collision_profile_name("NoCollision")
+        for old in RETIRED.get(bp_name, []):
+            t = K.component_template(bp, old)
+            if t:
+                t.set_editor_property("static_mesh", None)
+        write_parts_dsl(bp_name, specs)
+        await K.compile_bp(call_tool, bp)
+        eal.save_loaded_asset(bp)
+        report[bp_name] = len(specs)
+    return report
+
+
+# ------------------------------------------------------------------ iteration 2: low-health screen effect
+MPC = f"{MAT}/MPC_Eternals"
+PP_LOW = f"{MAT}/M_PP_LowHealth"
+
+
+def build_lowhealth_pp():
+    """Post-process material driven by MPC_Eternals.LowHealth (0..1) and .Glitch (0..1): red edges,
+    colour drain and a horizontal RGB split. Added as a blendable on every level's post-process volume."""
+    mel = unreal.MaterialEditingLibrary
+    if not eal.does_asset_exist(MPC):
+        mpc = tools.create_asset("MPC_Eternals", MAT, unreal.MaterialParameterCollection,
+                                 unreal.MaterialParameterCollectionFactoryNew())
+    mpc = eal.load_asset(MPC)
+    sp = []
+    for n in ("LowHealth", "Glitch"):
+        p = unreal.CollectionScalarParameter()
+        p.set_editor_property("parameter_name", n)
+        p.set_editor_property("default_value", 0.0)
+        sp.append(p)
+    mpc.set_editor_property("scalar_parameters", sp)
+    eal.save_loaded_asset(mpc)
+    if eal.does_asset_exist(PP_LOW):
+        eal.delete_asset(PP_LOW)
+    m = tools.create_asset("M_PP_LowHealth", MAT, unreal.Material, unreal.MaterialFactoryNew())
+    m.set_editor_property("material_domain", unreal.MaterialDomain.MD_POST_PROCESS)
+    m.set_editor_property("blendable_location", unreal.BlendableLocation.BL_SCENE_COLOR_AFTER_TONEMAPPING)
+
+    def E(cls, x, y):
+        return mel.create_material_expression(m, cls, x, y)
+
+    def C(a, ao, b, bi):
+        mel.connect_material_expressions(a, ao, b, bi)
+
+    def coll(name, y):
+        e = E(unreal.MaterialExpressionCollectionParameter, -1600, y)
+        e.set_editor_property("collection", mpc)
+        e.set_editor_property("parameter_name", name)
+        return e
+
+    k = coll("LowHealth", 0)
+    g = coll("Glitch", 150)
+    uv = E(unreal.MaterialExpressionTextureCoordinate, -1600, -300)
+    # RGB split: offset U by Glitch * 0.006
+    off = E(unreal.MaterialExpressionMultiply, -1350, 150)
+    C(g, "", off, "A")
+    off.set_editor_property("const_b", 0.006)
+    off2 = E(unreal.MaterialExpressionAppendVector, -1200, 150)
+    C(off, "", off2, "A")
+    z = E(unreal.MaterialExpressionConstant, -1350, 260)
+    C(z, "", off2, "B")
+    uvr = E(unreal.MaterialExpressionAdd, -1050, -200)
+    C(uv, "", uvr, "A")
+    C(off2, "", uvr, "B")
+    uvb = E(unreal.MaterialExpressionSubtract, -1050, -50)
+    C(uv, "", uvb, "A")
+    C(off2, "", uvb, "B")
+
+    def scene(y, uvin=None):
+        t = E(unreal.MaterialExpressionSceneTexture, -850, y)
+        t.set_editor_property("scene_texture_id", unreal.SceneTextureId.PPI_POST_PROCESS_INPUT0)
+        if uvin is not None:
+            C(uvin, "", t, "UVs")
+        return t
+
+    s0, sr, sb = scene(-400), scene(-200, uvr), scene(0, uvb)
+
+    def mask(src, r, gg, b, y):
+        e = E(unreal.MaterialExpressionComponentMask, -650, y)
+        e.set_editor_property("r", r)
+        e.set_editor_property("g", gg)
+        e.set_editor_property("b", b)
+        e.set_editor_property("a", False)
+        C(src, "Color", e, "")
+        return e
+
+    cr, cg, cb = mask(sr, True, False, False, -200), mask(s0, False, True, False, -400), mask(sb, False, False, True, 0)
+    rg = E(unreal.MaterialExpressionAppendVector, -450, -300)
+    C(cr, "", rg, "A")
+    C(cg, "", rg, "B")
+    rgb = E(unreal.MaterialExpressionAppendVector, -300, -250)
+    C(rg, "", rgb, "A")
+    C(cb, "", rgb, "B")
+    # colour drain
+    de = E(unreal.MaterialExpressionDesaturation, -150, -250)
+    C(rgb, "", de, "")
+    dk = E(unreal.MaterialExpressionMultiply, -300, -50)
+    C(k, "", dk, "A")
+    dk.set_editor_property("const_b", 0.65)
+    C(dk, "", de, "Fraction")
+    # red vignette: distance from screen centre
+    dist = E(unreal.MaterialExpressionDistance, -1300, -500)
+    C(uv, "", dist, "A")
+    c2 = E(unreal.MaterialExpressionConstant2Vector, -1500, -560)
+    c2.set_editor_property("r", 0.5)
+    c2.set_editor_property("g", 0.5)
+    C(c2, "", dist, "B")
+    vs = E(unreal.MaterialExpressionSubtract, -1100, -500)
+    C(dist, "", vs, "A")
+    vs.set_editor_property("const_b", 0.3)
+    vm = E(unreal.MaterialExpressionMultiply, -950, -500)
+    C(vs, "", vm, "A")
+    vm.set_editor_property("const_b", 2.4)
+    vsat = E(unreal.MaterialExpressionSaturate, -800, -500)
+    C(vm, "", vsat, "")
+    vk = E(unreal.MaterialExpressionMultiply, -650, -560)
+    C(vsat, "", vk, "A")
+    C(k, "", vk, "B")
+    vk2 = E(unreal.MaterialExpressionAdd, -500, -560)
+    C(vk, "", vk2, "A")
+    kk = E(unreal.MaterialExpressionMultiply, -650, -460)
+    C(k, "", kk, "A")
+    kk.set_editor_property("const_b", 0.07)
+    C(kk, "", vk2, "B")
+    vs2 = E(unreal.MaterialExpressionSaturate, -350, -560)
+    C(vk2, "", vs2, "")
+    red = E(unreal.MaterialExpressionConstant3Vector, -350, -700)
+    red.set_editor_property("constant", unreal.LinearColor(0.45, 0.0, 0.01, 1))
+    tint = E(unreal.MaterialExpressionMultiply, -150, -450)
+    C(de, "", tint, "A")
+    tc = E(unreal.MaterialExpressionConstant3Vector, -350, -400)
+    tc.set_editor_property("constant", unreal.LinearColor(1.0, 0.3, 0.26, 1))
+    C(tc, "", tint, "B")
+    redsum = E(unreal.MaterialExpressionAdd, 0, -500)
+    C(tint, "", redsum, "A")
+    C(red, "", redsum, "B")
+    lerp = E(unreal.MaterialExpressionLinearInterpolate, 150, -300)
+    C(de, "", lerp, "A")
+    C(redsum, "", lerp, "B")
+    C(vs2, "", lerp, "Alpha")
+    mel.connect_material_property(lerp, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.recompile_material(m)
+    eal.save_loaded_asset(m)
+    return "pp built"
+
+
+def add_pp_blendable():
+    """Adds M_PP_LowHealth to the open level's post-process volume(s)."""
+    eas = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+    mat = eal.load_asset(PP_LOW)
+    n = 0
+    for a in eas.get_all_level_actors():
+        if isinstance(a, unreal.PostProcessVolume):
+            s = a.get_editor_property("settings")
+            wb = s.get_editor_property("weighted_blendables")
+            arr = [b for b in wb.get_editor_property("array") if b.get_editor_property("object") != mat]
+            b = unreal.WeightedBlendable()
+            b.set_editor_property("weight", 1.0)
+            b.set_editor_property("object", mat)
+            arr.append(b)
+            wb.set_editor_property("array", arr)
+            s.set_editor_property("weighted_blendables", wb)
+            a.set_editor_property("settings", s)
+            n += 1
+    return n
+
+
+def set_v2_defaults():
+    """Crouch, slide, cover, gun animation and cover actor defaults (after build_shells/build_graphs)."""
+    op, opbp = _cdo("BP_Operative")
+    mv = op.get_editor_property("character_movement")
+    nav = mv.get_editor_property("nav_agent_props")
+    nav.set_editor_property("can_crouch", True)
+    mv.set_editor_property("nav_agent_props", nav)
+    mv.set_editor_property("crouched_half_height", 46.0)
+    mv.set_editor_property("max_walk_speed_crouched", 280.0)
+    op.set_editor_property("crouched_eye_height", 40.0)
+    for k, v in {"ReloadTotal": 1.6, "EquipTimer": 0.7, "Health": 100.0, "MaxHealth": 100.0}.items():
+        op.set_editor_property(k, v)
+    op.set_editor_property("GunLoc", unreal.Vector(30, 16, -19))
+    for c in ("GunMag", "GunBolt", "HandR", "HandL"):
+        t = _tmpl("BP_Operative", c)
+        t.set_collision_profile_name("NoCollision")
+        t.set_editor_property("cast_shadow", False)
+    cv, cbp = _cdo("BP_Cover")
+    cv.set_editor_property("tags", ["Cover"])
+    m = _tmpl("BP_Cover", "Mesh")
+    m.set_collision_profile_name("BlockAll")
+    m.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    m.set_editor_property("can_ever_affect_navigation", True)
+    ax, axbp = _cdo("BP_Axiom")
+    for name in ("BP_Operative", "BP_Cover", "BP_Axiom", "BP_Enemy", "BP_Vesper"):
+        bp = eal.load_asset(f"{BP}/{name}")
+        unreal.BlueprintEditorLibrary.compile_blueprint(bp)
+        eal.save_loaded_asset(bp)
+    return "v2 defaults set"
