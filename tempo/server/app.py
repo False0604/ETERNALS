@@ -23,6 +23,14 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 bandits: dict[str, FlowBandit] = {}      # one bandit per player, in memory
 session_player: dict[str, str] = {}
 death_streak: dict[str, int] = {}
+history: dict[str, list[list[float]]] = {}   # encoded recent waves per player, for the neural model
+
+try:   # neural player model is optional: needs torch and ai/models/player_gru.pt
+    from ai.player_model import WEIGHTS, predict as neural_predict
+    from ai.players import encode_wave_dict
+    NEURAL = WEIGHTS.exists()
+except ImportError:
+    NEURAL = False
 
 
 class SessionIn(BaseModel):
@@ -74,7 +82,13 @@ def post_wave(w: WaveIn):
     flow = is_in_flow(w.survived, w.damage_taken_ratio)
     bandit.update(w.level, flow, w.survived, w.damage_taken_ratio)
     death_streak[player_id] = 0 if w.survived else death_streak.get(player_id, 0) + 1
-    nxt = bandit.next_level(w.level, death_streak[player_id])
+    prior = None
+    if NEURAL:
+        h = history.setdefault(player_id, [])
+        h.append(encode_wave_dict(w.model_dump()))
+        del h[:-8]
+        prior = neural_predict(h)
+    nxt = bandit.next_level(w.level, death_streak[player_id], prior)
 
     con = connect()
     con.execute(
@@ -82,7 +96,7 @@ def post_wave(w: WaveIn):
         (w.session_id, player_id, w.wave_no, w.level, int(flow), w.model_dump_json()),
     )
     con.commit()
-    return {"next_level": nxt, "params": LEVELS[nxt], "in_flow": flow, "belief": bandit.belief()}
+    return {"next_level": nxt, "params": LEVELS[nxt], "in_flow": flow, "belief": bandit.belief(prior)}
 
 
 def _waves(player_id: str) -> list[dict]:

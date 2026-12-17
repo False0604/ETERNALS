@@ -59,3 +59,17 @@ cd game3d; npm install; npm run dev   # http://localhost:5175
 WASD move, Shift run, mouse or touchpad look, left click interact. Models are built in Blender by `blender/build_city.py`.
 
 ![Blender models](blender/renders/_contact_sheet.png)
+
+## Neural player model (optional, uses an NVIDIA GPU if present)
+
+A GRU network (`ai/player_model.py`) reads a player's last 8 waves and predicts each level's chance of a wave in flow. The server feeds that prediction into the bandit as its prior. It is trained on simulated players with continuous playstyles (`ai/players.py`). The trained weights are committed (`ai/models/player_gru.pt`, under 1 MB), so the server only needs `torch` (CPU is fine) to use them. Without torch the server falls back to the plain bandit.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cu128   # GPU build; drop the index URL for CPU only
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m ai.player_model    # retrain (about 2 min on an RTX 5060)
+.\.venv\Scripts\python -m ai.eval_neural     # evaluate all policies, writes ai/models/eval_neural.json + eval_neural.png
+```
+
+All numbers come from simulated players. Real players will differ, so collect real waves before trusting it in production.

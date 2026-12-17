@@ -85,8 +85,22 @@ def simulate(waves: int = 30, seed: int = 0, n_seeds: int = N_SEEDS) -> dict:
     return out
 
 
+NEURAL_RESULTS = AI_DIR / "models" / "eval_neural.json"
+
+
 def run_eval(waves: int = 30, seed: int = 0) -> dict:
-    """Returns the GET /api/eval body."""
+    """Returns the GET /api/eval body.
+
+    If the GPU evaluation of the neural-guided engine has been run
+    (ai/eval_neural.py writes ai/models/eval_neural.json), report that: it is
+    the engine the server uses, measured on 2000 simulated players per type.
+    Otherwise simulate the tuned bandit here (no torch needed)."""
+    if waves == 30 and NEURAL_RESULTS.exists():
+        plan = json.loads(NEURAL_RESULTS.read_text())["plan_players"]
+        return {"waves": waves, "players": list(SKILLS),
+                "static_flow_rate": {k: round(plan[k]["fixed"], 2) for k in SKILLS},
+                "adaptive_flow_rate": {k: round(plan[k]["neural"], 2) for k in SKILLS},
+                "note": NOTE}
     r = simulate(waves, seed)
     return {
         "waves": waves,
